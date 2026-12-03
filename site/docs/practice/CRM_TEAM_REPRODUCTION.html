@@ -96,8 +96,8 @@ GitHub의 최신 commit을 가져오고 해시를 보여 준다. 넘겨받는 �
     participant FDE
     participant DEV as 개발자
     participant REV as 검토자
-    Note over OP,REV: Step 0 모두 키트를 설치하고 SHA-256과 키트 버전과 비교 표를 올린다
-    Note over OP: 다섯 사람의 값과 표가 같은지 확인한다
+    Note over OP,REV: Step 0 모두 키트를 설치하고 ZIP 파일명, SHA-256, 키트 버전, 결과 표를 올린다
+    Note over OP: 키트 버전이 같은지, 각 ZIP의 해시와 설치 결과가 맞는지 확인한다
     OP-&gt;&gt;PM: Step 1 시작
     Note over PM: Step 1 /nexi-init crm team
     PM-&gt;&gt;OP: 초대
@@ -141,27 +141,13 @@ GitHub의 최신 commit을 가져오고 해시를 보여 준다. 넘겨받는 �
     Note over PM: /nexi-finish approve 또는 reject
 </code></pre>
 <h2 id="step-0-키트를-설치한다">Step 0. 키트를 설치한다</h2>
-<p>다섯 사람 모두 각자의 컴퓨터에서 한다. <a href="../assets/README.html#nexi-%ED%82%A4%ED%8A%B8-%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0">키트 설치·배포 안내</a>에서 배포 상태를 확인한다.
-공개 다운로드가 준비되지 않았으면 키트를 받은 뒤 진행한다. 사용할 agent(Claude Code 또는 cucu)를 열고 다음과 같이 요청한다.</p>
-<p>Claude Code를 쓰면 이렇게 넣는다.</p>
-<pre><code class="language-text">~/Downloads/nexi-kit.zip 안의 INSTALL.txt를 읽고 그대로 설치해라.
-</code></pre>
-<p>cucu를 쓰면 이렇게 넣는다.</p>
-<pre><code class="language-text">~/Downloads/nexi-kit.zip을 ~/.cucu/skills/ 경로에 압축 해제하고, 앞으로 !nexi- 로 시작하는 명령어를 입력하면 이 경로의 파일을 읽고 지침에 따라 수행하도록 설정해라.
-</code></pre>
-<p>CuCu에서는 이 문서의 <code>/nexi-…</code> 프롬프트를 <code>!nexi-…</code>로 바꿔 넣는다. 지금 키트는 CuCu를 agent로 받지 않아 skill이 첫 환경 확인에서 멈춘다. 지원은 준비 중이다(P#275). CuCu TUI는 <code>/</code>로 시작하는 입력을 자기 명령으로 받는다. CuCu를 써도 리뷰하는 Codex에는 키트가 필요하다. 그래서 먼저 Claude Code나 Codex에 위의 <code>INSTALL.txt</code> 프롬프트를 넣어 스무 칸을 &quot;같음&quot;으로 맞추고, 그다음 CuCu 프롬프트로 <code>~/.cucu/skills</code>에 푼다. CuCu 위치는 아직 비교 표에 없으므로(P#275) 그곳에는 skill 폴더 열 개가 있는지만 본다.</p>
-<p>설치 절차는 zip의 <code>INSTALL.txt</code>에 있다. AI가 zip의 SHA-256과, skill마다 두 설치 위치(<code>~/.claude/skills</code>, <code>~/.codex/skills</code>)의
-비교 표를 보여 준다.</p>
-<ul>
-<li>&quot;다름&quot;이 있으면 예전에 설치한 같은 이름의 skill이다. 팀 전체가 같은 zip의 파일로 일해야 한다. AI가 예전 것을 백업하고 바꿀지 물으면 &quot;바꿔라&quot;라고 답한다.</li>
-<li>&quot;없음&quot;이 남으면 AI가 보여 준 빠진 파일과 오류를 AI·하네스 운영자와 보고 원인을 해결한 뒤 같은 프롬프트를 다시 넣는다.</li>
-</ul>
-<p>누군가 예전 skill을 계속 쓰려고 하면 그 사람 혼자 예외로 두지 않는다. 팀이 다른 키트를 쓰게 되므로 Step 1을 시작하지 않고
-AI·하네스 운영자에게 알린다. AI·하네스 운영자는 팀 전체가 쓸 zip 하나를 정해 메신저에 SHA-256과 함께 올리고, 다섯 사람 모두 그
-zip으로 이 Step을 다시 한다.</p>
-<p>설치나 교체가 끝나면 Claude Code와 Codex를 닫았다가 다시 연다. 각자 zip의 SHA-256, 키트 버전(<code>nexi-init/KIT_VERSION</code>), 비교 표를 메신저에 올린다.</p>
+<p>다섯 사람 모두 각자의 컴퓨터에서 <a href="../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 컴퓨터에 맞는 ZIP을 받는다.
+<a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>에 따라 SHA-256을 확인하고 키트를 설치한다.</p>
+<p>CuCu에서는 이 문서의 <code>/nexi-…</code> 프롬프트를 <code>!nexi-…</code>로 바꿔 넣는다.</p>
+<p>팀원은 설치 결과 표와 <code>nexi-init/KIT_VERSION</code> 값을 메신저에 올린다. 내려받은 ZIP의 파일명과 확인한 SHA-256도 함께 올린다.</p>
 <blockquote class="wiki-alert wiki-alert-note"><span class="wiki-alert-title">확인</span>
-<p>AI·하네스 운영자가 메신저에 올라온 것을 본다. 다섯 사람의 SHA-256과 키트 버전이 모두 같고, 다섯 사람의 표에서 스무 칸이 모두 &quot;같음&quot;이어야 한다. SHA-256이 다른 사람이 있거나 &quot;같음&quot;이 아닌 칸이 하나라도 있으면 Step 1을 시작하지 않는다. 키트를 새로 받으면 다섯 사람 모두 이 Step을 다시 한다.</p>
+<p>AI·하네스 운영자는 다섯 사람의 키트 버전이 같은지 본다. 각 ZIP의 SHA-256은 <a href="../assets/README.html#nexi-키트-내려받기">내려받기 표</a>에서 해당 파일의 값과 비교한다.
+사용할 CLI의 결과 표에서 모든 칸이 &quot;같음&quot;인지 본다. 하나라도 맞지 않으면 Step 1을 시작하지 않고 해당 팀원이 설치 절차를 다시 진행한다. 키트를 새로 받으면 다섯 사람 모두 이 Step을 다시 한다.</p>
 </blockquote>
 <h2 id="step-1-프로젝트를-시작한다">Step 1. 프로젝트를 시작한다</h2>
 <p><strong>PM.</strong> 폴더를 만들고 Claude Code를 연다.</p>

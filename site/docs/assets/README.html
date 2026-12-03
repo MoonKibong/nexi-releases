@@ -54,8 +54,20 @@ th { background: #eef4f7; }
 저장소, 이슈, PR은 GitHub를 쓴다. GitLab 같은 다른 서비스는 아직 지원하지 않는다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
-<p>현재 공개 다운로드는 준비 중이다. Rust 전환과 플랫폼별 검증을 마친 키트를 공개 배포할 예정이다.
-키트를 받은 뒤 아래 설치 절차를 진행한다.</p>
+<p>현재 판은 v2.0.2이며 키트 버전은 <code>067e5c506330</code>이다.
+설치 프로그램은 설치 위치를 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
+<p>터미널에서 <code>uname -sm</code>을 실행한다. 출력과 일치하는 행의 ZIP을 내려받는다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th scope="col">컴퓨터</th><th scope="col"><code>uname -sm</code> 결과</th><th scope="col">내려받기</th><th scope="col">SHA-256</th></tr>
+</thead>
+<tbody>
+<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>a9c0f6d536f871288e86c52fc733992d0076e094f73b3bb70d78f80a4e9b41c3</code></td></tr>
+<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>eaedcb752af04f4298d8af7ca340649c4e8606e57995d6949b232f6ba05f56bf</code></td></tr>
+<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>f9729db817262277480cfe33ed300fd5c449a2c55de8efa6ad32e2609f35ba0f</code></td></tr>
+</tbody>
+</table></div>
+<p>내려받은 ZIP의 SHA-256 확인과 설치는 <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</p>
 <p>키트에는 skill 열 개와 설치 안내(<code>INSTALL.txt</code>)가 들어 있다. <code>nexi-contract</code> 폴더에는
 <a href="../implementation-patterns/README.html">구현 패턴</a>도 들어 있다. skill끼리 서로의 폴더에 있는 파일(판정 형식, 수용 조건, 변경 지문
 스크립트, 구현 패턴)을 읽으므로 열 개를 같은 skill 폴더에 함께 설치한다.</p>
@@ -118,12 +130,6 @@ th { background: #eef4f7; }
 <td>선택 기능. 구현, Codex 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 연속 세 번째 REVISE에서 멈춘다. 병합은 하지 않는다</td>
 </tr>
 </tbody></table></div>
-<p><strong>설치.</strong> 내려받은 뒤 Claude Code를 열고 이렇게 넣는다.</p>
-<pre><code class="language-text">~/Downloads/nexi-kit.zip 안의 INSTALL.txt를 읽고 그대로 설치해라.
-</code></pre>
-<p>AI가 zip의 SHA-256과, skill마다 두 설치 위치(Claude Code, Codex)의 비교 표를 보여 준다. 스무 칸이 모두 &quot;같음&quot;이면 Claude Code와
-Codex를 닫았다가 다시 연다. 같은 이름의 예전 skill이 있으면 AI가 바꿀지 묻고, 바꾸라고 하면 백업한 뒤 바꾼다. 자세한 것은
-<a href="../start/00_PREPARE.html">준비</a>에 있다.</p>
 <p>skill마다 넣는 값, 하는 일, 멈추는 경우, 다음 프롬프트는 <a href="../reference/SKILLS.html">skill 참조</a>에 있다.</p>
 <p><strong>키트를 고칠 때(저장소 관리자).</strong> skill 원본을 고친 뒤 <code>make kit</code>로 zip을 다시 만든다. <code>make test</code>가 zip과 원본이 같은지 검사한다.</p>
 
