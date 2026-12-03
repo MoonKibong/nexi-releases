@@ -131,7 +131,13 @@ th { background: #eef4f7; }
 </tr>
 </tbody></table></div>
 <p>skill마다 넣는 값, 하는 일, 멈추는 경우, 다음 프롬프트는 <a href="../reference/SKILLS.html">skill 참조</a>에 있다.</p>
-<p><strong>키트를 고칠 때(저장소 관리자).</strong> skill 원본을 고친 뒤 <code>make kit</code>로 zip을 다시 만든다. <code>make test</code>가 zip과 원본이 같은지 검사한다.</p>
+<p><strong>키트를 고칠 때(저장소 관리자).</strong> skill 원본을 고친 뒤 아래 순서로 플랫폼별 ZIP 세 개를 만든다.</p>
+<ol>
+<li><code>make engine-dist</code>를 실행해 <code>engine/dist</code>에 플랫폼별 엔진을 만든다.</li>
+<li><code>make kit</code>를 실행해 macOS arm64, Linux x86_64, Linux arm64용 ZIP을 만든다. <code>engine/dist</code>가 없으면 첫 단계로 돌아간다.</li>
+<li>릴리스할 때 <code>make kit-check-release</code>를 실행한다. ZIP과 원본이 일치하는지 검사한다. 검사가 실패하면 원인을 해결한 뒤 검사를 다시 통과할 때까지 배포를 중단한다.</li>
+<li>검사가 통과하면 ZIP 세 개의 SHA-256을 구해 위 표에서 각 파일에 해당하는 값을 갱신한다.</li>
+</ol>
 
 </main>
 <nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">참조<a href="../reference/README.html">참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="참조 문서"><h2>참조</h2><ul><li><a href="../reference/README.html">참조</a></li><li><a href="../reference/ARTIFACTS.html">NEXI 산출물 참조</a></li><li><a href="../reference/CONCEPTS.html">개념 참조</a></li><li><a href="../reference/ENVIRONMENT.html">환경 프로필</a></li><li><a href="../reference/FORMS.html">양식</a></li><li><a href="../patterns/JAVA_SPRING_BOOT_PROFILE.html">Java Spring Boot 프로필</a></li><li><a href="../patterns/ONTOLOGY_ARCHITECTURE.html">온톨로지 참조 아키텍처</a></li><li><a href="../patterns/VERIFICATION_CONVENTION.html">검증 명령 규약</a></li><li><a aria-current="page" href="README.html">NEXI 키트</a></li></ul></nav></aside></div>

@@ -74,13 +74,13 @@ th { background: #eef4f7; }
 <pre><code class="language-sh">./install.sh --token "/경로/내 토큰.token"
 </code></pre></li>
 <li>화면에 표시된 설치 위치를 본다. 사용할 CLI의 skill 폴더가 모두 표시되면 <code>y</code>를 입력하고 Enter를 누른다. 필요한 위치가 빠져 있으면 설치를 취소하고 해당 CLI의 skill 폴더를 확인한다.</li>
-<li>설치가 끝나면 결과 표를 본다. 사용할 CLI의 모든 칸이 &quot;같음&quot;이면 해당 CLI를 닫았다가 다시 연다. 다른 결과가 있으면 아래 <a href="#이럴-때는">이럴 때는</a>을 따른다.</li>
+<li>설치가 끝나면 결과 표를 본다. 표의 모든 칸이 &quot;같음&quot;이면 사용하는 CLI를 닫았다가 다시 연다. 한 칸이라도 &quot;같음&quot;이 아니면 <a href="#이럴-때는">설치 문제 해결</a>을 따른다.</li>
 </ol>
 <p>팀에서는 각자 압축을 푼 폴더의 <code>nexi-init/KIT_VERSION</code> 값을 비교한다. 팀원 모두 같은 키트 버전으로 작업한다.</p>
-<p>CuCu에서는 <code>!nexi-init</code>처럼 NEXI 명령 앞에 <code>!</code>를 붙인다.</p>
+<p><code>~/.cucu/skills</code> 폴더가 있으면 같은 설치 명령으로 그곳에도 CuCu용 skill을 설치한다. CuCu에서는 <code>!nexi-init</code>처럼 NEXI 명령 앞에 <code>!</code>를 붙인다.</p>
 <h2 id="이럴-때는">이럴 때는</h2>
 <ul>
-<li>결과 표에 &quot;다름&quot;이나 &quot;없음&quot;이 있으면 설치 프로그램이 표시한 위치와 오류를 확인한다. 원인을 해결한 뒤 같은 설치 명령을 다시 실행한다.</li>
+<li>결과 표에 &quot;같음&quot;이 아닌 칸이 있으면 설치 프로그램이 표시한 위치와 오류를 확인한다. 원인을 해결한 뒤 같은 설치 명령을 다시 실행한다.</li>
 <li>키트가 새로 나왔다. 같은 방법으로 다시 설치한다. 진행 중인 프로젝트라면 팀 모두가 같은 키트로 바꾼다.</li>
 <li>Codex로 구현하고 싶다. 그때는 Claude Code가 읽기 전용으로 리뷰한다. Codex 안에서는 GitHub 명령이 실패할 수 있다. 그러면 AI가 로그인 상태와 실행 환경을 확인한다. 로그인이 안 됐으면 로그인한다. 샌드박스가 네트워크나 키체인을 막았으면 다시 로그인하지 않고, 샌드박스 밖 실행을 요청하거나 사람이 터미널에서 돌릴 명령을 알려 준다. 순서는 <a href="../how-to/CODEX_PRIMARY.html">Codex를 주 agent로 쓰기</a>에 있다.</li>
 </ul>
