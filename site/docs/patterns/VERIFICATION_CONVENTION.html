@@ -52,7 +52,7 @@ th { background: #eef4f7; }
 <p>작업 하나(<code>T#</code>)에는 검증 명령이 하나 이상 붙는다. 작업 계약서의 <code>## 검증 명령</code>에 적는 이 명령이 그 작업이 끝났는지를 판단하는
 근거다. <strong>명령이 약하면 agent가 만든 결과를 판단할 수단이 없다.</strong></p>
 <p>FDE가 <code>/nexi-contract</code>로 작업 계약서를 쓸 때 검증 명령도 함께 정하고, PM이 승인한다. 구현할 때 <code>/nexi-implement</code>가 새 검사마다
-실패(red)와 통과(green)를 <code>docs/evidence/T&lt;N&gt;.md</code>에 남긴다. 이미 있던 동작을 지키는 검사는 <code>regression</code>, 이 작업이 더하는 동작의
+대상 결함에서 실패한 근거(RED 또는 REPRO)와 최종 후보에서 통과한 근거(GREEN)를 <code>docs/evidence/T&lt;N&gt;.md</code>에 남긴다. 이미 있던 동작을 지키는 검사는 <code>regression</code>, 이 작업이 더하는 동작의
 검사는 <code>new</code>로 적힌다. 리뷰는 수용 기준과 검사 결과가 실제로 이어지는지 본다.</p>
 <h2 id="1-검증-명령이-갖출-요건">1. 검증 명령이 갖출 요건</h2>
 <p>다섯 가지를 모두 갖춰야 작업 계약에 넣을 수 있다.</p>
@@ -71,8 +71,8 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td>2</td>
-<td><strong>변경 전 탐지력을 확인한다</strong></td>
-<td>새 기능·결함 수정은 의도한 이유의 red를 확인한다. 기존 동작을 지키는 작업(마이그레이션·리팩터링)은 비교 기준이 되는 통과 결과를 남기고 뮤테이션 확인(3절)을 반드시 한다</td>
+<td><strong>대상 결함을 탐지하는지 확인한다</strong></td>
+<td>새 기능·결함 수정은 RED 또는 REPRO로 대상 결함을 탐지하는지 확인한다. 기존 동작을 지키는 작업(마이그레이션·리팩터링)은 비교 기준이 되는 통과 결과를 남기고 뮤테이션 확인(3절)을 반드시 한다</td>
 </tr>
 <tr>
 <td>3</td>
@@ -98,7 +98,7 @@ th { background: #eef4f7; }
 <p>기능 검사가 통과해도 성능, 보안, 접근성, 관측성, 복구 가능성은 따로다. 작업마다 무거운 시험을 붙이지 않고, 품질 요구와 배포 위험에
 맞춰 성능 예산, 보안 스캔, 접근성 점검, 로그·메트릭·알림, 복구 시험을 배포 계획에 넣는다. 담당자와 임계값을 정한다.</p>
 <h2 id="2-red-확인--실패했다가-아니라-맞는-이유로-실패했다">2. red 확인 — &quot;실패했다&quot;가 아니라 &quot;맞는 이유로 실패했다&quot;</h2>
-<p>새 기능·결함 수정에서 red를 볼 때 <strong>실패 메시지를 읽는다.</strong> 의도한 부재 때문에 실패해야 한다. 기존 동작을 보존하는 작업에서는 변경 전 통과 결과를 남기고, 별도 작업 공간에서 의도적으로 오류를 넣는다(3절).</p>
+<p>새 기능·결함 수정에서 구현자는 실패 메시지를 읽어 새 검사가 대상 결함 때문에 실패했는지 확인한다. 구현 전에 확인하면 RED, 최종 후보의 복사본에 결함을 되살려 같은 검사를 실행하면 REPRO다. 승인된 계약서가 구현 전 검사를 요구하면 그 순서를 따른다. 어느 경우든 같은 검사가 최종 후보에서 통과한 근거(GREEN)를 남긴다. 기존 동작을 보존하는 작업에서는 변경 전 통과 결과를 남기고, 별도 작업 공간에서 의도적으로 오류를 넣는다(3절).</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -278,7 +278,7 @@ drizzle 쿼리를 <strong>직접 재현해</strong> 단언한다. 서버 액션(
 <p>작업 계약서를 승인하기 전에 계획을 본다. 새 검사는 아직 만들어지지 않았다.</p>
 <ul>
 <li><input disabled="" type="checkbox"> 명령마다 종료코드로 판단한다</li>
-<li><input disabled="" type="checkbox"> 새 검사마다 구현 전에 어떤 확인 조건 때문에 실패해야 하는지 적혀 있다</li>
+<li><input disabled="" type="checkbox"> 새 검사마다 대상 결함에서 어떤 확인 조건 때문에 실패해야 하는지 적혀 있다. 구현 전에 실행해야 하는 검사가 있으면 그 순서도 적혀 있다</li>
 <li><input disabled="" type="checkbox"> 보존 작업(마이그레이션·리팩터링)은 비교 기준이 될 통과 결과를 남기고 뮤테이션 확인을 하도록 적혀 있다</li>
 <li><input disabled="" type="checkbox"> 빠른 검사와 전체 회귀 검사의 실행 시점이 작업 계약서에 있다</li>
 <li><input disabled="" type="checkbox"> 검사가 대상 코드를 실제로 호출하거나 검사한다(자기 사본이 아니다)</li>
@@ -288,9 +288,9 @@ drizzle 쿼리를 <strong>직접 재현해</strong> 단언한다. 서버 액션(
 </ul>
 <p>구현한 뒤, 리뷰를 맡기기 전에 증거 파일 <code>docs/evidence/T&lt;N&gt;.md</code>에서 실행 결과를 본다.</p>
 <ul>
-<li><input disabled="" type="checkbox"> 새 검사의 red가 적어 둔 확인 조건 때문에 실패했다(모듈 없음, 설정 오류가 아니다)</li>
+<li><input disabled="" type="checkbox"> 새 검사의 RED 또는 REPRO가 적어 둔 확인 조건 때문에 실패했다. 계약서가 구현 전 검사를 요구했다면 실행 기록이 그 순서와 일치한다</li>
 <li><input disabled="" type="checkbox"> 보존 작업은 비교 기준이 된 통과 결과와 뮤테이션 확인 결과가 있다(그 밖의 작업은 권장)</li>
-<li><input disabled="" type="checkbox"> 마지막으로 고친 뒤 모든 검사가 통과했다(green)</li>
+<li><input disabled="" type="checkbox"> 새 검사와 회귀 검사가 모두 최종 후보에서 통과했다(GREEN)</li>
 </ul>
 <p>명령은 작업 계약서의 <code>## 검증 명령</code>에 <strong>새 검사마다 하나씩</strong> 적는다. <code>/nexi-implement</code>가 명령마다 종료코드를 증거 파일에 남긴다.</p>
 

@@ -54,17 +54,17 @@ th { background: #eef4f7; }
 저장소, 이슈, PR은 GitHub를 쓴다. GitLab 같은 다른 서비스는 아직 지원하지 않는다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
-<p>현재 판은 v2.0.2이며 키트 버전은 <code>067e5c506330</code>이다.
-설치 프로그램은 설치 위치를 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
+<p>Claude Code와 Codex의 현재 판은 <a href="../reference/README.html#v21-릴리스">v2.1</a>이다. 키트 버전은 <code>b9dcc33628e1</code>, 엔진 커밋은 <code>9c88ec75</code>다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
+설치 프로그램은 설치 대상과 수행할 작업을 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
 <p>터미널에서 <code>uname -sm</code>을 실행한다. 출력과 일치하는 행의 ZIP을 내려받는다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th scope="col">컴퓨터</th><th scope="col"><code>uname -sm</code> 결과</th><th scope="col">내려받기</th><th scope="col">SHA-256</th></tr>
 </thead>
 <tbody>
-<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>a9c0f6d536f871288e86c52fc733992d0076e094f73b3bb70d78f80a4e9b41c3</code></td></tr>
-<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>eaedcb752af04f4298d8af7ca340649c4e8606e57995d6949b232f6ba05f56bf</code></td></tr>
-<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>f9729db817262277480cfe33ed300fd5c449a2c55de8efa6ad32e2609f35ba0f</code></td></tr>
+<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>3fe85dc6cca20edbb57f00f153ef228bbf426b93185e8495a419403940d73e72</code></td></tr>
+<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>078ba67b0ccb251a0a969d6459a272dad8ce8c944a7ec0af333d4bfa847d872c</code></td></tr>
+<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>b81b8b724a0956bd532b9c0a81c9268e390ba02c983f70e2f8b9abc55a1c430b</code></td></tr>
 </tbody>
 </table></div>
 <p>내려받은 ZIP의 SHA-256 확인과 설치는 <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</p>
@@ -107,7 +107,7 @@ th { background: #eef4f7; }
 <tr>
 <td><a href="../reference/skills/nexi-implement.html">nexi-implement</a></td>
 <td>Claude Code</td>
-<td>승인된 작업 계약서대로 구현한다. 새 검사가 먼저 실패하고 나중에 통과하는 것을 증거로 남긴다</td>
+<td>승인된 작업 계약서대로 구현한다. 새 검사가 대상 결함에서 실패하고 최종 후보에서 통과하는 근거를 남긴다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-review.html">nexi-review</a></td>
