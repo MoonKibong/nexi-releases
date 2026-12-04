@@ -146,7 +146,7 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 </li>
 <li><p>검토자는 <code>prepare</code>가 준비해 준 폴더에서, 지정된 commit을 리뷰한다. <code>prepare</code>는 리뷰할 수 있는 agent를 보여 주고 두 가지 중에 고르게 한다.</p>
 <ol>
-<li>지금 백그라운드로 리뷰 agent를 돌리고 판정을 자동으로 기록한다. 판정을 복사해 붙여 넣지 않는다. 기본 agent는 그 작업을 구현하지 않은 agent다. CuCu도 고를 수 있고(CuCu에 키트를 설치했을 때), 작업의 commit을 받은 임시 사본에서 리뷰한다. 리뷰가 그 사본을 바꾸면 판정을 쓰지 않는다.</li>
+<li>지금 백그라운드로 리뷰 agent를 돌리고 판정을 자동으로 기록한다. 판정을 복사해 붙여 넣지 않는다. 구현에 쓰지 않은 CLI를 우선 고른다. CuCu도 고를 수 있고(CuCu에 키트를 설치했을 때), 작업의 commit을 받은 임시 사본에서 리뷰한다. 리뷰가 그 사본을 바꾸면 판정을 쓰지 않는다.</li>
 <li>리뷰 프롬프트를 클립보드에 복사한다. 리뷰 agent를 따로 열어 붙여 넣고, 나온 판정을 <code>/nexi-review &lt;N&gt; record</code>에 붙여 넣는다.</li>
 </ol>
 <p>1은 리뷰가 끝날 때까지 최대 30분 걸린다. CuCu는 1로만 리뷰한다. <code>prepare</code>는 Claude Code나 Codex에서 연다.</p>
@@ -284,7 +284,7 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 <li>리뷰 뒤에 무언가 바뀌었다. 판정 기록 말고 코드, 작업 계약서, 증거, 스크린샷이 바뀌었으면 병합하지 않고 리뷰를 다시 받는다.</li>
 <li>병합은 됐는데 확인에서 걸렸다. 예를 들어 병합 직전에 다른 작업이 먼저 들어가, 리뷰한 상태 위에 병합되지 않았다. AI가 이슈를 닫지 않고(닫혔으면 다시 열고) 멈춘다. 이 작업은 끝난 것이 아니다. 이미 <code>main</code>에 들어간 변경을 어떻게 할지(예: 되돌리는 새 작업) PM이 정한다.</li>
 <li>push가 실패했다. 이슈와 PR을 열어 둔다. 원인을 해결한 뒤 같은 프롬프트를 다시 넣는다. AI가 이미 만든 commit을 push한다.</li>
-<li>REVISE가 세 번 이어졌거나 BLOCK이 나왔다. PM이 판정의 <code>원인 후보</code>를 보고(세 번째 REVISE나 예전 형식의 BLOCK이면 원인을 모두 따져 보고) 원인을 정해 이슈에 <code>결정: &lt;원인&gt; — &lt;다음 사람&gt; 차례</code> 댓글을 단다. 원인이 리뷰 독립성이면 댓글 없이 다른 agent가 같은 파일을 다시 리뷰한다. 원인별 다음 차례는 <a href="04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>의 표와 같고, 팀에서는 이렇게 나눈다.<ul>
+<li>REVISE가 세 번 이어졌거나 BLOCK이 나왔다. PM이 판정의 <code>원인 후보</code>를 보고(세 번째 REVISE나 예전 형식의 BLOCK이면 원인을 모두 따져 보고) 원인을 정해 이슈에 <code>결정: &lt;원인&gt; — &lt;다음 사람&gt; 차례</code> 댓글을 단다. 예전 키트에서 <code>원인 후보: 리뷰 독립성</code>으로 이미 <code>BLOCK</code>을 기록한 경우에는 댓글 없이 다른 CLI로 같은 변경을 다시 리뷰한다. 원인별 다음 차례는 <a href="04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>의 표와 같고, 팀에서는 이렇게 나눈다.<ul>
 <li>계약서: 댓글은 정확히 <code>결정: 계약서 — 개발자 차례</code>다. 개발자가 <code>/nexi-implement &lt;N&gt;</code>을 넣으면 AI가 작업을 push하고, 개발자가 이슈 담당자(FDE)면 고친 계약서 초안까지 올린다. 담당자가 아니면 <code>계약 변경 필요 — FDE 차례</code> 댓글을 달고 FDE가 <code>/nexi-contract &lt;N&gt;</code>으로 고친다. PM이 <code>/nexi-contract &lt;N&gt; approve</code>로 승인한다.</li>
 <li>작업 크기: PM이 <code>/nexi-backlog split &lt;N&gt;</code>으로 나눈다. AI가 그 작업의 PR을 병합하지 않고 닫는다. 개발자는 옛 폴더를 그대로 두고 <code>/nexi-init clone</code>으로 받은 새 폴더에서 이어 간다. 나눈 작업은 FDE가 <code>next</code>로 골라 작업 계약서부터 다시 시작한다.</li>
 <li>디자인 기준: PM이 <code>/nexi-backlog change</code>(디자인)와 <code>/nexi-backlog split &lt;N&gt;</code>을 한다.</li>

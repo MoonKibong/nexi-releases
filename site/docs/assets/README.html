@@ -50,7 +50,7 @@ th { background: #eef4f7; }
 언제: 프로젝트를 시작하기 전, 키트가 새로 나왔을 때 ·
 읽은 뒤: 키트를 내려받아 Claude Code와 Codex에 설치한다.</blockquote>
 <p>NEXI 키트는 요구사항 분석부터 작업 계약서, 구현, 리뷰, 병합, 마무리까지 <a href="../start/README.html">시작하기</a>의 모든 단계를
-프롬프트로 진행하는 skill 열 개다. Claude Code가 문서와 코드를 쓰고, 구현하지 않은 쪽(보통 Codex)이 읽기 전용으로 리뷰한다.
+프롬프트로 진행하는 skill 열 개다. 보통 Claude Code로 문서와 코드를 쓴다. 리뷰는 새 읽기 전용 세션에서 하며, 구현에 쓰지 않은 CLI를 우선 고른다.
 저장소, 이슈, PR은 GitHub를 쓴다. GitLab 같은 다른 서비스는 아직 지원하지 않는다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
@@ -112,7 +112,7 @@ th { background: #eef4f7; }
 <tr>
 <td><a href="../reference/skills/nexi-review.html">nexi-review</a></td>
 <td>Codex, Claude Code</td>
-<td>구현하지 않은 agent(보통 Codex)가 읽기 전용으로 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. 판정 기록은 Claude Code가 남긴다</td>
+<td>구현에 쓰지 않은 CLI를 우선 골라 새 읽기 전용 세션에서 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. 검토자가 판정을 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-merge.html">nexi-merge</a></td>
@@ -126,8 +126,8 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-run.html">nexi-run</a></td>
-<td>Claude Code</td>
-<td>선택 기능. 구현, Codex 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 연속 세 번째 REVISE에서 멈춘다. 병합은 하지 않는다</td>
+<td>Claude Code, Codex</td>
+<td>선택 기능. 구현, 새 읽기 전용 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 연속 세 번째 REVISE에서 멈춘다. 병합은 하지 않는다</td>
 </tr>
 </tbody></table></div>
 <p>skill마다 넣는 값, 하는 일, 멈추는 경우, 다음 프롬프트는 <a href="../reference/SKILLS.html">skill 참조</a>에 있다.</p>

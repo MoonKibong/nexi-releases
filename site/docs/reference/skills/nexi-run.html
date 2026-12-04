@@ -51,12 +51,12 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 승인된 작업 계약서와 nexi-implement의 입력, 사용할 수 있는 Codex 리뷰 환경.</li>
-<li>실행하는 사람: Claude Code에서 개발자가 실행한다. Codex가 구현한 작업은 일반 nexi-review 경로를 쓴다.</li>
+<li>입력: 승인된 작업 계약서와 nexi-implement의 입력, 새 읽기 전용 리뷰를 실행할 수 있는 CLI.</li>
+<li>실행하는 사람: 개발자가 사용할 CLI에서 실행한다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
-<p>구현, 리뷰, 판정 기록을 한 번에 돌린다. Claude Code에서만 쓴다.</p>
+<p>구현, 리뷰, 판정 기록을 한 번에 돌린다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -68,13 +68,13 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-run &lt;N&gt;</code></td>
 <td>개발자</td>
-<td><code>nexi-implement</code> 규칙으로 구현하고, Codex(<code>gpt-6-astra</code>)가 읽기 전용으로 리뷰한 판정을 기록한다. 첫째와 둘째 REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
+<td><code>nexi-implement</code> 규칙으로 구현하고, 새 읽기 전용 세션에서 리뷰한 판정을 기록한다. 첫째와 둘째 REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
 </tr>
 </tbody></table></div>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
 <li>APPROVE, BLOCK, 연속 세 번째 REVISE가 나왔다. 시작할 때 기록된 마지막 판정이 지금 파일에 그대로 해당하고 이 셋 가운데 하나여도 구현하지 않고 그 판정을 보여 준다.</li>
-<li>Codex가 실패하거나 시간이 초과됐거나 판정이 아닌 답을 냈다.</li>
+<li>리뷰 실행이 실패하거나 시간이 초과됐거나 판정이 아닌 답이 왔다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
 <p>다음: APPROVE면 판정과 증거를 읽은 뒤 <code>/nexi-merge &lt;N&gt;</code>(팀은 먼저 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>).</p>
@@ -82,7 +82,7 @@ th { background: #eef4f7; }
 <p>같은 명령은 현재 파일에 여전히 맞는 마지막 판정을 먼저 읽는다. APPROVE면 구현을 되풀이하지 않고 증거를 보여 준다.
 낡은 판정은 더 이상 맞지 않는 이유를 보인다. 리뷰의 실패·시간 초과·판정 형식 오류는 결과를 보여 주고 멈춘다.
 리뷰가 실행되는 동안 끝날 때까지 기다리고, 판정 기록을 건너뛰지 않는다.</p>
-<p>같은 agent 리뷰는 <a href="nexi-review.html">리뷰 참조</a>의 사람 선택과 위험 제한을 따른다.
+<p>키트는 구성원이 지정한 리뷰 CLI와 모델을 쓴다. CLI를 지정하지 않으면 구현에 쓰지 않은 CLI를 우선 고르고, 그런 CLI가 없으면 같은 CLI로 리뷰한다. 병합할 때의 위험 승인은 <a href="../PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>을 따른다.
 세 번째·네 번째 REVISE의 한정된 계속 결정은 <a href="COMMON.html#block-%EB%98%90%EB%8A%94-%EC%84%B8-%EB%B2%88%EC%A7%B8-%EC%97%B0%EC%86%8D-revise">공통 규칙</a>을 따른다.
 다섯 번째 REVISE와 BLOCK은 사람이 다음 차례를 정한다.</p>
 <h2 id="남는-것">남는 것</h2>

@@ -73,8 +73,8 @@ th { background: #eef4f7; }
 <td>이 프로젝트의 검사를 돌릴 실행 환경, 화면 작업이면 브라우저</td>
 </tr>
 <tr>
-<td>구현한 agent와 다른 agent가 읽기 전용으로 리뷰하고, 판정을 원문 그대로 기록한다</td>
-<td>서로 다른 agent 둘, 리뷰 agent의 읽기 전용 실행</td>
+<td>구현에 쓰지 않은 CLI를 우선 고른다. 새 읽기 전용 세션에서 리뷰하고 판정을 원문 그대로 기록한다</td>
+<td>새 읽기 전용 리뷰 세션을 열 수 있는 CLI</td>
 </tr>
 <tr>
 <td>리뷰한 내용 그대로 <code>main</code>에 들어가고 이슈가 닫혀야 수용이다</td>
@@ -89,8 +89,7 @@ th { background: #eef4f7; }
 <td>저장소 밖에서 설정을 준비할 방법</td>
 </tr>
 </tbody></table></div>
-<p>예외는 하나다. 리뷰를 맡을 다른 agent를 쓸 수 없을 때(예: 사용 한도), 사람이 고르면 같은 agent가 따로 연 읽기 전용 세션에서 리뷰한다. 다만 데이터를 지우거나 덮어쓰는 변경, 권한과 역할을 바꾸는 변경, 기존 데이터를 옮기는 변경, 프로젝트 밖의 데이터나 서비스에 닿을 수 있는 명령은 같은 agent 리뷰로 수용하지 않는다. 다른 agent를 다시 쓸 수 있을 때까지 기다린다.
-판정에 그 사실과 이유가 남는다.</p>
+<p>리뷰를 맡긴 구성원이 CLI와 모델을 지정할 수 있다. 같은 CLI를 골라도 키트가 별도의 새 읽기 전용 세션에서 리뷰한다. 병합할 때 한 번 받는 위험 승인은 <a href="PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>에 있다.</p>
 <h2 id="고객마다-정하는-것">고객마다 정하는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -112,7 +111,7 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td>agent 조합</td>
-<td>Claude Code 구현과 Codex 리뷰, 또는 그 반대</td>
+<td>기본 조합으로 Claude Code 구현과 Codex 리뷰, 또는 그 반대를 제안할지</td>
 <td>환경 프로필(<code>Agents:</code>)</td>
 </tr>
 <tr>
@@ -161,10 +160,10 @@ Agents: claude-code+codex | codex+claude-code
 Data: cloud-ok | internal-only
 </code></pre>
 <ul>
-<li>줄이 없으면 지금의 기본값이다. <code>Forge: github</code>, <code>Data: cloud-ok</code>이고, <code>Agents:</code>가 없으면 어느 쪽이 구현하든 다른 쪽이 리뷰한다.</li>
-<li>모든 skill이 시작할 때 이 절을 확인한다. 같은 줄이 둘이거나, 값이 비었거나, <code>Forge:</code>와 <code>Data:</code>가 목록에 없는 값이면 아무것도 바꾸지 않고 멈춘다. 고친 뒤 같은 프롬프트를 다시 넣는다.</li>
+<li>줄을 생략하면 <code>Forge:</code>는 <code>github</code>, <code>Data:</code>는 <code>cloud-ok</code>를 쓴다. <code>Agents:</code> 줄을 생략하면 기본 조합 없이 작업별로 CLI를 고른다.</li>
+<li>모든 skill이 시작할 때 이 절을 확인한다. <code>Forge:</code>나 <code>Data:</code>의 줄이 중복되거나 값이 비었거나 목록에 없으면 아무것도 바꾸지 않고 멈춘다. 고친 뒤 같은 프롬프트를 다시 넣는다.</li>
 <li><code>Data: internal-only</code>이면 모든 skill이 멈춘다. 지금 키트가 다루는 agent 조합은 모두 클라우드 AI를 쓰기 때문이다.</li>
-<li><code>Agents:</code>가 있으면 맡은 쪽이 아닌 agent가 구현이나 리뷰를 하려 할 때 멈춘다. 리뷰 agent를 쓸 수 없어 사람이 같은 agent 리뷰를 고른 경우는 허용한다. <code>nexi-run</code>은 <code>claude-code+codex</code>일 때만 돈다. 목록에 없는 <code>Agents:</code> 값이면 <code>nexi-init</code>, <code>nexi-implement</code>, <code>nexi-review</code>, <code>nexi-run</code>이 멈춘다(어댑터가 필요하다). 다른 skill은 그대로 돈다.</li>
+<li><code>Agents:</code>는 구현과 리뷰의 기본 CLI를 제안한다. 구성원은 작업마다 다른 CLI나 모델을 고를 수 있다. 값이 목록에 없거나 비었거나 줄이 중복되면 키트가 <code>NOTE</code>를 표시하고 기본 조합 없이 진행한다.</li>
 <li><code>Forge: gitlab</code>이면 어댑터(P#251)가 나오기 전까지 모든 skill이 멈춘다.</li>
 </ul>
 <h2 id="착수-합의에서-판정하기">착수 합의에서 판정하기</h2>

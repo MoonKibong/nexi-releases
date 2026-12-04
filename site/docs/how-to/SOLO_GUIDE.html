@@ -49,7 +49,7 @@ th { background: #eef4f7; }
 <blockquote class="reading-guide"><strong>읽기 안내</strong> — 누가: 혼자 프로젝트를 맡는 사람 ·
 언제: 요구사항을 받아 새 프로젝트를 시작할 때 ·
 읽은 뒤: 요구사항 승인부터 작업 반복, 최종 확인까지 진행한다.</blockquote>
-<p>혼자는 한 사람이 PM·FDE·개발자 역할을 맡는다. 구현을 리뷰하는 agent는 구현한 agent와 달라야 한다.
+<p>혼자는 한 사람이 PM·FDE·개발자 역할을 맡는다. 리뷰는 새 읽기 전용 세션에서 하고, 구현에 쓰지 않은 CLI를 우선 고른다.
 작업의 변경은 로컬 <code>main</code>에 두고, APPROVE 뒤 <code>nexi-merge</code>가 commit하고 push한다.</p>
 <p>단계별 프롬프트와 연습용 요구사항은 <a href="../practice/CRM_SOLO_REPRODUCTION.html">혼자 CRM 만들어 보기</a>에 있다.</p>
 <h2 id="준비">준비</h2>
@@ -141,7 +141,7 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td>독립 리뷰</td>
-<td>다른 agent에서 <code>nexi-review skill로 T#&lt;N&gt;을 리뷰해라.</code></td>
+<td><a href="../start/04_TASK_CYCLE.html#4-다른-agent에게-리뷰를-맡긴다">작업 순환의 리뷰 방식</a>에 따라 <code>nexi-review skill로 T#&lt;N&gt;을 리뷰해라.</code>를 넣는다.</td>
 <td>현재 변경과 증거를 읽은 판정이 나온다. 리뷰는 읽기 전용이다.</td>
 </tr>
 <tr>
