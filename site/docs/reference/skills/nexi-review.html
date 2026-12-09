@@ -53,7 +53,7 @@ th { background: #eef4f7; }
 <ul>
 <li>입력: 작업 계약서, 증거, 변경 파일과 화면 PNG. 팀은 prepare가 정한 commit과 폴더에서 리뷰한다.</li>
 <li>실행하는 사람: 리뷰 agent가 새 읽기 전용 세션에서 판정하고 검토자가 판정을 기록한다.</li>
-<li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 아래 절차는 <a href="../../assets/README.html#nexi-키트-내려받기">현재 배포 중인 v2.2.4 키트</a>(<code>9bda01777b59</code>) 기준이다.</li>
+<li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 아래 절차는 <a href="../../assets/README.html#nexi-키트-내려받기">현재 배포 중인 v2.2.4 키트</a>(<code>835d9f61646f</code>) 기준이다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
 <p>리뷰 agent는 구현에 쓴 세션과 별개인 새 읽기 전용 세션에서 변경과 증거를 검토한다.</p>
@@ -86,6 +86,10 @@ th { background: #eef4f7; }
 <td>개발자가 직접 기록한 APPROVE(<code>nexi-run</code> 등)를 검토자가 확인하고 이슈에 PM 병합 차례를 알린다</td>
 </tr>
 </tbody></table></div>
+<p id="팀-확인-댓글">팀에서 개발자가 APPROVE를 기록하면 다른 검토자가 판정과 증거를 대조한다. 사람이 확인하면 검토자는 기준, 작업 브랜치의 head, PR과 로그인 계정이 그대로인지 다시 확인한다. 하나라도 바뀌었으면 처음부터 다시 확인한다.</p>
+<p>같은 head에 유효한 확인 댓글이 이미 있으면 확인됐다고 알리고 마친다. 없으면 검토자는 아래 두 줄을 작업 이슈의 댓글 하나에 함께 올린다. <code>&lt;R&gt;</code>, <code>&lt;B&gt;</code>, <code>&lt;H&gt;</code>에는 각각 리뷰한 commit, 그 기준 commit, 현재 PR head의 전체 해시를 넣는다. <code>&lt;login&gt;</code>에는 검토자 본인의 GitHub 로그인 이름을, <code>&lt;BASE_BINDING&gt;</code>에는 확인한 기준의 binding JSON을 넣는다.</p>
+<pre><code class="language-text">검토자 확인 — PM 병합 차례 &lt;R&gt; · base &lt;B&gt; · head &lt;H&gt; · 확인한 사람: &lt;login&gt;
+base binding: &lt;BASE_BINDING&gt;</code></pre>
 <p>리뷰를 맡긴 사람은 구현에 쓰지 않은 CLI를 우선 고른다. 보통 Claude Code로 구현하면 Codex, Codex로 구현하면 Claude Code를 쓴다. CuCu(Vela) 팀 작업 흐름은 미리보기다. 팀의 <code>prepare</code>에서 백그라운드 리뷰를 고르면 Vela(CuCu)도 쓸 수 있다.</p>
 <p>CLI를 지정하지 않으면 키트는 실행 가능한 다른 CLI를 우선 고른다. 다른 CLI가 없으면 구현에 쓴 CLI로 새 읽기 전용 리뷰를 시작한다. 팀의 검토자는 같은 CLI로 리뷰할 때 <code>prepare</code>에서 백그라운드 리뷰를 고른다. 키트가 보여 준 기본 선택을 쓰거나 설치된 다른 CLI를 고를 수 있다. 사람이 CLI나 모델을 지정하면 키트는 그 선택을 따른다. 지정한 CLI나 모델을 실행할 수 없거나 리뷰 실행에 실패하면 키트가 결과를 보여 주고, 리뷰를 맡긴 사람이 다음에 쓸 CLI와 모델을 정한다.</p>
 <p>리뷰 agent는 실행 환경에 표시된 CLI와 모델을 <code>reviewer:</code>에 적는다. CLI만 확인되면 CLI를 적고, 둘 다 확인할 수 없으면 <code>unknown</code>으로 적는다. 키트로 실행한 리뷰에는 실행기가 CLI, 모델, 세션 ID를 기록한다. 키트는 증거의 <code>implemented by:</code>와 리뷰의 CLI를 대조한다.</p>
