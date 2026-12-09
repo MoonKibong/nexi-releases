@@ -68,7 +68,7 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-run &lt;N&gt;</code></td>
 <td>개발자</td>
-<td><code>nexi-implement</code> 규칙으로 구현하고, 새 읽기 전용 세션에서 리뷰한 판정을 기록한다. 첫째와 둘째 REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
+<td><code>nexi-implement</code> 규칙으로 구현하고, 리뷰 기준 commit을 확인한 뒤 새 읽기 전용 세션에서 리뷰한 판정을 기록한다. 기준 commit을 정할 수 없으면 리뷰를 시작하기 전에 멈춘다. 첫째와 둘째 REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
 </tr>
 </tbody></table></div>
 <h2 id="멈추는-경우">멈추는 경우</h2>
@@ -83,7 +83,7 @@ th { background: #eef4f7; }
 낡은 판정은 더 이상 맞지 않는 이유를 보인다. 리뷰의 실패·시간 초과·판정 형식 오류는 결과를 보여 주고 멈춘다.
 리뷰가 실행되는 동안 끝날 때까지 기다리고, 판정 기록을 건너뛰지 않는다.</p>
 <p>키트는 구성원이 지정한 리뷰 CLI와 모델을 쓴다. CLI를 지정하지 않으면 구현에 쓰지 않은 CLI를 우선 고르고, 그런 CLI가 없으면 같은 CLI로 리뷰한다. 병합할 때의 위험 승인은 <a href="../PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>을 따른다.
-세 번째·네 번째 REVISE의 한정된 계속 결정은 <a href="COMMON.html#block-%EB%98%90%EB%8A%94-%EC%84%B8-%EB%B2%88%EC%A7%B8-%EC%97%B0%EC%86%8D-revise">공통 규칙</a>을 따른다.
+세 번째·네 번째 REVISE의 구현 수정과 계속 결정은 <a href="COMMON.html#block-%EB%98%90%EB%8A%94-%EC%84%B8-%EB%B2%88%EC%A7%B8-%EC%97%B0%EC%86%8D-revise">공통 규칙</a>을 따른다.
 다섯 번째 REVISE와 BLOCK은 사람이 다음 차례를 정한다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>

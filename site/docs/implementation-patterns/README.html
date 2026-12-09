@@ -55,8 +55,8 @@ th { background: #eef4f7; }
 <h2 id="사용하는-방법">사용하는 방법</h2>
 <p>NEXI 키트에도 같은 패턴이 들어 있다(<code>nexi-contract/references/patterns/</code>).</p>
 <ol>
-<li><a href="../reference/ARTIFACTS.html#%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98-%ED%8C%8C%EC%9D%BC">작업 계약서</a>를 쓸 때 AI(<code>nexi-contract</code>)가 아래 자산 목록의 &quot;적용 시점&quot;을 그 작업의 이슈, 요구사항 결정 문서(REQ-CONTEXT), 산출물과 맞춰 해당할 수 있는 패턴을 보인다. 앞서 수용된 작업이 같은 판의 패턴을 적용으로 정했으면 묻지 않고 따르고, 그렇지 않은 패턴마다 적용할지, 해당하지 않는지, 예외를 둘지 사람에게 묻는다. 해당 여부는 작업마다 따로 본다.</li>
-<li>적용하는 패턴의 <strong>적용 전 결정</strong>은 고객 정책이다. 요구사항 결정 문서에서 정하고, 작업 계약서에서 정하지 않는다. 요구사항을 정할 때 AI(<code>nexi-requirements decide</code>)가 해당할 수 있는 패턴의 적용 전 결정을 결정이나 질문으로 올린다. 결정이 없으면 계약서를 쓰기 전에 요구사항 결정에 더한다.</li>
+<li><a href="../reference/ARTIFACTS.html#저장소의-파일">작업 계약서</a>를 쓰는 동안 AI(<a href="../reference/SKILLS.html#nexi-contract"><code>nexi-contract</code></a>)가 아래 자산 목록의 &quot;적용 시점&quot;을 그 작업의 이슈, 요구사항 결정 문서(REQ-CONTEXT), 산출물과 맞춰 본다. 산출물이 맞는 조건을 밝힐 수 있는 패턴만 계약서 초안에 <code>제안</code>으로 넣는다. 맞는 패턴이 없으면 아무것도 묻지 않고 패턴 절 없이 초안을 쓴다. 패턴 검토를 요청하면 패턴마다 결과와 이유를 보여 준다. 이 작업에 적용되는 승인된 <code>해당 없음</code> 결정이 있으면 <code>다시 판단할 때:</code> 조건에 해당할 때만 다시 판단한다. 기준 commit에 있는 승인된 계약서가 같은 판의 패턴을 이미 썼으면 따로 묻지 않고 그 계약서를 근거로 적는다. 계약서를 승인하면 초안에 넣은 패턴도 함께 승인된다. 자세한 흐름은 <a href="../start/04_TASK_CYCLE.html#2-작업-계약서를-쓰고-승인한다">작업 순환의 계약서 절</a>에 있다.</li>
+<li>적용하는 패턴의 <strong>적용 전 결정</strong>은 고객 정책이다. 요구사항 결정 문서에서 정하고, 작업 계약서에서 정하지 않는다. 요구사항을 정할 때 AI(<a href="../reference/SKILLS.html#nexi-requirements"><code>nexi-requirements decide</code></a>)가 해당할 수 있는 패턴의 적용 전 결정을 결정이나 질문으로 올린다. 결정이 없는 패턴은 초안의 승인 대상에서 빠지고, 빠진 결정과 함께 따로 보인다. 그 패턴을 넣으려면 요구사항 결정에 더한다.</li>
 <li><strong>반드시 지킬 조건</strong> 가운데 그 작업에 해당하는 것을 <a href="../reference/ARTIFACTS.html#%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98-%ED%8C%8C%EC%9D%BC">수용 기준</a>으로, <strong>검증 계약</strong>의 해당 항목을 검증 명령으로 옮긴다. 해당하지 않는 조건은 이유를 적는다.</li>
 <li>고객 요구 때문에 조건 하나를 따르지 않아야 하면 계약서에서 그 조건을 빼지 않는다. 요구사항 결정에 패턴 예외로 남기고, 고객 측 결정자의 이름과 날짜를 받는다. <code>[보안]</code> 조건의 예외는 보안·데이터 담당자도 받아들여야 한다. 예외는 조건 하나에만 해당하고, 같은 패턴의 다른 조건은 그대로 지킨다.</li>
 <li>기술스택 프로필은 구현 후보일 뿐이다. 아직 만든 프로필은 없다. 그동안은 프레임워크의 공식 보안 지침을 쓴다. 프로젝트가 실제로 쓰는 프레임워크·버전·보안 정책을 확인한 뒤 쓴다.</li>

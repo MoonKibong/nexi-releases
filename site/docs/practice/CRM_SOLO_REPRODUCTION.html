@@ -145,7 +145,7 @@ commit 전에 끊겼으면 AI가 그 변경을 승인하는지 다시 묻는다.
 <p>AI가 보여 준 이슈 표가 골격 → 코드 표준 → 디자인 시스템 → 기능 순서인지, 이슈마다 적힌 선행 작업이 맞는지, 하루를 넘을 것 같은 이슈가 없는지 본다. 크면 쪼개 달라고 한다.</p>
 </blockquote>
 <h2 id="step-4-작업-하나를-끝낸다-작업마다-반복">Step 4. 작업 하나를 끝낸다 (작업마다 반복)</h2>
-<p>작업을 시작할 때마다 넣는다. AI가 선행 작업이 모두 원격 <code>main</code>에 수용된 열린 이슈 가운데 번호가 가장 작은 것을 고른다.</p>
+<p>작업을 시작할 때마다 넣는다. AI가 선행 작업이 모두 원격 <code>main</code>에 수용된 열린 이슈 가운데 하나를 <a href="../start/03_BACKLOG.html#다음-작업-고르기">다음 작업 고르기</a>의 순서로 고른다. 마일스톤과 <code>입력 대기:</code> 줄이 없으면 번호가 가장 작은 작업을 고른다.</p>
 <pre><code class="language-text">/nexi-backlog next
 </code></pre>
 <p>AI가 멈췄으면 앞 작업이 덜 끝난 것이다. AI가 알려 준 대로 한다. push하지 못한 반영이면 <code>/nexi-merge &lt;번호&gt;</code>를 다시 넣고, 그 밖이면
@@ -157,10 +157,11 @@ commit 전에 끊겼으면 AI가 그 변경을 승인하는지 다시 묻는다.
 보여 준다. 첫 작업(골격)이면 계약서에 실행 환경 버전과 테스트 준비 순서가 들어간다. REQ-CONTEXT에 런타임이나 패키지 관리자가
 없다고 AI가 멈추면 2-3으로 돌아가 <code>/nexi-requirements decide</code>에 그 결정을 적어 넣고 <code>/nexi-requirements approve</code>로 승인한 뒤
 <code>/nexi-contract &lt;N&gt;</code>을 다시 넣는다.</p>
-<p>계약서를 쓰기 전에 AI가 해당할 수 있는 구현 패턴을 이유와 함께 보이고, 앞서 수용된 작업이 같은 판으로 <code>적용</code>하지 않은 패턴마다 <code>적용</code>, <code>해당 없음</code>, <code>예외</code>를 묻는다
-(<a href="../start/04_TASK_CYCLE.html#2-%EC%9E%91%EC%97%85-%EA%B3%84%EC%95%BD%EC%84%9C%EB%A5%BC-%EC%93%B0%EA%B3%A0-%EC%8A%B9%EC%9D%B8%ED%95%9C%EB%8B%A4">작업 순환</a>). 고객 목록 같은 목록 작업이면 권한 부여와 데이터 격리, 페이지네이션과
-조회, 입력 검증과 오류 응답, 테스트 데이터 격리가 나오는지 본다. 초간단 요구사항처럼 로그인과 역할이 없으면 인증과 권한 패턴이
-<code>해당 없음</code>인지 본다. 패턴이 요구하는 값이 REQ-CONTEXT에 없다고 AI가 멈추면 2-3으로 돌아가 <code>decide</code>와 <code>approve</code>로 그 값을 정한 뒤
+<p>AI가 <a href="../start/04_TASK_CYCLE.html#2-작업-계약서를-쓰고-승인한다">작업 순환의 계약서 절</a>에 따라 초안을 쓰면서 맞는 패턴을 <code>제안</code>으로 넣는다. 패턴마다 따로 묻지 않는다.
+이 작업에 적용되는 승인된 <code>해당 없음</code> 결정이 있으면 AI는 다시 판단할 조건에 해당할 때만 그 패턴을 다시 본다. 고객 목록 같은 목록 작업이면
+초안의 <code>## 적용 패턴</code>에 권한 부여와 데이터 격리, 페이지네이션과 조회, 입력 검증과 오류 응답, 테스트 데이터 격리가 나오는지 본다. 초간단 요구사항처럼
+로그인과 역할이 없으면 인증과 권한 패턴은 초안에 나오지 않는다. 뺀 이유를 보려면 AI에게 패턴 검토를 요청한다. 패턴이 요구하는 값이 REQ-CONTEXT에 없으면 AI는
+그 패턴을 승인 대상에서 빼고 빠진 결정과 함께 초안 옆에 보인다. 그 패턴 없이 초안을 이어서 읽고 승인해도 된다. 그 패턴을 넣으려면 2-3으로 돌아가 <code>decide</code>와 <code>approve</code>로 그 값을 정한 뒤
 <code>/nexi-contract &lt;N&gt;</code>을 다시 넣는다.</p>
 <p><code>docs/contracts/T&lt;N&gt;.md</code>와 점검 표를 읽는다. 산출물이 하나인지, 수용 기준마다 확인 방법이 있는지, 새 검사가 그 기준을 실제로
 검사하는지, 화면 작업이면 찍을 화면이 적혀 있는지 본다. 점검 표에 &quot;질문&quot;이 있으면 정해서 AI에게 말한다. 고칠 것은 AI에게 말한다.</p>
@@ -187,16 +188,13 @@ docs/design/BRIEF.md도 승인한다.
 <p>계약서를 승인한 뒤 REQ-CONTEXT가 바뀌었으면 AI가 구현하지 않고 멈춘다. <code>/nexi-contract &lt;N&gt;</code>으로 계약서를 다시 쓰게 하고 4-2처럼
 승인한 뒤 <code>/nexi-implement &lt;N&gt;</code>을 다시 넣는다.</p>
 <h3 id="4-4-리뷰">4-4. 리뷰</h3>
-<p>터미널을 하나 더 열어 지금 작업하는 폴더(Step 1에서 만든 <code>crm</code>, 작업을 나눈 뒤에는 새로
-받은 폴더)로 가서 Codex를 모델 <code>gpt-6-astra</code>, 읽기
-전용으로 연다.</p>
-<pre><code class="language-sh">cd crm   # 작업을 나눈 뒤에는 새로 받은 폴더
-codex --model gpt-6-astra --sandbox read-only
-</code></pre>
+<p>터미널을 하나 더 열어 구현이 끝날 때 <code>다음:</code> 줄이 알려 준 폴더로 이동한다. 그곳에서 Codex를 읽기 전용으로 연다.</p>
+<pre><code class="language-sh">codex --model gpt-6-astra --sandbox read-only</code></pre>
 <p>Codex에서 <code>/status</code>로 모델이 <code>gpt-6-astra</code>인지 본다. 이 모델을 쓸 수 없다고 나오면 다른 모델로 리뷰하지 않고 멈춘다. 어느 모델로
 바꿀지는 사람이 정한다. Claude Code가 &quot;Astra&quot;라는 이름을 붙여 돌린 검토는 이 리뷰가 아니다.</p>
-<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라.
-</code></pre>
+<p>Claude Code의 <code>다음:</code> 줄에 나온 리뷰 요청 전체를 그대로 넣는다.</p>
+<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라. BASE_PIN은 &lt;AI가 보여 준 JSON&gt;이다.</code></pre>
+<p>요청에 <code>BASE_PIN</code>이 없으면 판정 없이 멈춘다. 요청을 잃었으면 Claude Code에서 <code>/nexi-review &lt;N&gt; prepare</code>로 다시 받는다.</p>
 <p>Codex가 쓰기 권한을 달라고 하면 거절한다. 리뷰하는 쪽은 파일을 바꾸지 않는다. 판정의 <code>기준별 판단</code>에 수용 기준마다 판단이 있는지,
 화면 작업이면 <code>PNG별 대조</code>에 PNG마다 줄이 있는지 본다. 빠졌으면 Codex에 &quot;근거가 빠졌다. 처음부터 다시 리뷰해라&quot;라고 한다.</p>
 <p>판정이 나오면 무엇이든(APPROVE, REVISE, BLOCK) 파일을 고치기 전에 Codex의 답을 복사해 Claude Code에 넣는다.</p>
@@ -212,8 +210,8 @@ commit된다. 다음 리뷰는 이 파일의 앞선 판정을 읽는다. 형식�
 <p>REVISE면 판정을 남긴 뒤 Claude Code에 넣는다. skill이 남긴 판정을 읽고 고친다.</p>
 <pre><code class="language-text">/nexi-implement &lt;N&gt;
 </code></pre>
-<p>그다음 Codex에 넣는다.</p>
-<pre><code class="language-text">고쳤다. nexi-review skill로 T#&lt;N&gt;을 다시 리뷰해라.
+<p>Codex에 <code>다음:</code> 줄의 재리뷰 요청 전체를 넣는다.</p>
+<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 다시 리뷰해라. BASE_PIN은 &lt;AI가 보여 준 JSON&gt;이다.
 </code></pre>
 <p>나온 판정은 4-4처럼 <code>/nexi-review &lt;N&gt; record</code>로 남긴다. APPROVE가 나올 때까지 4-5를 되풀이한다. 지적을 고치려면 계약서나 BRIEF를 바꿔야 할 때는 <code>/nexi-contract &lt;N&gt;</code>(BRIEF는
 <code>/nexi-design &lt;N&gt;</code>)으로 고치게 하고, 4-2처럼 다시 승인한 뒤 구현과 리뷰를 다시 한다.</p>

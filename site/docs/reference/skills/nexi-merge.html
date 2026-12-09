@@ -73,6 +73,7 @@ th { background: #eef4f7; }
 </tbody></table></div>
 <p>혼자 작업하며 판정을 아직 기록하지 않았으면 APPROVE 판정을 함께 붙여 넣는다. 병합한 뒤 수용 조건이 깨지면 이슈를 다시 열고 PM이 정한다. 팀에서는 이 병합으로 뒤처진 리뷰 대기 작업과 승인된 작업에
 <code>/nexi-implement &lt;M&gt; refresh</code>를 이어서 돌린다. 각 작업의 승인된 계약서 안에서 새 <code>main</code>을 합치고 <a href="nexi-implement.html#팀의-main-반영-refresh"><code>refresh</code>의 검사 기준</a>에 따라 증거를 갱신한다.</p>
+<p>혼자 방식에서는 이전 키트로 리뷰한 commit도 기준 브랜치 이력에서 수용 여부를 확인한다. 팀에서는 PM이 바뀌어도 리뷰한 변경을 그대로 병합한 작업은 수용된 상태로 남는다. 이전 PM의 위험 승인은 승인 당시의 PM을 기준으로 확인한다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
 <li>마지막 판정이 APPROVE가 아니다.</li>

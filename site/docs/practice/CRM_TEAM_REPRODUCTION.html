@@ -284,8 +284,7 @@ claude
 <p>끝나면 모두에게 알린다. 그다음 Step 4는 팀마다 자기 작업으로 동시에 돈다. 리뷰와 병합은 모든 팀의 작업을 같은 검토자와 PM이 한다.</p>
 <h2 id="step-4-작업-하나를-끝낸다-작업마다-반복">Step 4. 작업 하나를 끝낸다 (작업마다 반복)</h2>
 <p>자기 작업의 선행 작업이 병합된 뒤에 시작한다. 두 FDE는 서로 다른 작업을 동시에 할 수 있다. FDE가 4-1을 시작하기 전에 넣는다. AI가
-선행 작업이 모두 원격 <code>main</code>에 수용된 열린 이슈 가운데, 자기에게 배정된 작업, 그다음 담당이 없는 작업에서 번호가
-가장 작은 것을 고른다. 담당이 없는 작업은 이미 작업을 맡은 적이 있는 FDE만 가져가고, 그 밖의 사람이 넣으면 PM에게 넘긴다. 고를 작업이 없으면 무엇을 기다리는지 알려 준다. 선행 작업이 병합되면 skill이 기다리던 이슈에 &quot;선행 작업 수용&quot; 댓글을 단다.</p>
+선행 작업이 모두 원격 <code>main</code>에 수용된 열린 이슈 가운데, 자기에게 배정된 작업, 그다음 담당이 없는 작업에서 <a href="../start/03_BACKLOG.html#다음-작업-고르기">다음 작업 고르기</a>의 순서로 고른다. 마일스톤과 <code>입력 대기:</code> 줄이 없으면 번호가 가장 작은 작업을 고른다. 담당이 없는 작업은 이미 작업을 맡은 적이 있는 FDE만 가져가고, 그 밖의 사람이 넣으면 PM에게 넘긴다. 고를 작업이 없으면 무엇을 기다리는지 알려 준다. 선행 작업이 병합되면 skill이 기다리던 이슈에 &quot;선행 작업 수용&quot; 댓글을 단다.</p>
 <pre><code class="language-text">/nexi-backlog next
 </code></pre>
 <p><code>&lt;N&gt;</code>은 고른 이슈 번호다.</p>
@@ -297,10 +296,11 @@ claude
 <p>골격 작업에서 REQ-CONTEXT에 런타임이나 패키지 관리자가 없다고 AI가 멈추면 PM에게 알린다. FDE가 Step 2의 2-3(<code>decide</code>)에 그 결정을
 적어 넣고, PM이 2-4(<code>approve</code>)로 승인한 뒤, FDE가 <code>/nexi-contract &lt;N&gt;</code>을 다시 넣는다. 이때 skill이 승인된 REQ-CONTEXT를 <code>t&lt;N&gt;</code>에
 merge하고 계약서를 &quot;상태: 초안&quot;부터 새로 쓴다. 옛 계약서나 그 승인은 이어지지 않는다.</p>
-<p>계약서를 쓰기 전에 AI가 해당할 수 있는 구현 패턴을 이유와 함께 보이고, 앞서 수용된 작업이 같은 판으로 <code>적용</code>하지 않은 패턴마다 <code>적용</code>, <code>해당 없음</code>, <code>예외</code>를 묻는다
-(<a href="../start/04_TASK_CYCLE.html#2-%EC%9E%91%EC%97%85-%EA%B3%84%EC%95%BD%EC%84%9C%EB%A5%BC-%EC%93%B0%EA%B3%A0-%EC%8A%B9%EC%9D%B8%ED%95%9C%EB%8B%A4">작업 순환</a>). 고객 목록 같은 목록 작업이면 권한 부여와 데이터 격리, 페이지네이션과
-조회, 입력 검증과 오류 응답, 테스트 데이터 격리가 나오는지 본다. 초간단 요구사항처럼 로그인과 역할이 없으면 인증과 권한 패턴이
-<code>해당 없음</code>인지 본다. 패턴이 요구하는 값이 REQ-CONTEXT에 없다고 AI가 멈추면 PM에게 알린다. FDE가 2-3(<code>decide</code>)에 그 값을 적고 PM이 2-4(<code>approve</code>)로
+<p>AI가 <a href="../start/04_TASK_CYCLE.html#2-작업-계약서를-쓰고-승인한다">작업 순환의 계약서 절</a>에 따라 초안을 쓰면서 맞는 패턴을 <code>제안</code>으로 넣는다. 패턴마다 따로 묻지 않는다.
+이 작업에 적용되는 승인된 <code>해당 없음</code> 결정이 있으면 AI는 다시 판단할 조건에 해당할 때만 그 패턴을 다시 본다. 고객 목록 같은 목록 작업이면
+초안의 <code>## 적용 패턴</code>에 권한 부여와 데이터 격리, 페이지네이션과 조회, 입력 검증과 오류 응답, 테스트 데이터 격리가 나오는지 본다. 초간단 요구사항처럼
+로그인과 역할이 없으면 인증과 권한 패턴은 초안에 나오지 않는다. 뺀 이유를 보려면 AI에게 패턴 검토를 요청한다. 패턴이 요구하는 값이 REQ-CONTEXT에 없으면 AI는
+그 패턴을 승인 대상에서 빼고 빠진 결정과 함께 초안 옆에 보인다. 그 패턴 없이 초안을 이어서 읽고 승인해도 된다. 그 패턴을 넣으려면 PM에게 알린다. FDE가 2-3(<code>decide</code>)에 그 값을 적고 PM이 2-4(<code>approve</code>)로
 승인한 뒤 FDE가 <code>/nexi-contract &lt;N&gt;</code>을 다시 넣는다.</p>
 <p><code>docs/contracts/T&lt;N&gt;.md</code>와 점검 표를 읽는다. 산출물이 하나인지, 수용 기준마다 확인 방법이 있는지, 새 검사가 그 기준을 실제로
 검사하는지, 화면 작업이면 찍을 화면이 적혀 있는지 본다. 점검 표에 &quot;질문&quot;이 있으면 정하거나 PM에게 묻고, 고칠 것은 AI에게 말한다.
@@ -346,7 +346,7 @@ codex --model gpt-6-astra --sandbox read-only
 <p>Codex에서 <code>/status</code>로 모델이 <code>gpt-6-astra</code>인지 본다. 이 모델을 쓸 수 없다고 나오면 다른 모델로 리뷰하지 않고 멈춰 PM에게 알린다.
 창이나 세션의 이름은 모델을 정하지 않는다. Claude Code가 &quot;Astra&quot;라는 이름을 붙여 돌린 검토도 이 리뷰가 아니다. Codex에는 AI가
 알려 준 줄을 그대로 넣는다.</p>
-<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라. 리뷰할 commit은 &lt;prepare가 보여 준 해시&gt;다.
+<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라. 리뷰할 commit은 &lt;prepare가 보여 준 해시&gt;다. BASE_PIN은 &lt;prepare가 보여 준 JSON&gt;이다.
 </code></pre>
 <p>Codex가 쓰기 권한을 달라고 하면 거절한다. 리뷰하는 폴더에서 파일을 바꾸지 않는다. 리뷰 중에 파일이나 commit이 바뀌면 Codex가
 판정을 내지 않는다. 판정의 <code>기준별 판단</code>에 수용 기준마다 판단이 있는지 본다.

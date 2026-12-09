@@ -59,14 +59,13 @@ th { background: #eef4f7; }
 </code></pre>
 <p>   증거 파일 <code>docs/evidence/T&lt;N&gt;.md</code>의 <code>implemented by:</code> 줄에 Codex와 모델이 적혔는지 본다. 이 줄을 보고 누가 리뷰할지 정해진다.</p>
 <ol start="3">
-<li>터미널을 하나 더 열어 Claude Code를 읽기 전용으로 연다. 혼자 하면 같은 폴더, 팀이면 <code>/nexi-review &lt;N&gt; prepare</code>가 알려 준 폴더에서 연다.</li>
+<li>터미널을 하나 더 열어 Claude Code를 읽기 전용으로 연다. 혼자 하면 구현이 끝날 때 <code>다음:</code> 줄이 알려 준 폴더, 팀이면 <code>/nexi-review &lt;N&gt; prepare</code>가 알려 준 폴더에서 연다.</li>
 </ol>
 <pre><code class="language-sh">claude --permission-mode plan
 </code></pre>
-<p>   그리고 리뷰를 맡긴다. 팀이면 <code>prepare</code>가 보여 준 줄(<code>… 리뷰할 commit은 &lt;해시&gt;다.</code>)을 그대로 넣는다. 파일을 바꾸겠다는 요청은
-   거절한다.</p>
-<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라.
-</code></pre>
+<p>그리고 리뷰를 맡긴다. 혼자면 <code>다음:</code> 줄의 리뷰 요청 전체를, 팀이면 <code>prepare</code>가 보여 준 commit과 <code>BASE_PIN</code>이 담긴 요청 전체를 그대로 넣는다. 파일을 바꾸겠다는 요청은 거절한다.</p>
+<pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라. BASE_PIN은 &lt;AI가 보여 준 JSON&gt;이다.</code></pre>
+<p>요청에 <code>BASE_PIN</code>이 없으면 리뷰는 판정 없이 멈춘다. 요청을 잃었으면 Codex에서 <code>/nexi-review &lt;N&gt; prepare</code>를 넣어 같은 요청을 다시 받는다.</p>
 <ol start="4">
 <li>판정은 파일을 쓸 수 있는 작업 세션에서 기록한다. <code>/nexi-review &lt;N&gt; record</code> 다음 줄에 판정을 붙여 넣는다. REVISE면 Codex에서 다시 구현하고, APPROVE면 <a href="../start/04_TASK_CYCLE.html#5-판정에-따라">작업 순환의 병합 절차</a>를 따른다.</li>
 </ol>
