@@ -73,12 +73,12 @@ th { background: #eef4f7; }
 <li>설치하면서 활성화할 토큰을 직접 고르려면 아래 명령을 실행한다. 따옴표 안을 본인 토큰 파일의 경로로 바꾼다. 토큰을 지정하지 않고 설치하려면 <code>./install.sh</code>를 실행한다. 설치 프로그램은 명령을 실행한 폴더, 압축을 푼 폴더, 그 상위 폴더에서 <code>*.token</code> 파일을 하나만 찾으면 그 파일로 활성화를 시도한다. 이미 유효한 라이선스를 그대로 쓰려면 이 위치들에 토큰 파일을 두지 않고 <code>./install.sh</code>를 실행한다.
 <pre><code class="language-sh">./install.sh --token "/경로/내 토큰.token"
 </code></pre></li>
-<li>설치 프로그램이 표시한 <code>Install NEXI 835d9f61646f into …? [y/N]</code>의 키트 버전과 바로 앞에 표시된 설치 대상 경로를 확인한다. 확인을 받기 전에 설치 프로그램은 각 경로에 skill 열 개를 설치하고 같은 이름의 기존 skill 폴더를 교체한다고 알린다. 이전 설치에서 남은 <code>~/nexi-skill-backup</code>이 있으면 이 폴더를 삭제한다는 안내도 나온다. 이어서 skill 복사 결과와 엔진 버전을 검사하고, 토큰 하나가 선택됐으면 활성화를 시도한 뒤 라이선스 상태를 확인한다는 안내가 나온다. 버전이 다르거나 필요한 경로가 빠졌거나 기존 폴더 또는 백업을 보관해야 하면 <code>n</code>을 입력한다. <code>Installation canceled.</code>가 나오면 설치를 시작하기 전에 취소된 것이다.</li>
+<li>설치 프로그램이 표시한 <code>Install NEXI e44c7f5900ee into …? [y/N]</code>의 키트 버전과 바로 앞에 표시된 설치 대상 경로를 확인한다. 확인을 받기 전에 설치 프로그램은 각 경로에 skill 열 개를 설치하고 같은 이름의 기존 skill 폴더를 교체한다고 알린다. 이전 설치에서 남은 <code>~/nexi-skill-backup</code>이 있으면 이 폴더를 삭제한다는 안내도 나온다. 이어서 skill 복사 결과와 엔진 버전을 검사하고, 토큰 하나가 선택됐으면 활성화를 시도한 뒤 라이선스 상태를 확인한다는 안내가 나온다. 버전이 다르거나 필요한 경로가 빠졌거나 기존 폴더 또는 백업을 보관해야 하면 <code>n</code>을 입력한다. <code>Installation canceled.</code>가 나오면 설치를 시작하기 전에 취소된 것이다.</li>
 <li>표시된 버전과 경로가 맞고 교체와 삭제를 진행해도 되면, <code>y</code>를 한 번 입력하고 Enter를 누른다.</li>
 <li>설치 결과 표에서 모든 skill 칸이 <code>같음</code>인지 확인한다. <code>다름</code>이나 <code>없음</code>이 있으면 <a href="#이럴-때는">설치 문제 해결</a>을 따른다.</li>
 <li>설치 대상마다 <code>Installed engine:</code> 줄이 나왔는지 확인한다. 이 줄은 바로 아래 엔진 출력의 <code>commit</code>과 <code>target</code>이 ZIP 안의 <code>nexi-init/bin/ENGINE</code> 기록과 일치할 때 나온다. 확인을 마치면 표시된 엔진 경로로 <a href="#라이선스">라이선스 상태를 확인한다</a>.</li>
 </ol>
-<p>팀에서는 각자 압축을 푼 폴더의 <code>nexi-init/KIT_VERSION</code> 값이 <code>835d9f61646f</code>인지 비교한다. 팀원 모두 같은 키트 버전으로 작업한다.</p>
+<p>팀에서는 각자 압축을 푼 폴더의 <code>nexi-init/KIT_VERSION</code> 값이 <code>e44c7f5900ee</code>인지 비교한다. 팀원 모두 같은 키트 버전으로 작업한다.</p>
 <p>CuCu(Vela) 팀 작업 흐름은 미리보기다. <code>~/.cucu/skills</code> 폴더가 있으면 같은 설치 명령으로 그곳에도 CuCu용 skill을 설치한다. CuCu에서는 <code>!nexi-init</code>처럼 NEXI 명령 앞에 <code>!</code>를 붙인다.</p>
 <h3 id="라이선스">라이선스</h3>
 <p>skill 복사와 엔진 검사가 끝났는데 활성화나 라이선스 확인이 남았으면, 설치 프로그램이 표시한 엔진 경로와 이어서 실행할 명령을 사용한다. 실행 결과는 아래 단계의 유효 표시로 확인한다.</p>
