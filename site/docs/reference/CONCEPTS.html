@@ -163,8 +163,8 @@ th { background: #eef4f7; }
 <h2 id="리뷰와-수용">리뷰와 수용</h2>
 <ul>
 <li>리뷰 agent: 새 읽기 전용 세션에서 리뷰한다. 구현에 쓰지 않은 CLI를 우선하며, 구성원이 같은 CLI를 고를 수도 있다. 판정의 <code>reviewer:</code> 줄에 확인한 CLI와 모델을 남긴다.</li>
-<li>판정: <code>APPROVE</code>(모든 기준을 근거와 함께 충족), <code>REVISE</code>(작업 계약서 안에서 고칠 것이 있음), <code>BLOCK</code>(사람이 정해야 판단하거나 이어 갈 수 있음). 형식은 <a href="skills/nexi-review.html">nexi-review 참조</a>에 있다. 같은 작업에서 세 번째 연속 REVISE가 나오면 되풀이하지 않고 사람이 정한다(작업 나누기나 작업 계약서 수정). 세 번째나 네 번째 REVISE에서 리뷰가 앞의 지적이 모두 고쳐지고 새 지적만 있다고 보면 <code>원인 후보: 계속</code>을 적고, 사람이 그 판정 하나에 한해 계속 고치게 할 수 있다. 다섯 번째에는 계속이 없다.</li>
-<li>지문(혼자 할 때): <code>scripts/nexi-fingerprint.sh</code>가 만드는 해시다. 코드 지문은 commit하지 않은 변경 전체(증거와 판정 기록 제외)의 해시로, 증거가 바로 그 코드를 검사했는지 확인하는 데 쓴다. 리뷰한 파일 지문(<code>--reviewed &lt;N&gt;</code>)은 판정 기록 <code>docs/reviews/T&lt;N&gt;.md</code> 하나만 뺀 모든 변경의 해시로, 리뷰 뒤에 아무것도 바뀌지 않았는지 확인하는 데 쓴다. 팀은 지문 대신 commit 해시로 같은 것을 확인한다.</li>
+<li>판정: <code>APPROVE</code>(모든 기준을 근거와 함께 충족), <code>REVISE</code>(작업 계약서 안에서 고칠 것이 있음), <code>BLOCK</code>(사람이 정해야 판단하거나 이어 갈 수 있음). 형식은 <a href="skills/nexi-review.html">nexi-review 참조</a>에 있다. 같은 계약서에서 REVISE가 세 번 이어지면 연속 횟수와 걸린 시간을 보고 결정한다. 수정을 계속하기로 하면 그 결정은 다섯 번째 판정까지 적용된다. 여섯 번째에 다시 묻고, 이후에도 세 번마다 결정한다.</li>
+<li>지문(혼자 할 때): 설치한 엔진의 <code>fingerprint --base &quot;$P&quot;</code>가 작업에 고정한 기준 commit <code>P</code>부터 현재 파일까지의 코드 지문을 계산한다. 코드 지문은 증거와 판정 기록을 제외하며, 증거가 어떤 코드를 검사했는지 확인하는 데 쓴다. 같은 명령에 <code>--reviewed &lt;N&gt;</code>을 붙이면 <code>docs/reviews/T&lt;N&gt;.md</code>를 제외한 리뷰 대상 파일의 지문을 계산한다. 이 지문으로 리뷰 뒤에 파일이 바뀌었는지 확인한다. 팀은 commit 해시로 검사와 리뷰의 대상을 확인한다.</li>
 <li>수용: 작업이 끝났다고 인정되는 상태. 이슈가 닫혔다는 것만으로는 수용이 아니다. 마지막 판정이 APPROVE이고, <code>main</code>에 들어간 것이 리뷰한 변경 그대로이고, 리뷰할 때의 기준 commit(base) 위에 들어갔다는 것이 확인돼야 한다. 조건은 <a href="skills/nexi-merge.html">nexi-merge 참조</a>에 있다. <code>nexi-merge</code>가 확인한 뒤 이슈에 <code>NEXI 수용</code> 댓글을 남긴다.</li>
 </ul>
 <h2 id="예-요청-하나가-수용되기까지">예: 요청 하나가 수용되기까지</h2>

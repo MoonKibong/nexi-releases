@@ -142,7 +142,8 @@ th { background: #eef4f7; }
 </tbody></table></div>
 <p>정해져 있어 바꿀 수 없는 것도 있다.</p>
 <ul>
-<li>검사 명령의 이름: <code>make build</code>, <code>make test</code>, <code>make lint</code>, <code>make screenshots</code>. 프로젝트가 이 이름 아래 실제 명령을 묶는다.</li>
+<li>골격 작업에서 프로젝트 도구를 연결해 <code>make build</code>, <code>make lint</code>, <code>make test</code>, <a href="PROJECT_SETTINGS.html#전체-검증"><code>make test-full</code></a>을 실행할 수 있게 한다.</li>
+<li>화면이 있는 프로젝트에서는 디자인 시스템 작업에서 캡처가 동작하면 <code>AGENTS.md</code>에 <code>make screenshots T=&lt;N&gt;</code>을 추가한다.</li>
 <li>문서의 상태 표시와 차례 알림: 한국어(<code>상태: 초안</code>, <code>상태: 승인</code> 등). 다른 언어는 지원하지 않는다.</li>
 <li>운영체제: macOS와 Linux. Windows로 돌린 기록은 없다.</li>
 </ul>
