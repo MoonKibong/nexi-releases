@@ -42,19 +42,19 @@ th { background: #eef4f7; }
 <link rel="stylesheet" href="../../assets/wiki/theme.css">
 </head>
 <body>
-<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../index.html"><img src="../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../index.html">문서 홈</a><a href="../../index.html#sec-start">시작하기</a><a href="../../index.html#sec-tutorials">따라하기 예제</a><a href="../../index.html#sec-how-to">하는 법</a><a href="../../index.html#sec-reference" aria-current="true">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 참조</span><a class="home-link" href="../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#nexi-키트-내려받기">NEXI 키트 내려받기</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#nexi-키트-내려받기">NEXI 키트 내려받기</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">참조<a href="../reference/README.html">참조 목록으로</a></p></nav>
+<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../index.html"><img src="../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../index.html">문서 홈</a><a href="../../index.html#sec-start">시작하기</a><a href="../../index.html#sec-tutorials">따라하기 예제</a><a href="../../index.html#sec-how-to">하는 법</a><a href="../../index.html#sec-reference" aria-current="true">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 참조</span><a class="home-link" href="../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#nexi-키트-내려받기">NEXI 키트 내려받기</a></li><li class="level-2"><a href="#skill-구성">skill 구성</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#nexi-키트-내려받기">NEXI 키트 내려받기</a></li><li class="level-2"><a href="#skill-구성">skill 구성</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">참조<a href="../reference/README.html">참조 목록으로</a></p></nav>
 <header><h1 id="page-title">NEXI 키트</h1></header>
 <main id="wiki-main" tabindex="-1">
 <h1 id="nexi-키트">NEXI 키트</h1>
 <blockquote class="reading-guide"><strong>읽기 안내</strong> — 누가: NEXI로 프로젝트를 하려는 사람 ·
 언제: 프로젝트를 시작하기 전, 키트가 새로 나왔을 때 ·
-읽은 뒤: 키트를 내려받아 Claude Code와 Codex에 설치한다.</blockquote>
+읽은 뒤: 키트를 내려받아 자신이 사용할 agent에 설치한다.</blockquote>
 <p>NEXI 키트는 요구사항 분석부터 작업 계약서, 구현, 리뷰, 병합, 마무리까지 <a href="../start/README.html">시작하기</a>의 모든 단계를
-프롬프트로 진행하는 skill 열한 개다. 보통 Claude Code로 문서와 코드를 쓴다. 리뷰는 새 읽기 전용 세션에서 하며, 구현에 쓰지 않은 CLI를 우선 고른다.
+프롬프트로 진행하는 skill 열한 개다. <a href="../reference/PROJECT_SETTINGS.html#작업별-cli와-모델">구현과 리뷰에 쓸 agent와 모델</a>은 작업자가 고른다. 리뷰는 새 읽기 전용 세션에서 하며, 구현에 쓰지 않은 CLI를 우선 고른다.
 저장소, 이슈, PR은 GitHub를 쓴다. GitLab 같은 다른 서비스는 아직 지원하지 않는다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
-<p>Claude Code와 Codex의 현재 판은 <a href="../reference/RELEASE_NOTES.html#v231">v2.3.1</a>다. 키트 버전은 <code>b4819d8e75e5</code>, 엔진 커밋은 <code>e3816314</code>다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
+<p>현재 릴리스는 <a href="../reference/RELEASE_NOTES.html#v24">v2.4</a>다. 키트 버전은 <code>55634cf41d74</code>, 엔진 커밋은 <code>d8996b99</code>다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
 설치 프로그램은 설치 대상과 수행할 작업을 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
 <p>터미널에서 <code>uname -sm</code>을 실행한다. 출력과 일치하는 행의 ZIP을 내려받는다.</p>
 <div class="table-scroll"><table>
@@ -62,14 +62,19 @@ th { background: #eef4f7; }
 <tr><th scope="col">컴퓨터</th><th scope="col"><code>uname -sm</code> 결과</th><th scope="col">내려받기</th><th scope="col">SHA-256</th></tr>
 </thead>
 <tbody>
-<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>a13b3aa59182dad7548de48214aa2ecfa67c43e6a814bb322fa39eddae1d78e0</code></td></tr>
-<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>ffe12dc105ccd9d58186ef366a2c1780262fe2e7d924361c153f64f17ce623fc</code></td></tr>
-<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>17fc6eb24d4d62f1de1392b7e7c767753563730e630f6d6a13462d476ba799c3</code></td></tr>
+<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>3e5fc184be0d2d32f01b24d3cf3fcdd542f9326962404f6f0775903d371b4bd8</code></td></tr>
+<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>b017404cb38ad23df614f0b34d1be688546cad0724c4d17f302eb708ee7e8e73</code></td></tr>
+<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>edc9ef98e70ff5ec5c89598d70b09b2323f6ed389ce4374d24ec81d20b67f29c</code></td></tr>
 </tbody>
 </table></div>
 <p>내려받은 ZIP의 SHA-256 확인과 설치는 <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</p>
+<h2 id="skill-구성">skill 구성</h2>
 <p>키트에는 skill 열한 개와 설치 안내(<code>INSTALL.txt</code>)가 들어 있다. <code>nexi-contract</code> 폴더에는
 <a href="../implementation-patterns/README.html">구현 패턴</a>도 들어 있다. 설치 프로그램은 skill 열한 개를 같은 skill 폴더에 복사한다. <code>nexi-supervise</code>를 실행하지 않아도 모든 단계를 마칠 수 있다. 세 플랫폼의 키트 버전은 같다. 팀원은 각자 새 ZIP의 압축을 푼 뒤 <code>nexi-init/KIT_VERSION</code> 값이 서로 같은지 확인한다.</p>
+<p>담당자는 환경 확인을 통과한 CLI에서
+<a href="../reference/SKILLS.html#한눈에-보기">역할별 권한</a>에 맞게 skill을 실행한다. 파일을 쓰는 단계에서는 자신의 GitHub 계정으로
+로그인한 쓰기 가능 세션을 사용한다. 조합별 검증 결과는
+<a href="../reference/ENVIRONMENT.html#검증된-조합">검증된 조합</a>에 있다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -80,56 +85,58 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td><a href="../reference/skills/nexi-init.html">nexi-init</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀 시작: PM, <code>clone</code>: 누구나)</td>
 <td>개발 도구를 확인하고 GitHub 저장소와 작업 규칙(<code>AGENTS.md</code>)을 만든다. 팀이면 팀원을 초대한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-requirements.html">nexi-requirements</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: FDE, 승인: PM)</td>
 <td>요구사항을 분석해 질문을 만들고, 답을 받아 결정 문서를 쓰고, 사람의 승인을 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-backlog.html">nexi-backlog</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: PM, <code>next</code>: FDE, <code>status</code>: 누구나)</td>
 <td>요구사항을 하루 안에 끝낼 작업으로 나누고 순서를 정한다. 다음 작업 고르기, 나누기, 변경, 담당 바꾸기도 한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-contract.html">nexi-contract</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: 담당 FDE, 승인: PM)</td>
 <td>작업 하나의 작업 계약서를 쓰고 사람의 승인을 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-design.html">nexi-design</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: 담당 FDE)</td>
 <td>화면의 디자인 기준(색, 글꼴, 간격, 구성 요소, 화면별 상태)을 쓴다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-implement.html">nexi-implement</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela</td>
 <td>승인된 작업 계약서대로 구현한다. 새 검사가 대상 결함에서 실패하고 최종 후보에서 통과하는 근거를 남긴다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-review.html">nexi-review</a></td>
-<td>Codex, Claude Code</td>
-<td>구현에 쓰지 않은 CLI를 우선 골라 새 읽기 전용 세션에서 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. 검토자가 판정을 기록한다</td>
+<td>Claude Code, Codex, Vela</td>
+<td>사람이 고른 agent(기본은 구현하지 않은 agent)가 새 세션에서 읽기 전용으로 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. Vela 리뷰는 팀의 백그라운드 방식만 지원한다. 판정은 담당자가 해당 작업 폴더의 기존 쓰기 가능 세션에서 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-merge.html">nexi-merge</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: PM)</td>
 <td>리뷰받은 변경을 <code>main</code>에 넣고 이슈를 닫는다. 중간에 끊겼으면 같은 프롬프트를 다시 넣어 이어 간다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-finish.html">nexi-finish</a></td>
-<td>Claude Code</td>
+<td>Claude Code, Codex, Vela (팀: PM)</td>
 <td>저장소를 새로 받은 사본에서 설치부터 lint까지 돌려 최종 보고를 쓰고, 사람이 써 볼 앱을 띄운다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-run.html">nexi-run</a></td>
-<td>Claude Code, Codex</td>
+<td>Claude Code, Codex, Vela</td>
 <td>선택 기능. 구현, 새 읽기 전용 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 새 결정이 필요한 연속 REVISE에서 멈춘다. 병합은 하지 않는다</td>
 </tr>
 <tr><td><a href="../reference/SKILLS.html#nexi-supervise">nexi-supervise</a></td><td>Claude Code, Codex, Vela</td><td>선택 기능. 맡은 작업의 진행 상황을 살피고 질문과 결정을 전달한다</td></tr>
 </tbody></table></div>
+<p>팀에서 CuCu(Vela)로 요구사항 승인이나 작업 병합을
+한 뒤 다른 작업에 새 <code>main</code>을 자동 반영하지 않는다. 해당 작업의 개발자가 반영한다.</p>
 <p>skill마다 넣는 값, 하는 일, 멈추는 경우, 다음 프롬프트는 <a href="../reference/SKILLS.html">skill 참조</a>에 있다.</p>
 <p><strong>키트를 고칠 때(저장소 관리자).</strong> skill 원본을 고친 뒤 아래 순서로 플랫폼별 ZIP 세 개를 만든다.</p>
 <ol>

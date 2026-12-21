@@ -144,14 +144,14 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 </li>
 <li><p>승인, 병합, 백로그 만들기, 작업 나누기와 변경, 끝내기는 PM만 할 수 있다. AI가 <code>AGENTS.md</code>의 <code>PM:</code> 줄과 프롬프트를 넣은 사람을 비교해서 확인한다.</p>
 </li>
-<li><p>검토자는 <code>prepare</code>가 준비해 준 폴더에서, 지정된 commit을 리뷰한다. <code>prepare</code>는 리뷰할 수 있는 agent를 보여 주고 두 가지 중에 고르게 한다.</p>
+<li><p>검토자는 기존 쓰기 가능 세션에서 <code>prepare</code>를 실행한다. 준비된 폴더에서 지정된 commit을 리뷰한다. <code>prepare</code>는 <a href="../reference/PROJECT_SETTINGS.html#작업별-cli와-모델">리뷰할 수 있는 agent</a>를 보여 주고 두 가지 중에 고르게 한다.</p>
 <ol>
 <li>지금 백그라운드로 리뷰 agent를 돌리고 판정을 자동으로 기록한다. 판정을 복사해 붙여 넣지 않는다. 구현에 쓰지 않은 CLI를 우선 고른다. CuCu(Vela) 팀 작업 흐름은 미리보기이며, CuCu에 키트를 설치했으면 리뷰 CLI로 CuCu도 고를 수 있다. 리뷰는 작업의 commit을 받은 임시 사본에서 진행한다. 리뷰가 그 사본을 바꾸면 판정을 쓰지 않는다.</li>
-<li>리뷰 프롬프트를 클립보드에 복사한다. 리뷰 agent를 따로 열어 붙여 넣고, 나온 판정을 <code>/nexi-review &lt;N&gt; record</code>에 붙여 넣는다.</li>
+<li>리뷰 프롬프트를 클립보드에 복사한다. 검토자는 <code>prepare</code>가 보여 준 <code>eligible</code> 목록에서 CuCu 외의 리뷰 agent를 고른다. 고른 agent와 모델로 새 읽기 전용 세션을 열고 요청을 그대로 넣는다. 해당 목록에 CuCu 외의 agent가 없거나 구현에 쓴 CLI로 리뷰하려면 1을 고른다. 판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 <code>prepare</code>가 지정한 폴더(옆 폴더 포함)의 기존 쓰기 가능 세션에 <code>/nexi-review &lt;N&gt; record</code>와 판정 전체를 그대로 붙여 넣는다.</li>
 </ol>
-<p>1은 리뷰가 끝날 때까지 최대 30분 걸린다. CuCu는 1로만 리뷰한다. <code>prepare</code>는 Claude Code나 Codex에서 연다.</p>
+<p>1은 리뷰가 끝날 때까지 최대 30분 걸린다. CuCu는 1로만 리뷰한다. CuCu에서 1을 실행할 때는 세션이 리뷰가 끝날 때까지 기다릴 수 있어야 한다.</p>
 </li>
-<li><p>개발자가 <code>/nexi-run &lt;N&gt;</code>으로 구현부터 판정 기록까지 한 번에 할 수도 있다. APPROVE로 멈추면 이슈에 &quot;검토자 확인 차례&quot;가 남는다. 개발자가 아닌 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>을 넣고 기록된 판정과 근거(수용 기준마다의 판단, PNG마다의 대조)를 읽는다. 근거가 빠졌으면 확인하지 않고 <code>prepare</code>부터 리뷰를 다시 받는다. 확인하면 이슈에 &quot;검토자 확인 — PM 병합 차례&quot;가 남고, PM은 그 확인을 보고 병합한다. 확인한 뒤 branch가 바뀌면 그 확인은 쓰지 않고, PM이 병합할 때 직접 확인한다.</p>
+<li><p>개발자가 <code>/nexi-run &lt;N&gt;</code>으로 구현부터 판정 기록까지 한 번에 할 수도 있다. PR 작성자가 APPROVE를 기록하면 이슈에 &quot;검토자 확인 차례&quot;가 남는다. 이 경우 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>을 넣고 기록된 판정과 근거(수용 기준마다의 판단, PNG마다의 대조)를 읽는다. 근거가 빠졌으면 확인하지 않고 <code>prepare</code>부터 리뷰를 다시 받는다. 확인하면 이슈에 &quot;검토자 확인 — PM 병합 차례&quot;가 남고, PM은 그 확인을 보고 병합한다. 확인한 뒤 branch가 바뀌면 그 확인은 쓰지 않고, PM이 병합할 때 직접 확인한다.</p>
 </li>
 </ul>
 <h2 id="여러-fde가-나눠-맡기">여러 FDE가 나눠 맡기</h2>
@@ -215,6 +215,7 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 <li>다른 팀의 작업이 만든 것을 쓰는 작업은 그 작업을 선행 작업에 적는다. <code>next</code>는 선행 작업이 <code>main</code>에 수용된 작업만 고른다.</li>
 <li>팀 사이의 약속은 그것을 만드는 작업의 계약서에 적는다(주소, 요청과 응답의 모양, 오류, 데이터의 모양). 쓰는 쪽 계약서는 그것을 바꾸지 않고 인용한다. 바꿔야 하면 만드는 쪽 작업(이미 병합됐으면 변경 작업)으로 바꾼다.</li>
 <li>여러 팀이 같이 고치는 파일은 한 팀이 맡도록 작업을 나눈다. 그래도 겹치면 아래 충돌 규칙을 따른다.</li>
+<li>PM은 <a href="../reference/PROJECT_SETTINGS.html#github-projects-보드">GitHub Projects 보드</a>를 선택해 백로그 이슈의 상태를 카드로 볼 수 있다.</li>
 <li>끝에 몰아서 하는 &quot;전체 테스트&quot; 작업이나 모두가 맡는 작업은 만들지 않는다. 검사는 작업마다 계약서에 들어가고, 마지막 확인은 끝내기가 한다.</li>
 <li>디자인 기준(BRIEF)은 하나다. 모든 팀의 화면이 그 기준을 따르고, 공통 구성 요소를 바꾸는 일은 디자인 변경 작업 하나로 한다.</li>
 <li>FDE가 자기 작업의 구현까지 맡아도 된다. 리뷰는 구현하지 않은 사람이 한다.</li>
@@ -285,7 +286,7 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 <li>리뷰 뒤에 무언가 바뀌었다. 판정 기록 말고 코드, 작업 계약서, 증거, 스크린샷이 바뀌었으면 병합하지 않고 리뷰를 다시 받는다.</li>
 <li>병합은 됐는데 확인에서 걸렸다. 예를 들어 병합 직전에 다른 작업이 먼저 들어가, 리뷰한 상태 위에 병합되지 않았다. AI가 이슈를 닫지 않고(닫혔으면 다시 열고) 멈춘다. 이 작업은 끝난 것이 아니다. 이미 <code>main</code>에 들어간 변경을 어떻게 할지(예: 되돌리는 새 작업) PM이 정한다.</li>
 <li>push가 실패했다. 이슈와 PR을 열어 둔다. 원인을 해결한 뒤 같은 프롬프트를 다시 넣는다. AI가 이미 만든 commit을 push한다.</li>
-<li>REVISE가 세 번 이상 이어져 이번 회차에 적용할 수정 결정이 없거나 BLOCK이 나왔다. PM이 판정의 <code>원인 후보</code>를 보고(연속 REVISE로 멈췄거나 예전 형식의 BLOCK이면 원인을 모두 따져 보고) 원인을 정한다. BLOCK이면 계속 / 구현 이외의 원인을 고른다. 판정을 기록한 뒤 이슈 댓글 첫 줄에 <code>결정: &lt;원인&gt; — &lt;다음 사람&gt; 차례</code>를 적고, 둘째 줄에 <code>verdict: &lt;판정을 기록한 commit의 전체 해시&gt;</code>를 적는다. 예전 키트에서 <code>원인 후보: 리뷰 독립성</code>으로 이미 <code>BLOCK</code>을 기록한 경우에는 댓글 없이 다른 CLI로 같은 변경을 다시 리뷰한다. 원인별 다음 차례는 <a href="04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>의 표와 같고, 팀에서는 이렇게 나눈다.<ul>
+<li>REVISE가 세 번 이상 이어져 이번 회차에 적용할 수정 결정이 없거나 BLOCK이 나왔다. PM이 판정의 <code>원인 후보</code>를 보고(연속 REVISE로 멈췄거나 예전 형식의 BLOCK이면 원인을 모두 따져 보고) 원인을 정한다. BLOCK이면 계속 / 구현 이외의 원인을 고른다. 같은 수용 기준에서 REVISE가 반복되면 PM은 새 읽기 전용 세션에 그 기준을 어기는 모든 경로와 예외를 없앨 가장 단순한 규칙을 찾아 달라고 할 수 있다. 판정을 기록한 뒤 이슈 댓글 첫 줄에 <code>결정: &lt;원인&gt; — &lt;다음 사람&gt; 차례</code>를 적고, 둘째 줄에 <code>verdict: &lt;판정을 기록한 commit의 전체 해시&gt;</code>를 적는다. 예전 키트에서 <code>원인 후보: 리뷰 독립성</code>으로 이미 <code>BLOCK</code>을 기록한 경우에는 댓글 없이 다른 CLI로 같은 변경을 다시 리뷰한다. 원인별 다음 차례는 <a href="04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>의 표와 같고, 팀에서는 이렇게 나눈다.<ul>
 <li>계약서: 댓글 첫 줄은 <code>결정: 계약서 — 개발자 차례</code>다. 개발자가 <code>/nexi-implement &lt;N&gt;</code>을 넣으면 AI가 작업을 push하고, 개발자가 이슈 담당자(FDE)면 고친 계약서 초안까지 올린다. 담당자가 아니면 <code>계약 변경 필요 — FDE 차례</code> 댓글을 달고 FDE가 <code>/nexi-contract &lt;N&gt;</code>으로 고친다. PM이 <code>/nexi-contract &lt;N&gt; approve</code>로 승인한다.</li>
 <li>작업 크기: PM이 <code>/nexi-backlog split &lt;N&gt;</code>으로 나눈다. AI가 그 작업의 PR을 병합하지 않고 닫는다. 개발자는 옛 폴더를 그대로 두고 <code>/nexi-init clone</code>으로 받은 새 폴더에서 이어 간다. 나눈 작업은 FDE가 <code>next</code>로 골라 작업 계약서부터 다시 시작한다.</li>
 <li>디자인 기준: PM이 <code>/nexi-backlog change</code>(디자인)와 <code>/nexi-backlog split &lt;N&gt;</code>을 한다.</li>

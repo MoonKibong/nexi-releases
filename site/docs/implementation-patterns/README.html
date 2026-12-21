@@ -164,7 +164,7 @@ th { background: #eef4f7; }
 <td>보안·이식성·검증 계약을 검토하고 필수 수정을 반영한 계약. 보안 인증이나 운영 배포 승인은 아님. 프로젝트에 적용할 때 검증 계약으로 다시 확인</td>
 </tr>
 </tbody></table></div>
-<p>frontmatter의 <code>status</code>와 <code>review_status</code>는 서로 다른 상태를 나타낸다. <code>status</code>는 문서 메타데이터 규칙(내부 문서 <code>docs/dev/WIKI_AUTHORING.md</code>의 &quot;메타데이터&quot; 절)의 문서 수명주기 값(<code>draft</code> 초안, 사용 중, 대체됨)이다. <code>review_status</code>는 자산 검토 상태(<code>candidate</code>, <code>reviewed</code>)다.
+<p>frontmatter의 <code>status</code>와 <code>review_status</code>는 서로 다른 상태를 나타낸다. <code>status</code>는 문서 수명주기 값(<code>draft</code> 초안, 사용 중, 대체됨)이다. <code>review_status</code>는 자산 검토 상태(<code>candidate</code>, <code>reviewed</code>)다.
 그래서 한 계약이 <code>status: draft</code>이면서 <code>review_status: reviewed</code>일 수 있다.</p>
 <p>계약은 독립 검토와 Practice Lead 승인을 거친 뒤 <code>candidate</code>에서 <code>reviewed</code>로 올린다. 독립 검토는 그 계약을 쓰지
 않은 다른 agent나 사람이 한다. 결과는 그 계약의 frontmatter <code>review_status</code>에 남긴다. 검토 기록은 수행사가 보관하며, 요청하면 제공한다.</p>

@@ -49,17 +49,21 @@ th { background: #eef4f7; }
 <blockquote class="reading-guide"><strong>읽기 안내</strong> — 누가: Codex로 구현하려는 FDE나 개발자 ·
 언제: Claude Code 대신 Codex에서 구현할 때 ·
 읽은 뒤: Codex로 구현하고 새 읽기 전용 세션에서 리뷰받는다.</blockquote>
-<p><a href="../start/00_PREPARE.html#키트-설치">사용할 CLI에 NEXI 키트를 설치한다</a>. 아래는 Codex로 구현하고 Claude Code로 리뷰하는 예다. Codex로 리뷰하려면 <a href="#codex가-구현하고-리뷰도-해야-할-때">같은 CLI로 리뷰하는 방법</a>을 따른다.</p>
+<p><a href="../start/00_PREPARE.html#키트-설치">사용할 CLI에 NEXI 키트를 설치한다</a>. 구현과 리뷰에 쓸 <a href="../reference/PROJECT_SETTINGS.html#작업별-cli와-모델">agent와 모델</a>은 사람이 작업할 때 고른다.
+기본 리뷰 agent는 구현하지 않은 쪽이다. Codex에서도 구현(<a href="../reference/SKILLS.html#nexi-implement"><code>nexi-implement</code></a>), 리뷰 준비와 읽기 전용 리뷰, 판정 기록(<a href="../reference/SKILLS.html#nexi-review"><code>nexi-review</code></a>), <a href="../reference/SKILLS.html#nexi-run-선택-기능"><code>nexi-run</code></a>을 실행할 수 있다.
+요구사항, 백로그, 작업 계약서, 병합, 끝내기도 <a href="../reference/SKILLS.html">각 skill의 역할과 실행 조건</a>에 맞는 지원 CLI에서 진행한다.
+혼자면 본인이 승인하고 병합한다. 팀에서는 <code>AGENTS.md</code>의 <code>PM:</code>에 지정된 GitHub 계정으로 로그인한 PM이 승인하고 병합한다.</p>
+<p>아래는 Codex로 구현하고 Claude Code로 리뷰하는 예다. Codex로 리뷰하려면 <a href="#codex가-구현하고-리뷰도-해야-할-때">같은 CLI로 리뷰하는 방법</a>을 따른다.</p>
 <h2 id="순서">순서</h2>
 <ol>
-<li>작업 세션에서 <a href="../start/04_TASK_CYCLE.html">작업 순환</a>의 1~2처럼 작업을 고르고 작업 계약서를 승인한다.</li>
+<li>혼자 작업하는 사람이나 팀의 FDE가 Claude Code에서 <a href="../start/04_TASK_CYCLE.html">작업 순환</a>의 1~2처럼 작업을 고르고 작업 계약서를 쓴다. 혼자면 본인, 팀이면 PM이 승인한다.</li>
 <li>같은 폴더에서 Codex를 열고 구현을 맡긴다.</li>
 </ol>
 <pre><code class="language-text">nexi-implement skill로 T#&lt;N&gt;을 구현해라.
 </code></pre>
-<p>   증거 파일 <code>docs/evidence/T&lt;N&gt;.md</code>의 <code>implemented by:</code> 줄에 Codex와 모델이 적혔는지 본다. 이 줄을 보고 누가 리뷰할지 정해진다.</p>
+<p>   증거 파일 <code>docs/evidence/T&lt;N&gt;.md</code>의 <code>implemented by:</code> 줄에 Codex와 모델이 적혔는지 본다. 이 줄을 보고 기본 리뷰 agent를 정한다.</p>
 <ol start="3">
-<li>터미널을 하나 더 열어 Claude Code를 읽기 전용으로 연다. 혼자 하면 구현이 끝날 때 <code>다음:</code> 줄이 알려 준 폴더, 팀이면 <code>/nexi-review &lt;N&gt; prepare</code>가 알려 준 폴더에서 연다.</li>
+<li>리뷰 agent와 모델을 고른다. 이 예에서는 기본 리뷰 agent인 Claude Code를 새 읽기 전용 세션으로 연다. 혼자 하면 구현이 끝날 때 <code>다음:</code> 줄이 알려 준 폴더, 팀이면 <code>/nexi-review &lt;N&gt; prepare</code>가 알려 준 폴더에서 연다.</li>
 </ol>
 <pre><code class="language-sh">claude --permission-mode plan
 </code></pre>
@@ -67,7 +71,7 @@ th { background: #eef4f7; }
 <pre><code class="language-text">nexi-review skill로 T#&lt;N&gt;을 리뷰해라. BASE_PIN은 &lt;AI가 보여 준 JSON&gt;이다.</code></pre>
 <p>요청에 <code>BASE_PIN</code>이 없으면 리뷰는 판정 없이 멈춘다. 요청을 잃었으면 Codex에서 <code>/nexi-review &lt;N&gt; prepare</code>를 넣어 같은 요청을 다시 받는다.</p>
 <ol start="4">
-<li>판정은 파일을 쓸 수 있는 작업 세션에서 기록한다. <code>/nexi-review &lt;N&gt; record</code> 다음 줄에 판정을 붙여 넣는다. REVISE면 Codex에서 다시 구현하고, APPROVE면 <a href="../start/04_TASK_CYCLE.html#5-판정에-따라">작업 순환의 병합 절차</a>를 따른다.</li>
+<li>판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 3단계의 폴더에 있는 기존 쓰기 가능 세션을 쓴다. <code>/nexi-review &lt;N&gt; record</code> 다음 줄에 판정 전체를 그대로 붙여 넣는다. 기록이 끝나면 AI가 다음 차례를 알려 준다. REVISE면 Codex에서 다시 구현한다. APPROVE를 팀의 PR 작성자가 기록했으면 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>으로 확인한다. 병합 차례가 되면 혼자 작업하는 사람이나 팀의 PM이 지원 CLI에서 <a href="../reference/SKILLS.html#nexi-merge"><code>/nexi-merge &lt;N&gt;</code></a>을 넣는다.</li>
 </ol>
 <h2 id="github-명령이-실패할-때">GitHub 명령이 실패할 때</h2>
 <p>Codex는 샌드박스 안에서 돌기 때문에 네트워크나 키체인이 막힐 수 있다. 그러면 Claude Code에서는 되던 <code>gh</code>나 <code>git push</code>가 로그인이 안

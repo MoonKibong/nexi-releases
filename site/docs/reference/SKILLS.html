@@ -92,8 +92,8 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td><code>nexi-review</code></td>
-<td>구현에 쓰지 않은 CLI를 우선 골라 새 읽기 전용 세션에서 리뷰하고 판정을 기록한다</td>
-<td>검토자</td>
+<td>고른 agent가 새 읽기 전용 세션에서 리뷰하고 담당자가 판정을 기록한다</td>
+<td>검토자, 기록은 개발자도 가능</td>
 </tr>
 <tr>
 <td><code>nexi-merge</code></td>
@@ -127,15 +127,20 @@ th { background: #eef4f7; }
 <h2 id="nexi-design">nexi-design</h2>
 <p>화면의 디자인 기준을 맡는다. <a href="skills/nexi-design.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-implement">nexi-implement</h2>
-<p>계약서대로 구현을 맡는다. <a href="skills/nexi-implement.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
+<p>계약서대로 구현을 맡는다. 혼자면 AI가 보여 준 폴더에서 사람이 고른 리뷰 agent의 새 읽기 전용 세션을 열고, AI가 보여 준 리뷰 요청
+(<code>nexi-review skill로 T#&lt;N&gt;을 리뷰해라. BASE_PIN은 &lt;JSON&gt;이다.</code>) 전체를 그대로 넣는다. 키트의 리뷰 명령으로 돌리려면 <code>/nexi-run &lt;N&gt;</code>을 쓴다. 구현에 쓴 CLI로 리뷰할 때도 이 방법을 쓴다.
+팀이면 <code>/nexi-review &lt;N&gt; prepare</code>. <a href="skills/nexi-implement.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-review">nexi-review</h2>
-<p>기준 commit(<code>BASE_PIN</code>)이 포함된 요청으로 독립 리뷰를 받고 판정을 기록한다. <a href="skills/nexi-review.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
+<p>기준 commit(<code>BASE_PIN</code>)이 포함된 요청으로 사람이 고른 agent가 새 읽기 전용 세션에서 리뷰한다. 기본 리뷰 agent는 구현하지 않은 쪽이다. Vela 리뷰는 팀의 백그라운드 방식만 지원한다. <a href="skills/nexi-review.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
+<p>판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 리뷰할 폴더의 기존 쓰기 가능 세션을 쓴다.
+팀이면 <code>prepare</code>가 지정한 폴더(옆 폴더 포함)를 쓴다. <code>/nexi-review &lt;N&gt; record</code>에 판정 전체를 그대로 붙여 넣는다.
+<code>prepare</code>에서 백그라운드 리뷰를 골랐으면 자동으로 기록된다. 검토자나 개발자가 기록할 수 있다. 키트는 판정 전체를 검사해 <a href="ARTIFACTS.html#저장소의-파일"><code>docs/reviews/T&lt;N&gt;.md</code></a>에 덧붙인다. 팀에서는 commit과 push를 하고 PR에 댓글을 단다. PR 작성자가 APPROVE를 기록했으면 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>으로 확인한 뒤 PM이 병합한다.</p>
 <h2 id="nexi-merge">nexi-merge</h2>
 <p>병합과 작업 수용을 맡는다. <a href="skills/nexi-merge.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-finish">nexi-finish</h2>
 <p>전체 검증과 최종 확인을 맡는다. <a href="skills/nexi-finish.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-run-선택-기능">nexi-run (선택 기능)</h2>
-<p>구현과 리뷰 반복을 맡는다. <a href="skills/nexi-run.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
+<p>구현과 리뷰 반복을 맡는다. 리뷰 agent가 실패하거나 시간이 초과되거나 판정이 아닌 답을 내면 멈춘다. APPROVE면 판정과 증거를 읽은 뒤 병합한다. 팀에서 PR 작성자가 판정을 기록했으면 다른 검토자가 먼저 <code>/nexi-review &lt;N&gt; confirm</code>으로 확인한다. <a href="skills/nexi-run.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 
 <h2 id="nexi-supervise">nexi-supervise (선택 기능)</h2>
 <p>여러 작업을 함께 진행할 때 감독자가 소유자에게 위임받은 범위에서 개발자와 검토자에게 질문과 결정을 전달한다. 구현, 검사, 리뷰는 각 담당자가 맡는다. 각 단계를 직접 진행할 때는 이 skill을 쓰지 않아도 된다. Vela에서는 아래 명령의 <code>/</code> 대신 <code>!</code>를 쓴다.</p>
