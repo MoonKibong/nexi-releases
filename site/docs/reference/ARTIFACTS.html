@@ -42,7 +42,7 @@ th { background: #eef4f7; }
 <link rel="stylesheet" href="../../assets/wiki/theme.css">
 </head>
 <body>
-<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../index.html"><img src="../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../index.html">문서 홈</a><a href="../../index.html#sec-start">시작하기</a><a href="../../index.html#sec-tutorials">따라하기 예제</a><a href="../../index.html#sec-how-to">하는 법</a><a href="../../index.html#sec-reference" aria-current="true">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 참조</span><a class="home-link" href="../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#저장소의-파일">저장소의 파일</a></li><li class="level-2"><a href="#github-이슈의-줄">GitHub 이슈의 줄</a></li><li class="level-2"><a href="#skill이-남기는-이슈-댓글">skill이 남기는 이슈 댓글</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#저장소의-파일">저장소의 파일</a></li><li class="level-2"><a href="#github-이슈의-줄">GitHub 이슈의 줄</a></li><li class="level-2"><a href="#skill이-남기는-이슈-댓글">skill이 남기는 이슈 댓글</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">참조<a href="README.html">참조 목록으로</a></p></nav>
+<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../index.html"><img src="../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../index.html">문서 홈</a><a href="../../index.html#sec-start">시작하기</a><a href="../../index.html#sec-tutorials">따라하기 예제</a><a href="../../index.html#sec-how-to">하는 법</a><a href="../../index.html#sec-reference" aria-current="true">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 참조</span><a class="home-link" href="../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#저장소의-파일">저장소의 파일</a></li><li class="level-2"><a href="#github-이슈의-줄">GitHub 이슈의 줄</a></li><li class="level-2"><a href="#skill이-남기는-이슈-댓글">skill이 남기는 이슈 댓글</a></li><li class="level-2"><a href="#fixed-korean-markers">Fixed Korean markers</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#저장소의-파일">저장소의 파일</a></li><li class="level-2"><a href="#github-이슈의-줄">GitHub 이슈의 줄</a></li><li class="level-2"><a href="#skill이-남기는-이슈-댓글">skill이 남기는 이슈 댓글</a></li><li class="level-2"><a href="#fixed-korean-markers">Fixed Korean markers</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">참조<a href="README.html">참조 목록으로</a></p></nav>
 <header><h1 id="page-title">NEXI 산출물 참조</h1></header>
 <main id="wiki-main" tabindex="-1">
 <h1 id="nexi-산출물-참조">NEXI 산출물 참조</h1>
@@ -207,6 +207,142 @@ th { background: #eef4f7; }
 <td>차례 댓글(예: <code>계약서 초안 — PM 승인 차례 &lt;해시&gt;</code>)</td>
 <td>팀일 때 각 skill</td>
 <td>다음 차례와 그때의 commit. 같은 해시의 댓글이 있으면 다시 달지 않는다</td>
+</tr>
+</tbody></table></div>
+<h2 id="fixed-korean-markers">Fixed Korean markers</h2>
+<p>Copy the marker as shown and replace text in angle brackets with the record's value.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Where it appears</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>상태: 초안</code>, <code>상태: 승인</code></td>
+<td>First line of requirements, contract, design brief or final report</td>
+<td>Draft or approved, respectively. Approval requires the person's decision.</td>
+</tr>
+<tr>
+<td><code>상태: 작성 중</code>, <code>막힘: &lt;blocker&gt;</code></td>
+<td>Evidence</td>
+<td>Work in progress. The second line shown here names what blocks completion.</td>
+</tr>
+<tr>
+<td><code>요구사항: &lt;blob OID&gt;</code></td>
+<td>Contract</td>
+<td>Git object ID of the approved requirements file.</td>
+</tr>
+<tr>
+<td><code>## 산출물</code>, <code>## 수용 기준</code>, <code>## 검증 명령</code>, <code>## 화면</code></td>
+<td>Contract</td>
+<td>Deliverables, acceptance criteria, verification commands and screens.</td>
+</tr>
+<tr>
+<td><code>## 표준 예외</code>, <code>## 넘기는 일</code></td>
+<td>Contract</td>
+<td>Exceptions to project standards and work handed over to another issue.</td>
+</tr>
+<tr>
+<td><code>넘겨받는 일: T#&lt;N&gt; &lt;work&gt;</code></td>
+<td>Comment on the receiving issue</td>
+<td>Work from task N to include in the receiving task’s acceptance criteria.</td>
+</tr>
+<tr>
+<td><code>## 적용 패턴</code>, <code>패턴 판 &lt;version&gt;</code></td>
+<td>Contract</td>
+<td>Applicable patterns and the version of a bundled pattern.</td>
+</tr>
+<tr>
+<td><code>## 적용 전 결정</code>, <code>## 패턴 결정</code></td>
+<td>Pattern file, requirements file</td>
+<td>Decisions needed before applying the pattern, and the project's decisions. The table columns <code>패턴</code>, <code>판</code>, <code>항목</code>, <code>결정</code>, <code>세부</code> mean pattern, version, item, decision and details.</td>
+</tr>
+<tr>
+<td><code>- 적용 범위: &lt;scope&gt;</code>, <code>- 승인: &lt;state&gt;</code> (historically <code>승인 상태: &lt;state&gt;</code>), <code>## 승인 상태</code></td>
+<td>Requirements decision and approval table</td>
+<td>Scope and approval status. Values are <code>받아들임</code> (accepted), <code>받아들이지 않음</code> (rejected), <code>고객 확인 필요</code> (needs client confirmation) and <code>보류</code> (deferred).</td>
+</tr>
+<tr>
+<td><code>패턴 예외: &lt;pattern name&gt; · 조건 &lt;number&gt;</code></td>
+<td>Decision in the requirements file</td>
+<td>Records an exception to the numbered condition of the named pattern.</td>
+</tr>
+<tr>
+<td><code>보류:</code>, <code>- 필요한 때: &lt;when&gt;</code>, <code>- 정할 사람: &lt;owner&gt;</code>, <code>- 미룬 이유: &lt;reason&gt;</code></td>
+<td>Deferred requirements decision</td>
+<td>Deferred title, when the decision is needed, who decides and why it was deferred.</td>
+</tr>
+<tr>
+<td><code>선행 작업: #&lt;issue&gt;</code>, <code>선행 작업: 없음</code></td>
+<td>Task issue or updated prerequisite comment</td>
+<td>Prerequisite issues, or no prerequisites.</td>
+</tr>
+<tr>
+<td><code>입력 대기: &lt;party&gt; — &lt;input&gt;</code></td>
+<td>Task issue body</td>
+<td>Waiting for the named party to provide input.</td>
+</tr>
+<tr>
+<td><code>나눔: #&lt;successors&gt; · 저장 &lt;save&gt; · 참고용, 이어받지 않는다</code>, <code>나눔 출처: #&lt;original&gt;</code></td>
+<td>Original issue comment and successor issue</td>
+<td>Successor issues and reference-only save, and the issue they came from. A solo split adds <code>· 새 폴더 &lt;folder&gt;</code> after the save.</td>
+</tr>
+<tr>
+<td><code>변경 대상: T#&lt;issue&gt;</code>, <code>배포됨: 계약서에 배포 후 확인과 되돌리기 방법을 넣는다</code></td>
+<td>Change issue</td>
+<td>Original task, and the requirement to cover post-deployment verification and rollback in the contract.</td>
+</tr>
+<tr>
+<td><code>기준별 판단:</code>, <code>PNG별 대조:</code>, <code>- 화면 작업 아님</code></td>
+<td>Verdict</td>
+<td>Judgment for each acceptance criterion, comparison for each screenshot, or the line for a task without screen work.</td>
+</tr>
+<tr>
+<td><code>사유:</code>, <code>사람이 정할 것:</code>, <code>결정 뒤 고칠 것:</code>, <code>없음</code></td>
+<td>Verdict</td>
+<td>Reasons, decisions a person must make, fixes after that decision, and none.</td>
+</tr>
+<tr>
+<td><code>계약 밖:</code>, <code>반복 지적:</code>, <code>참고:</code></td>
+<td>Verdict</td>
+<td>Out-of-scope observations, repeated findings and advisory notes.</td>
+</tr>
+<tr>
+<td><code>위험 범주: 없음</code>, <code>위험 범주: &lt;category&gt; — &lt;file:line&gt;</code></td>
+<td>Same-CLI verdict</td>
+<td>No high-risk category, or the category and its location.</td>
+</tr>
+<tr>
+<td><code>결정: &lt;cause&gt; — &lt;role&gt; 차례</code></td>
+<td>Team decision comment</td>
+<td>Decision and who acts next. For a contract revision use <code>결정: 계약서 — 개발자 차례</code>. For continuation use <code>결정: 계속 — 개발자 차례</code> or <code>결정: 구현 — 개발자 차례</code>. Solo prompts use <code>결정: 계약서</code>, <code>결정: 계속</code> or <code>결정: 구현</code>.</td>
+</tr>
+<tr>
+<td><code>NEXI 수용: &lt;commit&gt; · reviewed files &lt;fingerprint&gt;</code></td>
+<td>Solo task issue comment</td>
+<td>The task was accepted at this commit with the recorded fingerprint of the reviewed files.</td>
+</tr>
+<tr>
+<td><code>NEXI 수용: merge commit &lt;M&gt; · reviewed commit &lt;R&gt; · base &lt;B&gt;</code></td>
+<td>Team task issue comment</td>
+<td>The task was accepted at merge commit M, with reviewed commit R and base commit B.</td>
+</tr>
+<tr>
+<td><code>통합: #&lt;gate&gt; · 사용자 결정 &lt;date&gt; · 선행 이관 &lt;prerequisites&gt;</code></td>
+<td>Gate consolidation comment</td>
+<td>Retained gate, date of the user decision and transferred prerequisites.</td>
+</tr>
+<tr>
+<td><code>기준 브랜치: &lt;branch&gt;</code>, <code>데이터 대장: 사용</code>, <code>## 환경</code></td>
+<td>Project settings in <code>AGENTS.md</code></td>
+<td>Base branch, data dictionary opt-in and environment profile.</td>
+</tr>
+<tr>
+<td><code>다음: &lt;prompt&gt;</code></td>
+<td>End of a skill reply</td>
+<td>Next action. This line also ends the verdict text.</td>
 </tr>
 </tbody></table></div>
 
