@@ -51,8 +51,8 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 새 목록에는 승인된 REQ-CONTEXT.md가 필요하다. assign은 이슈 번호와 계정, split은 번호와 나눌 방법, change는 바꿀 내용이 필요하다.</li>
-<li>실행하는 사람: 팀은 PM이 목록·담당·나누기·변경을 정한다. next는 FDE가, status는 팀 누구나 쓴다.</li>
+<li>입력: 새 목록에는 기준 브랜치에 승인된 <code>REQ-CONTEXT.md</code>가 있어야 한다. 우선순위 메모는 선택이다. <code>assign</code>은 이슈 번호와 계정, <code>split</code>은 번호와 다음 줄의 나눌 방법, <code>change</code>는 다음 줄의 바꿀 내용, <code>assess</code>는 막힌 작업 하나가 필요하다.</li>
+<li>실행하는 사람: 팀은 PM이 목록, 담당, 나누기, 변경을 정한다. <code>next</code>는 FDE가 쓰고, <code>status</code>와 <code>assess</code>는 누구나 쓴다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
@@ -68,46 +68,79 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-backlog [우선순위 메모]</code></td>
 <td>PM</td>
-<td>승인된 REQ-CONTEXT로 하루 이하의 작업 이슈를 만든다. 골격, 코드 표준, 디자인 시스템(화면이 있으면), 기능 순서이고, 이슈마다 <code>선행 작업:</code> 줄을 단다. 최종 보고가 승인된 뒤에는 만들지 않고 <code>change</code>나 요구사항으로 안내하며, 그 뒤에 승인된 새 결정의 이슈만 만들 수 있다</td>
+<td>승인된 REQ-CONTEXT로 하루 이하의 작업 이슈를 만든다. 순서는 골격, 코드 표준, 디자인 시스템(화면이 있으면), 기능이다. 이슈마다 맡은 요구사항의 인용, 건드리는 코드 영역, 완료의 뜻 한 문장, <code>선행 작업:</code> 줄을 단다. 같은 이슈가 이미 있으면 다시 만들지 않는다. 팀이면 이슈마다 맡을 FDE를 PM에게 묻고 지정한다</td>
 </tr>
 <tr>
 <td><code>/nexi-backlog next</code></td>
 <td>FDE</td>
-<td>선행 작업이 모두 끝난 이슈 가운데 <a href="../../start/03_BACKLOG.html#다음-작업-고르기">다음 작업 고르기</a>의 순서로 준비된 작업을 고르고 이유를 보여 준다. 팀이면 나에게 지정됐거나 아무도 맡지 않은 이슈만 본다. 고른 작업에 필요할 수 있는 보류 결정과, 기록된 반복 지적을 모두 보여 준다</td>
+<td>선행 작업이 모두 수용된 이슈 가운데 <a href="../../start/03_BACKLOG.html#다음-작업-고르기">다음 작업 고르기</a>의 순서(<code>입력 대기:</code>, 마일스톤 마감일, 번호)로 하나를 고르고 이유를 <code>선택:</code> 줄로 보여 준다. 팀이면 나에게 지정됐거나 아무도 맡지 않은 이슈만 본다. 고른 작업에 걸릴 수 있는 보류 결정과 기록된 반복 지적도 보여 준다</td>
+</tr>
+<tr>
+<td><code>/nexi-backlog assess</code></td>
+<td>누구나</td>
+<td><a href="../../start/03_BACKLOG.html#막힌-작업-하나-진단하기">막힌 작업 하나</a>를 진단해 근거와 수정안을 대화로 보고한다. 자료 수나 시간의 상한을 주면 그 안에서만 읽는다. 파일, 이슈, 진행 중인 작업을 바꾸지 않고 테스트도 실행하지 않는다</td>
 </tr>
 <tr>
 <td><code>/nexi-backlog status</code></td>
 <td>누구나</td>
-<td>열린 작업마다 상태, 담당자, 다음에 할 사람과 넣을 프롬프트를 표로 보여 준다. 보류 결정의 수와 반복 지적, <code>next</code>가 고를 후보도 보인다. 아무것도 바꾸지 않는다</td>
+<td>팀이면 열린 작업마다 상태, 담당자, 다음에 할 사람, 넣을 프롬프트를 표로 보여 준다. 보류 결정 수, 반복 지적, 정리할 작업 branch, 마일스톤 진행률, <code>next</code>가 고를 후보도 보인다. 혼자는 정리 목록과 후보를 보여 주고 <code>next</code>로 안내한다. 아무것도 바꾸지 않는다</td>
 </tr>
 <tr>
 <td><code>/nexi-backlog assign &lt;N&gt; &lt;아이디&gt;</code></td>
 <td>PM(팀)</td>
-<td>그 사람을 이슈의 담당자로 지정한다</td>
+<td>그 사람만 이슈의 담당자로 남긴다. <code>t&lt;N&gt;</code>에 이미 commit이 있으면 누가 했는지 알려 주고, 새 담당자가 그 branch에서 이어 간다</td>
 </tr>
 <tr>
 <td><code>/nexi-backlog split &lt;N&gt;</code></td>
 <td>PM</td>
-<td>다음 줄에 적은 방법대로 작업을 작은 이슈로 나누고, 원래 이슈는 &quot;나눔&quot;으로 닫는다. 새 작업은 설정한 기준 브랜치에서 시작한다</td>
+<td>다음 줄에 적은 방법대로 작업을 작은 이슈로 나누고, 원래 이슈는 &quot;나눔&quot;으로 닫는다. 새 작업은 기준 브랜치에서 다시 시작하고 원래 작업에서 이어받는 것이 없다</td>
 </tr>
 <tr>
 <td><code>/nexi-backlog change</code></td>
 <td>PM</td>
-<td>다음 줄에 적은 바꿀 내용으로 끝난 작업을 바꿀 변경 이슈를 만든다. 이슈마다 결함과 개선의 구분, 예상 시간, 선행 작업을 보이고 고른 것만 만든다. 요구사항을 바꾸는 변경이면 결정 문서부터 바꾸라고 멈춘다</td>
+<td>다음 줄에 적은 내용으로 수용된 작업을 바꿀 변경 이슈를 만든다. 이슈마다 결함과 개선의 구분, 예상 시간, 선행 작업을 보여 주고 고른 것만 만든다. 요구사항을 바꾸는 변경이면 결정 문서부터 바꾸라고 멈춘다</td>
 </tr>
 <tr><td><code>/nexi-backlog consolidate gates &lt;마일스톤 번호&gt;</code></td><td>소유자 또는 PM</td><td>한 마일스톤에 대기 중인 전체 검증 작업이 여러 개면 선행 작업을 하나에 모으고 나머지를 닫는다</td></tr>
-<tr><td><code>/nexi-backlog backfill legacy milestones</code></td><td>소유자 또는 PM</td><td>기존 작업의 현재 배정과 제안, 근거를 표로 확인하고 승인한다. 중단되면 같은 결정으로 재개하고 그사이 바뀐 행만 다시 검토한다</td></tr>
+<tr><td><code>/nexi-backlog backfill legacy milestones</code></td><td>소유자 또는 PM</td><td>기존 작업을 마일스톤 기준에 따라 배정한다. 작업마다 현재 배정, 제안, 근거를 표로 보여 주고 승인한 것만 반영한다. 중단되면 같은 결정으로 재개하고 그사이 바뀐 행만 다시 검토한다</td></tr>
 </tbody></table></div>
-<p>마일스톤 설정에 번호 없이 기준(<code>criteria</code>)만 있으면 <code>nexi-backlog status</code>는 진행률을 계산하지 않았다고 한 줄로 알리고 나머지 상태를 보여 준다. 특정 마일스톤의 진행률을 보려면 조회하는 사람이 프로젝트 폴더에서 <code>nexi milestone-progress &lt;번호&gt;</code>를 실행한다.</p>
-<p><code>next</code>는 <code>선행 작업:</code> 줄이 없거나, 없는 이슈를 가리키거나, 서로 순환하는 이슈를 고르지 않고 목록으로 보여 준다. 고를 작업이 없으면 입력 대기, 선행 작업, 병합 마무리, 담당 배정 중 어떤 조건이 남았는지 확인한다.</p>
+<p>이슈 하나는 하루 안에 끝나야 한다. skill은 수용 기준, 화면, 코드 계층, 새로 만들거나 바꾸는 데이터 구조의 수로 구현, 리뷰, 아직 통과 기록이 없는 검사에 들 시간을 어림한다.
+하루를 넘길 수 있으면 표에 표시하고, 따로 확인할 수 있는 조각으로 나눈 안과 먼저 따로 수용할 수 있는 첫 조각을 보여 준다. 범위는 사람이 정한다.</p>
+<p>목록을 만들거나 바꿀 때 여러 기능이 함께 쓰는 서비스, API, 인터페이스, UI 구성 요소, 엔터티를 찾아 공유 기능 목록(<code>docs/architecture/CAPABILITIES.md</code>)과 맞춘다.
+아직 없는 공유 기능은 별도 선행 작업으로 잡고, 그 기능을 쓰는 이슈의 <code>선행 작업:</code>에 넣는다. 목록의 처음 행은 코드 표준 작업과 디자인 시스템 작업이 채운다.</p>
+<p>기본으로 마일스톤마다(마일스톤이 없으면 작업 3~6개마다) 전체 검증 작업을 하나 두고, 덮는 작업을 그 <code>선행 작업:</code>에 넣는다. 기준 브랜치의 <code>AGENTS.md</code>에 <code>전체 검증 작업: 사용 안 함</code>을 적으면 만들지 않는다.
+마일스톤과 보드 설정은 <a href="../PROJECT_SETTINGS.html#github-마일스톤">프로젝트 설정</a>에 있다.</p>
+<p>마일스톤 설정에 번호 없이 기준(<code>criteria</code>)만 있으면 <code>status</code>는 진행률을 계산하지 않았다고 한 줄로 알리고 나머지 상태를 보여 준다. 특정 마일스톤의 진행률을 보려면 조회하는 사람이 프로젝트 폴더에서 <code>&lt;skills 폴더&gt;/nexi-init/bin/nexi milestone-progress &lt;번호&gt;</code>를 실행한다.</p>
+<p><code>AGENTS.md</code>에 <code>데이터 대장: 사용</code>이 있으면 목록을 만들 때 승인된 요구사항의 줄마다 작업 번호를 연결한다. 작업이 없는 줄에는 사유 하나(고객 측 작업, 절차 또는 기록, 하지 않기로 결정, 결정 대기 중)를 적는다.
+<code>next</code>는 작업 번호도 사유도 없는 줄을 보고하고, 평소대로 다음 작업을 고른다.</p>
+<p><code>nexi-init</code>이 남긴 기존 이력 검토 작업(<code>검토한 외부 commit 범위:</code>)이 열려 있으면 새로 만들지 않고, 골격과 함께 첫 작업으로 보여 준다.
+최종 보고가 승인된 뒤에는 목록을 새로 만들지 않는다. 결함과 변경은 <code>change</code>로, 새 요구는 <code>/nexi-requirements decide</code>로 안내한다. 그 뒤에 승인된 새 결정 가운데 아직 어느 작업도 다루지 않는 것만, 사람이 만들라고 하면 만든다.</p>
+<p><code>next</code>는 <code>선행 작업:</code> 줄이 없거나, 없는 이슈를 가리키거나, 서로 순환하는 이슈를 고르지 않고 목록으로 보여 준다. 고를 작업이 없으면 입력 대기, 선행 작업, 병합 마무리, 담당 배정 가운데 어떤 조건이 남았는지 보여 준다.
+병합됐지만 열려 있는 이슈는 PM에게 <code>/nexi-merge &lt;N&gt;</code>을 안내한다. 사람이 손으로 병합해 수용한 선행 작업은 <code>수동 병합 수용</code>으로 따로 보인다.
+고른 작업에 보류 결정이 걸리면 계약서를 쓰기 전에 그 결정을 정하고 승인받으라고 알린다. 작업은 그대로 고를 수 있다. 반복 지적을 <code>STANDARDS.md</code>나 다음 계약서 규칙에 넣을지는 PM(혼자는 본인)이 정한다.</p>
+<p>혼자 할 때 <code>next</code>는 작업 트리가 깨끗하고 로컬 기준 브랜치가 뒤처지기만 했으면 최신으로 받는다. 팀에서는 담당 없는 작업을 부른 FDE에게 지정한다. PM이 부르면 지정하지 않고 <code>assign</code>을 안내한다.</p>
+<p><code>assess</code>의 보고에는 읽은 판과 자료, 쓴 상한이 들어간다. 확인한 사실, 기록에만 있는 주장, 추론, 모르는 것은 나눠 적는다. 근거 있는 발견마다 지킬 것, 영향받는 작업, 가장 작은 수정, 책임자, 필요한 승인과 검사, 확신도, 예상 공수, 우선순위를 적는다.
+소유자가 발견과 수정을 하나 고르거나 명시적으로 맡기면 기존 작업 절차로 넘긴다. 진행 중인 작업은 같은 번호로, 이미 수용한 작업은 <code>change</code>가 만든 번호로 계약 승인, 구현, 독립 리뷰, 병합을 거친다. 관련 없는 작업은 그대로 진행한다.</p>
+<p><code>change</code>는 수용된 작업의 계약서, 증거, 판정을 바꾸지 않고 변경을 새 작업 이슈로 만든다. 아직 병합되지 않은 작업은 대상이 아니고 그 작업의 계약서를 고친다.
+바꿀 대상이 없는 새 기능은 이 모드에서 만들지 않고, 요구사항 결정과 승인 뒤 <code>/nexi-backlog</code>로 안내한다.
+디자인 변경은 BRIEF를 고치는 이슈 하나와 대상 화면마다 이슈 하나를 만들고, 화면 이슈가 디자인 이슈를 기다린다. 배포 여부가 기록되지 않은 대상은 고른 사람에게 묻는다. 고르지 않은 이슈는 보고에 남고, 나중 <code>change</code>에서 다시 고를 수 있다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
 <li>요구사항이 승인되지 않았다.</li>
-<li>작업 이슈를 만들 때 커밋되지 않은 변경이 있다.</li>
-<li>나누는 방법이나 변경 종류가 분명하지 않다(묻는다).</li>
+<li>팀: <code>PM:</code> 줄의 계정이 아닌 사람이 목록 만들기, <code>assign</code>, <code>change</code>를 넣었다.</li>
+<li>나누는 방법, 변경 종류나 대상이 분명하지 않다(묻는다).</li>
+<li>요구사항을 바꾸는 <code>change</code>인데 바뀐 결정이 아직 결정 문서에 없다.</li>
+<li><code>change</code>에서 고른 이슈의 선행 작업을 빼고 골랐다. 그 선행 작업을 더하거나 그 이슈를 뺄 때까지 만들지 않는다.</li>
+<li>혼자 <code>next</code>: 작업 트리에 바뀐 파일이 있거나 로컬 기준 브랜치가 앞서거나 갈라졌다. 아무것도 바꾸지 않고 무엇이 있는지 알려 준다.</li>
+<li><code>assess</code>: 원인을 찾았거나, 관련 자료를 다 읽었거나, 상한에 이르렀다. 상한에서 멈추면 읽지 못한 것을 적는다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: <code>next</code> → <code>/nexi-contract &lt;N&gt;</code>. 열린 작업이 없으면 <code>/nexi-finish</code>.</p>
+<p>다음: 목록을 만든 뒤 <code>/nexi-backlog next</code> → <code>/nexi-contract &lt;N&gt;</code>. 팀에서 PM이 담당 없는 작업을 골랐으면 <code>/nexi-backlog assign &lt;N&gt; &lt;FDE 아이디&gt;</code>. 열린 작업이 없으면 <code>/nexi-finish</code>.</p>
+<ul>
+<li><code>status</code> 뒤: 표에서 내 차례인 첫 행의 프롬프트를 넣는다. 내 차례가 없으면 <code>/nexi-backlog next</code>.</li>
+<li><code>split</code> 뒤: 혼자는 skill이 알려 준 새 폴더로 옮겨 agent를 열고 <code>/nexi-backlog next</code>, 팀은 <code>/nexi-backlog next</code>.</li>
+<li><code>change</code> 뒤: <code>/nexi-backlog next</code>. 요구사항부터 바꿔야 하면 <code>/nexi-requirements decide &lt;바꿀 내용&gt;</code>(팀은 FDE)과 <code>approve</code>를 한 뒤 <code>change</code>를 다시 넣는다. 새 작업이면 <code>decide</code>, PM의 <code>approve</code>, PM의 <code>/nexi-backlog</code> 순서다.</li>
+<li><code>assess</code> 뒤: 소유자가 제안된 다음 조치를 고르거나, 남은 증거나 기다리는 답을 확인한다.</li>
+</ul>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -118,27 +151,33 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td>작업 이슈</td>
-<td>요구사항, 범위와 완료 조건, 선행 작업을 적은 task 이슈</td>
+<td>요구사항, 범위와 완료 조건, 선행 작업을 적은 task 이슈. 결과는 번호, 제목, 선행 작업, 범위 한 줄의 표로 보고된다.</td>
+</tr>
+<tr>
+<td>공유 기능 목록</td>
+<td>docs/architecture/CAPABILITIES.md의 행마다 종류, 이름, 위치, 맡은 작업, 상태(계획, 진행, 완료).</td>
 </tr>
 <tr>
 <td>next·status</td>
-<td>작업 상태와 다음 프롬프트. status는 읽기 전용이다.</td>
+<td>작업 상태와 다음 프롬프트. status는 읽기만 한다.</td>
+</tr>
+<tr>
+<td>assess</td>
+<td>대화나 합의한 프로젝트 밖 위치에 남는 진단 보고. 프로젝트 파일은 바뀌지 않는다.</td>
 </tr>
 <tr>
 <td>split·change</td>
-<td>새 작업과 선행 작업. 나누거나 버려서 닫은 원래 작업을 수용으로 치지 않는다.</td>
+<td>새 작업과 선행 작업. 나누거나 버려서 닫은 원래 작업은 수용으로 치지 않는다.</td>
 </tr>
 </tbody></table></div>
-<p><code>next</code>는 혼자 할 때 깨끗한 <code>main</code>을 최신으로 받을 수 있다. 팀에서는 담당이 없는 작업을 FDE에게 지정할 수 있다.
-담당 지정이 필요한 PM에게는 <code>assign</code>을 안내한다. <code>status</code>는 branch나 담당자를 바꾸지 않는다.</p>
 <h2 id="함께-읽기">함께 읽기</h2>
 <ul>
-<li><a href="../SKILLS.html#nexi-backlog">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
+<li><a href="../SKILLS.html#nexi-backlog">skill 색인</a> · <a href="../../start/03_BACKLOG.html">시작하기의 백로그</a> · <a href="../../start/06_CHANGE.html">끝난 작업 바꾸기</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
 <li>실행 원문: <code>nexi-backlog/SKILL.md</code>. 설치된 키트의 같은 파일을 기준으로 한다.</li>
 <li>상태 원문: <code>nexi-init/references/task-states.md</code></li>
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a aria-current="page" href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a aria-current="page" href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

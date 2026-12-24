@@ -51,7 +51,7 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 열린 task 이슈가 없고, 수용된 작업과 기존 이력이 확인된 깨끗한 main. FINAL 초안만 예외다.</li>
+<li>입력: 열린 task 이슈가 없고, 수용된 작업과 기존 이력이 확인된 깨끗한 기준 브랜치. 작업 트리에는 FINAL 초안만 있어도 된다.</li>
 <li>실행하는 사람: 팀은 PM이 실행한다. 사람이 앱을 써 보고 결과를 적고 최종 보고를 승인한다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
@@ -68,42 +68,46 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-finish</code></td>
 <td>PM</td>
-<td>열린 작업이 없는지 확인하고, 새 사본에서 README 순서대로 설치부터 lint까지 돌린다. 이 폴더에서는 README가 정한 방법이 있으면 새 DB로 준비하고 앱을 이 컴퓨터에만 띄운다(포트가 쓰이고 있으면 바꿀지 묻는다). 결과, 패턴 예외, 둘러볼 목록을 <code>docs/FINAL.md</code> 초안에 적는다. commit하지 않는다</td>
+<td>열린 작업이 없는지 확인하고, 새 사본에서 README 순서대로 설치부터 lint까지 돌린다. 이 폴더에서는 README 순서로 빌드까지 하고, README가 정한 방법이 있으면 새 DB로 준비한 뒤 앱을 이 컴퓨터에만 띄운다(포트가 쓰이고 있으면 바꿀지 묻는다). 결과, 패턴 예외, 표준 점검, 넘긴 일, 둘러볼 목록을 <code>docs/FINAL.md</code> 초안에 적는다. commit하지 않는다</td>
 </tr>
 <tr>
 <td><code>/nexi-finish reject &lt;결함&gt;</code></td>
 <td>PM</td>
-<td>결함마다 작업 이슈를 만들고, 띄운 앱을 멈추고, 초안을 <code>~/nexi-final/</code>에 저장한 뒤 작업 트리에서 지운다</td>
+<td>결함마다 작업 이슈를 만들고, 띄운 앱을 멈추고, 초안을 <a href="../PROJECT_SETTINGS.html#작업-폴더">키트 작업 폴더</a>의 <code>final/</code> 아래에 저장한 뒤 작업 트리에서 지운다</td>
 </tr>
 <tr>
 <td><code>/nexi-finish approve</code></td>
 <td>PM</td>
-<td>둘러보기 목록의 모든 행에 사람이 적은 결과가 있어야 한다. 결과 표에 실패하거나 돌리지 않은 단계가 있으면 고객이 받아들였는지 묻는다. 승인한 <code>docs/FINAL.md</code>를 <code>main</code>에 넣는다</td>
+<td>둘러보기 목록의 모든 행에 사람이 적은 결과가 있어야 한다. 결과 표에 실패하거나 돌리지 않은 단계가 있으면 고객 결정권자가 받아들였는지 묻는다. 승인한 <code>docs/FINAL.md</code>를 기준 브랜치에 넣는다. 팀은 <code>final-&lt;commit&gt;</code> PR(GitLab은 MR)로 넣는다</td>
 </tr>
 </tbody></table></div>
-<p>전체 테스트는 <code>make test-full</code>로 실행한다. 대상이 없으면 <code>make test</code>를 쓴다. 선택한 대상과 그 대상이 호출하는 명령이 전체 테스트를 실행하는지 확인한다. 빠진 README 테스트 단계는 문서 순서대로 실행한다. 전체 검증이 미완료이면 빠진 범위를 기록하고 그 결과가 필요 없는 단계는 계속한다. <code>make test-full</code>이 실패하면 명령과 종료 코드, 출력을 결과 표에 남긴다.</p>
-<p>팀에서 PM이 바뀌어도 키트는 요구사항과 최종 보고서의 PR이 기준 브랜치에 병합된 기록으로 이력을 확인한다. 깨끗한 사본의 원격 저장소를 읽을 때 사내 미러, 프록시, SSH 설정을 사용할 수 있다.</p>
+<p>전체 테스트는 <code>make test-full</code>로 실행한다. 이 대상이 없으면 <code>make test</code>를 쓴다. 키트는 선택한 대상이 실제로 전체 테스트를 돌리는지 확인한다. 일부만 돌거나 확실하지 않으면 실제로 돌린 명령과 결과를 적고, 전체 검증은 <code>실행 안 함</code>으로 빠진 범위와 바로잡을 명령을 함께 적는다. 그 결과가 필요 없는 단계는 계속한다. <code>make test-full</code>이 실패하면 명령, 종료 코드, 출력을 결과 표에 남긴다.</p>
+<p>README의 단계가 외부 시스템의 설정이나 인증 정보를 쓰면, README가 정한 방법으로 사본용 설정을 준비해 달라고 사람에게 요청한다. 준비할 수 없으면 그 단계는 실행하지 않고 이유를 적는다. 외부 시스템을 쓰는 단계는 결과 표에 표시한다.</p>
+<p>초안에는 수용된 작업, 수용되지 않고 닫힌 작업, 아직 고객 결정이 필요한 요구사항 결정, 역할별 로그인 계정도 들어간다. <code>## 표준 점검</code>은 코드 표준과 다른 곳을, <code>## 넘긴 일</code>은 다른 작업으로 넘겼지만 그 작업이 받지 않은 일을 적는다. 둘 다 결함 후보이고, <code>reject</code>로 돌려보낼지는 사람이 정한다.</p>
+<p>팀에서 PM이 바뀌어도 키트는 요구사항과 최종 보고서의 PR이 기준 브랜치에 병합된 기록으로 이력을 확인한다. 새 사본의 원격 저장소를 읽을 때는 사내 미러, 프록시, SSH 설정을 쓸 수 있다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
 <li>열린 작업이 있다.</li>
 <li>작업 트리에 FINAL.md 말고 다른 변경이 있다.</li>
-<li><code>main</code>에 리뷰받지 않은 외부 commit이 있다(<a href="../../how-to/TEAM_EXISTING_REPO.html">이미 있는 저장소에 팀 모드 들이기</a> 6).</li>
+<li>기준 브랜치에 키트의 리뷰를 거치지 않은 commit이 있다. 그 commit을 검토하는 작업을 열어 처리한다(<a href="../../how-to/TEAM_EXISTING_REPO.html">이미 있는 저장소에 팀 모드 들이기</a> 6).</li>
 <li>둘러보기 목록에 빈 행이나 <code>이상 있음</code>이 있다(<code>approve</code>). 빈 행을 채우거나 <code>reject</code>한다.</li>
-<li>시험한 뒤 <code>main</code>이 움직였다(<code>approve</code>).</li>
+<li>시험한 뒤 기준 브랜치가 움직였거나, 앱을 써 보는 사이 작업이 새로 열렸다(<code>approve</code>). <code>/nexi-finish</code>를 다시 한다.</li>
+<li>GitLab에서 pipeline이나 승인 규칙이 최종 보고 MR의 병합을 막았다(<code>approve</code>). 상태를 보여 주고 멈춘다. GitLab이 병합 가능 여부를 계산하는 중이면 확인이 끝난 뒤 같은 프롬프트를 다시 넣는다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
 <p>다음: 초안 뒤 사람이 앱을 써 보고 둘러보기 목록의 행마다 <code>확인함</code>, <code>이상 있음: &lt;무엇&gt;</code>, <code>확인 안 함</code> 가운데 하나를 적은 뒤 <code>approve</code> 또는 <code>reject &lt;결함 내용&gt;</code>. <code>reject</code> 뒤 <code>/nexi-backlog next</code>.
 <code>approve</code> 뒤에는 할 일이 없다.</p>
 <h2 id="실행-환경과-승인-범위">실행 환경과 승인 범위</h2>
-<p>새 사본 검사는 원격에서 받은 파일과 README에 적힌 준비만 사용한다. 로컬 파일을 복사해 통과시키지 않는다.
-AI는 새 사본과 현재 폴더에서 각각 첫 명령을 실행하기 전에 실제 런타임 버전이 README 요구사항에 맞는지 확인한다. 런타임이 README와 다르거나 명령을 잘못 호출해 실행이 시작되지 않으면 AI가 설정을 바로잡고 README에 적힌 단계를 실행한다. AI는 시도와 수정 내용을 결과 표 아래 설정 메모에 적고 고객 수용은 묻지 않는다.
-DB를 만드는 명령은 키트의 격리 실행기를 사용하고 버릴 수 있는 새 경로를 쓴다.
-현재 폴더의 앱은 준비가 통과했을 때만 띄운다. 다른 작업의 포트나 프로세스는 그대로 두고, 포트 변경은 사람에게 묻는다.</p>
-<p>실패·건너뜀·시간 초과·미실행 단계는 결과 표에 남는다. 앱을 띄우는 명령이 실패하면 AI는 시작 실패를 결과 표에 적는다. 사람이 이를 승인하려면 고객 결정권자의 이름·날짜·수용한 단계가 필요하다.
-둘러보기의 빈 행이나 <code>이상 있음</code>은 승인할 수 없다. <code>확인 안 함</code>은 미실행 단계로 다룬다.
-보고를 쓰고 나서 새 작업이 열렸거나 main이 바뀌면 다시 끝내기를 한다.</p>
-<p><code>reject</code>는 검토 중인 초안의 결함을 작업으로 만든다. 이미 승인된 보고 뒤의 결함은 <code>nexi-backlog change</code>로 다룬다.
-새 요구사항이면 먼저 요구사항을 정하고 승인받는다. 앱의 로컬 확인과 최종 보고 승인이 운영 배포를 뜻하지는 않는다.</p>
+<p>새 사본 검사는 원격에서 받은 파일과 README에 적힌 준비만 쓴다. 로컬 파일을 복사해 통과시키지 않는다.
+AI는 새 사본과 현재 폴더에서 각각 첫 명령을 실행하기 전에 실제 런타임 버전이 README 요구사항에 맞는지 확인한다. 런타임이 README와 다르거나 명령을 잘못 호출해 실행이 시작되지 않으면 AI가 설정을 바로잡고 README에 적힌 단계를 실행한다. 시도와 수정 내용은 결과 표 아래 설정 메모에 적고, 이 일로 고객 수용은 묻지 않는다.
+DB를 만드는 명령은 키트의 격리 실행기를 쓰고 버릴 수 있는 새 경로를 쓴다. 이 폴더의 DB 파일은 읽거나 바꾸지 않는다.
+현재 폴더의 앱은 준비가 통과했을 때만 띄운다. 다른 작업의 포트나 프로세스는 그대로 두고, 포트 변경은 사람에게 묻는다. README의 단계가 추적 중인 파일을 바꾸거나 무시되지 않는 파일을 남기면 실패한 검사로 적는다. 승인하려면 작업 트리가 깨끗해야 하므로 이것은 <code>reject</code>할 결함이다.</p>
+<p>실패·건너뜀·시간 초과·미실행 단계는 결과 표에 남는다. 오래 멈춰 있는 명령은 중단하고 <code>시간 초과</code>로 적는다. 앱을 띄우는 명령이 실패하면 AI는 시작 실패를 결과 표에 적는다. 이런 단계가 있는 채로 승인하려면 고객 결정권자의 이름, 날짜, 수용한 단계가 필요하다.
+둘러보기의 빈 행이나 <code>이상 있음</code>은 승인할 수 없다. <code>확인 안 함</code>은 미실행 단계로 다룬다. 둘러보기 결과는 사람만 정하고, AI는 사람이 말한 그대로 적는다.
+보고를 쓰고 나서 새 작업이 열렸거나 기준 브랜치가 바뀌면 다시 끝내기를 한다.</p>
+<p><code>reject</code>는 검토 중인 초안의 결함을 작업으로 만든다. 같은 시험 commit에서 같은 결함으로 만든 이슈가 있으면 새로 만들지 않고 그 이슈를 쓴다. 팀에서는 새 이슈마다 맡을 FDE를 PM에게 묻는다. 결과 표에 실패나 미실행 단계가 있는데 결함 목록에 없으면 결함으로 더할지 묻는다. 저장한 초안은 비교용이며 승인된 보고가 아니다.
+이미 승인된 보고 뒤의 결함은 <code>nexi-backlog change</code>로 다룬다. 새 요구사항이면 먼저 요구사항을 정하고 승인받는다. 앱의 로컬 확인과 최종 보고 승인이 운영 배포를 뜻하지는 않는다.</p>
+<p>중단된 <code>approve</code>는 같은 명령으로 이어 간다. 이미 만든 commit, push, PR에서 시작하고 commit을 다시 만들지 않는다. <code>상태: 승인</code>으로 바꾼 보고를 commit하기 전에 멈췄으면, 새 세션은 사람이 승인했는지 알 수 없으므로 바로 그 파일을 승인하는지 다시 묻는다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -114,11 +118,15 @@ DB를 만드는 명령은 키트의 격리 실행기를 사용하고 버릴 수 
 </thead>
 <tbody><tr>
 <td>최종 보고 초안</td>
-<td>docs/FINAL.md. 시험한 main, 명령별 결과, 빠진 단계, 둘러보기 결과를 담는다.</td>
+<td>docs/FINAL.md. 시험한 commit, 키트 버전, 새 사본과 이 폴더의 명령별 결과, 앱 주소, 패턴 예외, 표준 점검, 넘긴 일, 둘러보기 결과를 담는다.</td>
 </tr>
 <tr>
 <td>승인 결과</td>
-<td>승인한 보고가 main에 들어간 commit. 혼자는 직접 push, 팀은 final-&lt;commit&gt; PR을 병합한다.</td>
+<td>승인한 보고가 기준 브랜치에 들어간 commit. 혼자는 직접 push, 팀은 final-&lt;commit&gt; PR(GitLab은 MR)을 병합한다.</td>
+</tr>
+<tr>
+<td>결함 작업</td>
+<td><code>reject</code>가 만든 작업 이슈와 저장한 초안의 위치.</td>
 </tr>
 </tbody></table></div>
 <h2 id="함께-읽기">함께 읽기</h2>
@@ -128,6 +136,6 @@ DB를 만드는 명령은 키트의 격리 실행기를 사용하고 버릴 수 
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a aria-current="page" href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a aria-current="page" href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

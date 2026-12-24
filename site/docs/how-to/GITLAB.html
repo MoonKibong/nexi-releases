@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab 작업 환경 준비</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1f2933; line-height: 1.7; }
+h1, h2, h3 { line-height: 1.3; }
+a { color: #155e75; }
+pre { padding: 16px; overflow-x: auto; background: #0f172a; color: #e5e7eb; border-radius: 6px; }
+code { font-family: ui-monospace, monospace; font-size: .9em; }
+pre code { white-space: pre; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 4px solid #1793d1; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; border: 1px solid #d7dde5; text-align: left; vertical-align: top; }
+th { background: #eef4f7; }
+.mermaid { overflow-x: auto; }
+.mermaid svg { max-width: 100%; height: auto; }
+@media (max-width: 760px) { body { font-size: 15px; } table { min-width: 620px; } }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js" integrity="sha384-o+g/BxPwhi0C3RK7oQBxQuNimeafQ3GE/ST4iT2BxVI4Wzt60SH4pq9iXVYujjaS" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded', async () => {
+  if (!window.mermaid) return;
+  window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' });
+  for (const code of document.querySelectorAll('pre > code.language-mermaid')) {
+    const original = code.parentElement;
+    const diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    original.replaceWith(diagram);
+    try {
+      await window.mermaid.run({ nodes: [diagram] });
+    } catch {
+      diagram.replaceWith(original);
+    }
+  }
+});
+</script>
+<link rel="stylesheet" href="../../assets/wiki/theme.css">
+</head>
+<body>
+<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../index.html"><img src="../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../index.html">문서 홈</a><a href="../../index.html#sec-start">시작하기</a><a href="../../index.html#sec-tutorials">따라하기 예제</a><a href="../../index.html#sec-how-to" aria-current="true">하는 법</a><a href="../../index.html#sec-reference">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 하는 법</span><a class="home-link" href="../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#착수-조건g0">착수 조건(G0)</a></li><li class="level-2"><a href="#개발-pc에서-로그인">개발 PC에서 로그인</a></li><li class="level-2"><a href="#git-인증">Git 인증</a></li><li class="level-2"><a href="#프로젝트-설정과-시작">프로젝트 설정과 시작</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#착수-조건g0">착수 조건(G0)</a></li><li class="level-2"><a href="#개발-pc에서-로그인">개발 PC에서 로그인</a></li><li class="level-2"><a href="#git-인증">Git 인증</a></li><li class="level-2"><a href="#프로젝트-설정과-시작">프로젝트 설정과 시작</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">하는 법<a href="README.html">하는 법 목록으로</a></p></nav>
+<header><h1 id="page-title">GitLab 작업 환경 준비</h1></header>
+<main id="wiki-main" tabindex="-1">
+<h1 id="gitlab-작업-환경-준비">GitLab 작업 환경 준비</h1>
+<blockquote class="reading-guide"><strong>읽기 안내</strong> — 누가: GitLab을 쓰는 PM과 FDE ·
+언제: 프로젝트를 시작하기 전 ·
+읽은 뒤: 고객과 착수 조건을 합의하고 개발 PC와 GitLab 프로젝트를 설정한다.</blockquote>
+<h2 id="착수-조건g0">착수 조건(G0)</h2>
+<p>PM은 실제 GitLab에서 작업하기 전에 고객과 아래 조건을 확인한다. 착수 합의에 협업 서비스, 호스트, 데이터 반출 여부와 agent 조합을 적는다.
+고객을 알아볼 수 있는 호스트와 프로젝트 경로는 가리고 토큰은 적지 않는다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>고객과 확인할 항목</th>
+<th>진행 조건과 다음 조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데이터와 네트워크</td>
+<td>고객이 코드와 문서를 클라우드 AI에 보낼 수 있도록 허용하고 개발 PC에서 GitLab과 AI 서비스에 접속할 수 있어야 한다.</td>
+</tr>
+<tr>
+<td>개발 PC</td>
+<td>프록시나 오프라인 패키지를 써야 하는지, <code>glab</code> 설치와 <code>api</code> 범위의 개인 액세스 토큰 사용이 가능한지, 사내 CA 인증서를 받을 수 있는지 확인한다. Git 인증 방식(HTTPS 또는 SSH)을 정한다.</td>
+</tr>
+<tr>
+<td>서버와 시험 환경</td>
+<td>GitLab 버전과 에디션을 적는다. API v4가 MR 병합 시 <code>sha</code>와 <code>squash</code>를 받는지, 응답에 <code>squash_commit_sha</code>가 있는지 확인한다. 이 필드가 없으면 키트가 병합 commit이나 MR head를 확인한다. 시험에 쓸 고객 인스턴스나 별도 GitLab CE를 정한다.</td>
+</tr>
+<tr>
+<td>그룹과 계정</td>
+<td>프로젝트를 둘 그룹을 정한다. 만들 권한이 없으면 고객이 프로젝트를 만들고 그 복제 URL을 <code>origin</code>으로 설정한다. 팀원은 미리 계정을 만든다. PM은 기준 브랜치에 병합할 권한이, 개발자는 Developer 권한이 필요하다.</td>
+</tr>
+<tr>
+<td>브랜치와 병합</td>
+<td>팀은 아래 병합 설정을 적용할 수 있어야 한다. 서명 등 push 규칙이 키트의 commit과 메시지(<code>feat(T#N): …</code>)를 허용하는지 확인한다. 빈 프로젝트에서는 혼자든 팀이든 <code>/nexi-init</code>을 실행하는 계정에 기준 브랜치로 첫 commit을 push할 권한이 필요하다. 팀 시험에서는 Maintainer에게 이 권한을 줬다. 기준 브랜치가 이미 있고 직접 push할 수 없으면 팀 방식으로 진행한다. 필수 파이프라인과 승인 규칙을 기록한다.</td>
+</tr>
+<tr>
+<td>병합 이력</td>
+<td>병합한 MR의 head ref 보존 기간과 만료 뒤 <code>git fetch origin &lt;hash&gt;</code>가 되는지 확인한다. 둘 다 읽을 수 없으면 요구사항 이력 확인이나 끝내기 재개가 막힌다는 점을 알린다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>필수 조건을 충족할 수 없으면 PM이 고객과 조건을 다시 정한 뒤 시작한다.</p>
+<h2 id="개발-pc에서-로그인">개발 PC에서 로그인</h2>
+<p>개발자는 고객이 허용한 패키지 관리자로 GitLab CLI(<code>glab</code>)와 <code>jq</code>를 설치한다. macOS에서 Homebrew를 쓰면 <code>brew install glab jq</code>를 실행한다.
+사내 인증기관(CA)을 쓰면 고객이 제공한 CA 인증서를 개발 PC의 신뢰 저장소에 등록한다.
+<code>glab auth login --hostname &lt;호스트&gt;</code>를 실행해 토큰 인증을 선택하고 자신의 <code>api</code> 범위 토큰을 입력한다.
+<code>glab auth status --hostname &lt;호스트&gt;</code>에서 합의한 호스트와 본인 계정이 표시되는지 본다.</p>
+<p>키트를 실행할 셸에서 <code>glab --version</code>과 <code>jq --version</code>을 실행한다. 두 명령 모두 버전을 출력해야 한다.
+마일스톤 배정은 이슈 본문과 댓글에서 선행 작업을 읽고 배정 결과를 확인할 때 <code>jq</code>를 쓴다.
+<code>jq not found</code>가 나오면 같은 셸에서 실행할 수 있도록 <code>jq</code>를 설치한 뒤 배정을 다시 실행한다.</p>
+<h2 id="git-인증">Git 인증</h2>
+<p>비공개 프로젝트에서 HTTPS로 Git을 쓰면 로그인한 뒤
+아래 명령으로 해당 호스트의 Git 인증을 설정한다. GitHub의 <code>gh auth setup-git</code>에 해당한다.
+<code>https://gitlab.example.com</code>은 프로젝트 복제 URL의 프로토콜과 호스트(포트 포함)로 바꾼다.</p>
+<pre><code class="language-sh">git config --global credential.https://gitlab.example.com.helper '!glab auth git-credential'
+</code></pre>
+<p>프로젝트가 있고 <code>origin</code>이 없으면 GitLab에서 HTTPS 복제 URL을 복사해 <code>env -u GITLAB_TOKEN git ls-remote &lt;복제 URL&gt; HEAD</code>를 실행한다.
+<code>origin</code>이 있으면 <code>env -u GITLAB_TOKEN git ls-remote origin HEAD</code>를 쓴다. 새 프로젝트는 <code>/nexi-init</code>이 <code>origin</code>을 설정한 뒤 같은 명령으로 확인한다.
+빈 프로젝트에서는 출력 없이 성공하고, commit이 있으면 원격 HEAD의 해시가 나온다.</p>
+<h2 id="프로젝트-설정과-시작">프로젝트 설정과 시작</h2>
+<p>팀으로 시작하거나 혼자 쓰던 프로젝트를 팀으로 전환할 때는 아래 병합 설정을 적용한다. 팀으로 전환하기 전에 PM 계정으로 프로젝트 폴더에서 <code>nexi forge repo-settings . &lt;기준 브랜치&gt;</code>를 실행해 확인한다. 고객이 프로젝트를 미리 만들었으면 설정을 확인한 뒤 <code>/nexi-init</code>을 실행한다.
+이때 빈 폴더에서 시작하지 않는다. 프로젝트를 먼저 복제하거나(<code>git clone &lt;복제 URL&gt;</code>) 작업 폴더에 <code>origin</code>으로 추가한 뒤 그 폴더에서 <code>/nexi-init</code>을 실행한다. 빈 폴더에서 실행하면 같은 이름의 프로젝트가 이미 있어 멈춘다.
+키트가 프로젝트를 만들 때는 <code>/nexi-init</code>을 먼저 실행한다. 설정 검사에서 멈추면 PM이 안내에 따라 설정을 바꾸고 같은 프롬프트를 다시 입력한다.
+그룹이나 인스턴스가 값을 잠갔으면 해당 관리자와 조정한다.</p>
+<ul>
+<li>기준 브랜치를 보호하는 경우 초기 설정 계정에 해당 브랜치 병합 권한을 준다.</li>
+<li>병합 방식은 <strong>Fast-forward merge</strong>로 정한다. squash는 필수, 권장, 허용 중 하나로 정한다. 키트는 MR을 병합할 때 squash를 요청한다.</li>
+<li>키트는 MR을 만들고 병합할 때 원본 브랜치를 보존한다. MR에서 원본 브랜치 삭제를 선택하지 않는다.</li>
+<li>자동 rebase 설정이 있는 버전에서는 이 설정을 끈다. 기본 브랜치에서 참조한 이슈를 자동으로 닫는 설정도 끈다. MR 본문에는 <code>Closes</code>, <code>Fixes</code> 같은 이슈 닫기 키워드를 쓰지 않는다.</li>
+</ul>
+<p>팀이면 PM이 <code>/nexi-init &lt;그룹/프로젝트&gt; team forge=gitlab host=&lt;호스트&gt;</code>와 요구사항을 입력한다. 혼자면 <code>team</code>을 뺀다.
+<code>AGENTS.md</code>의 <code>## 환경</code>에 <code>Forge: gitlab</code>과 합의한 <code>Forge-Host:</code>가 적혔는지 확인한다.</p>
+<p>GitLab의 <strong>Rebase</strong> 버튼과 <code>glab mr rebase</code>는 쓰지 않는다. 리뷰한 commit이 바뀌기 때문이다. 이미 rebase했다면 변경된 commit으로 다시 리뷰한다.
+작업 MR에서 기준 브랜치가 앞서면 <code>/nexi-implement</code>로 돌아가 기준 브랜치를 병합하고 다시 리뷰한다.
+요구사항 MR이면 기준 브랜치를 <code>req</code>에 병합하고 다시 승인한다. 최종 보고 MR이면 새 기준 브랜치에서 <code>/nexi-finish</code>를 실행하고 새 보고서를 승인한다.</p>
+
+</main>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">하는 법<a href="README.html">하는 법 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="하는 법 문서"><h2>하는 법</h2><ul><li><a href="README.html">하는 법</a></li><li><a href="CODEX_PRIMARY.html">Codex를 주 agent로 쓰기</a></li><li><a href="COST.html">비용과 시간 기록하기</a></li><li><a href="ENGAGEMENT.html">착수 합의와 견적</a></li><li><a aria-current="page" href="GITLAB.html">GitLab 작업 환경 준비</a></li><li><a href="HANDOVER.html">인수인계</a></li><li><a href="INCIDENT_RELEASE.html">배포와 장애 대응</a></li><li><a href="LEGACY_START.html">레거시 코드가 있는 저장소에서 시작하기</a></li><li><a href="MIGRATION_GUIDE.html">새 저장소로 시스템 옮기기</a></li><li><a href="SOLO_GUIDE.html">혼자 진행하기</a></li><li><a href="TEAM_EXISTING_REPO.html">이미 있는 저장소에 팀 모드 들이기</a></li><li><a href="TEAM_GUIDE.html">팀으로 진행하기</a></li></ul></nav></aside></div>
+</body>
+</html>

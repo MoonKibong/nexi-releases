@@ -51,8 +51,11 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 프로젝트 이름, 요구사항 원문 또는 읽을 수 있는 파일 경로. 팀이면 팀원 GitHub 계정도 준비한다.</li>
-<li>실행하는 사람: 혼자는 본인, 팀은 PM. 환경 프로필은 착수 합의에서 정한 값을 쓴다.</li>
+<li>입력: 프로젝트 이름과 요구사항. 요구사항은 본문을 붙여 넣거나 읽을 수 있는 파일 경로로 준다. 요구사항이 없으면 skill은 아무것도 만들지 않고 요구사항을 달라고 한다.</li>
+<li>요구사항 자료가 여럿이면 텍스트 하나로 모은다. 발췌마다 출처, 판이나 날짜, 절이나 쪽을 적는다. 큰 파일과 원본 바이너리는 Git에 넣지 않고 팀이 열 수 있는 저장 공간에 둔 뒤, 그 위치와 필요한 발췌나 요약만 넣는다.</li>
+<li>수행사가 이미 정한 것은 같은 텍스트의 별도 절에 적는다. 결정마다 누가 언제 정했는지 쓰고, 확인이 남은 항목은 표시한다. 요구사항 분석이 원문과 이 결정을 함께 읽는다.</li>
+<li>실행하는 사람: 혼자는 본인, 팀은 PM. 팀이면 팀원마다 이름과 계정 아이디를 준비한다.</li>
+<li>환경: 착수 합의에서 정한 값을 쓴다. git이 있어야 하고, GitHub는 <code>gh</code>, GitLab은 <code>glab</code>과 <code>jq</code>가 있어야 한다. GitLab이면 먼저 <a href="../../how-to/GITLAB.html">GitLab 작업 환경 준비</a>를 따른다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
@@ -68,29 +71,46 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-init &lt;이름&gt;</code> + 요구사항</td>
 <td>본인</td>
-<td>비공개 GitHub 저장소, <code>AGENTS.md</code>(작업 규칙), <code>docs/</code> 폴더, <code>README.md</code>를 만들고 요구사항을 <code>docs/requirements/REQUEST.md</code>에 저장한다. 첫 commit을 push한다. 키트가 만들지 않은 이력이 있으면 그것을 검토할 작업을 안내한다</td>
+<td>비공개 저장소와 <code>task</code>·<code>plan</code> 라벨, 작업 규칙을 담은 <code>AGENTS.md</code>와 이를 가리키는 <code>CLAUDE.md</code>, <code>docs/</code> 폴더, <code>README.md</code>, <code>.gitignore</code>, 검사용 스크립트를 만든다. 요구사항은 <code>docs/requirements/REQUEST.md</code>에 저장하고 첫 commit을 push한다</td>
 </tr>
 <tr>
 <td><code>/nexi-init &lt;이름&gt; team</code> + 요구사항</td>
 <td>PM</td>
-<td>위와 같고, <code>AGENTS.md</code>에 팀 규칙과 <code>PM:</code> 줄을 더하고 팀원을 초대한다</td>
+<td>위와 같고, <code>AGENTS.md</code>에 팀 규칙, <code>PM:</code> 줄, 팀원 표(<code>## 팀</code>)를 더한 뒤 팀원을 초대한다. 계정마다 forge가 알려 준 이름을 보여 주고, 사람이 맞다고 한 행만 표에 넣는다</td>
 </tr>
 <tr>
 <td><code>/nexi-init clone</code></td>
 <td>누구나</td>
-<td>지금 폴더 옆에 저장소를 새로 받는다(<code>&lt;이름&gt;-2</code>). 작업을 나눈 뒤나 <code>nexi-finish reject</code> 뒤에 쓴다</td>
+<td>지금 폴더 옆에 <code>&lt;이름&gt;-2</code>, <code>&lt;이름&gt;-3</code>처럼 비어 있는 다음 이름으로 저장소를 새로 받고, 받은 사본이 프로젝트 기준과 같은지 확인한다. 작업을 나눈 뒤, <code>nexi-finish reject</code> 뒤, 혼자 요구사항을 다시 정할 때 쓴다</td>
 </tr>
 </tbody></table></div>
-<p>착수 합의에서 정한 <code>forge=</code>, <code>agents=</code>, <code>data=</code>를 함께 넣을 수 있다(<a href="../ENVIRONMENT.html">환경 프로필</a>).</p>
-<p>기존 GitHub 저장소에 원격 브랜치가 하나도 없으면 그 저장소에 첫 commit을 올리고 기준 브랜치를 기본 브랜치로 설정한다. GitHub 주소를 사내 미러로 바꿔 쓰는 환경에서도 시작할 수 있다.</p>
+<p>프롬프트 뒤에 착수 합의에서 정한 값을 붙일 수 있다. 각 값의 뜻과 기본값은 <a href="../PROJECT_SETTINGS.html#초기-설정">프로젝트 설정</a>에 있다.</p>
+<pre><code>/nexi-init &lt;이름&gt; [team] [base=&lt;이름&gt;] [forge=github | forge=gitlab host=&lt;호스트&gt;] [agents=…] [data=…]</code></pre>
+<p>값을 생략하면 GitHub, 기본 조합 없음, <code>cloud-ok</code>를 쓴다. skill은 받은 값을 <code>AGENTS.md</code>의 <code>## 환경</code> 절에 적는다. <code>Agents:</code> 줄은 기본 조합을 정했을 때만 생긴다.</p>
+<p>GitHub에서 이름만 쓰면 로그인한 계정이나 origin 소유자 아래에 저장소를 만든다. GitLab에서 새로 만들 때는 <code>그룹/이름</code>을 묻는다.
+그룹에 만들 권한이 없으면 고객이 만든 프로젝트를 복제하거나 origin으로 연결한 폴더에서 실행한다. 빈 폴더에서 이미 있는 이름으로 실행하면 멈춘다.
+팀 초대를 보낼 때 GitLab에서는 PM의 병합 권한과 팀원의 Developer 권한을 확인한다. 초대가 중간에 끊겼으면 같은 프롬프트를 다시 넣는다. 이미 보낸 초대는 다시 보내지 않는다.</p>
+<p><code>base=</code>를 생략하면 새 저장소는 <code>main</code>, 기존 저장소는 원격 저장소의 기본 브랜치를 기준 브랜치로 쓴다. 고른 이름은 <code>AGENTS.md</code>의 <code>기준 브랜치:</code> 줄에 남는다.
+기존 저장소에 원격 브랜치가 하나도 없으면 첫 commit을 올리고 기준 브랜치를 기본 브랜치로 설정한다. Git이 기본 브랜치를 알려 주지 않으면 서비스의 기본 브랜치를 쓸지 묻는다.
+<code>main</code>이 아닌 기준 브랜치로 시작하면 초기화만 마치고 멈춘 뒤, 이어지는 단계에 남은 제약을 알려 준다. GitHub 주소를 사내 미러로 바꿔 쓰는 환경에서도 시작할 수 있다.</p>
+<p>저장소에 키트가 만들지 않은 commit이 있으면, 혼자는 올릴 변경을 보여 주고 승인을 받은 뒤에 push한다. 팀은 PR로 올린다.
+그 이력을 검토하는 작업이 있어야 프로젝트를 끝낼 수 있다. 초기 파일이 기준 브랜치에 들어간 뒤 PM(혼자는 본인)이 skill이 알려 준 <code>검토한 외부 commit 범위:</code> 줄을 본문에 넣어 작업 이슈를 만든다.
+이 작업은 다른 작업보다 먼저 일반 작업 순환으로 리뷰하고 수용한다. 이때 이미 있는 공유 기능과 데이터 모델도 점검하고, 고칠 것은 PM이 승인한 변경 작업으로만 만든다.</p>
+<p>요구사항 원문의 표 구분 줄에 하이픈 대신 대시가 쓰였으면 그 줄을 알려 준다. 그런 표는 Markdown에서 표로 보이지 않지만, 저장한 원문은 바꾸지 않는다.</p>
+<p>이미 있는 파일은 덮어쓰지 않고 알린다. 기존 <code>AGENTS.md</code>는 내용을 그대로 두고 빠진 절이나 줄만 더한다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
-<li><code>git</code>이나 <code>gh</code>가 없다.</li>
-<li>GitHub의 <code>main</code>에 이 skill이 만들지 않은 이력이 있고 로컬과 다르다.</li>
+<li>git이나 forge CLI가 없거나 로그인되지 않았다. <a href="COMMON.html#원격-명령이-실패하면">원격 명령이 실패하면</a>을 따른 뒤 같은 프롬프트를 다시 넣는다.</li>
+<li>환경 값을 지원하지 않는다. 예를 들어 <code>data=internal-only</code>이다.</li>
+<li>기준 브랜치의 로컬과 원격이 다르다(뒤처짐, 앞섬, 갈라짐). 로컬 commit을 보존하고 안내에 따라 맞춘다.</li>
+<li>기존 <code>AGENTS.md</code>에 다른 모드나 다른 PM이 적혀 있다. 프로젝트 소유자가 설정을 정리한다.</li>
+<li>다시 시도하면서 처음과 다른 요구사항을 넣었다. 처음 입력으로 다시 시도한다.</li>
+<li>혼자 방식에서 기존 이력 위에 올릴 변경을 승인하지 않았다.</li>
 </ul>
-<p>이미 있는 파일은 덮어쓰지 않고 알린다.</p>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: <code>/nexi-requirements analyze</code>. 팀이면 팀원이 초대를 받고 <code>git clone</code>한다. <code>clone</code> 뒤에는 새 폴더에서 하려던 프롬프트를 넣는다.</p>
+<p>다음: <code>/nexi-requirements analyze</code>. 팀이면 PM이 팀원에게 초대를 받고 저장소를 복제하라고 알린다.
+기존 이력이 있으면 그 검토 작업을 다른 작업보다 먼저 한다. 초기화가 중간에 끊겼으면 같은 프롬프트를 다시 넣는다. 저장해 둔 초안에서 이어 간다.
+<code>clone</code> 뒤에는 새 폴더로 옮겨 agent를 다시 열고, 하려던 프롬프트를 넣는다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -101,24 +121,32 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td>저장소와 규칙</td>
-<td>비공개 GitHub 저장소, task·plan 라벨, AGENTS.md와 CLAUDE.md 링크</td>
+<td>비공개 저장소와 task·plan 라벨. AGENTS.md에 Mode:, 기준 브랜치:, 작업 규칙, ## 환경이 있고 팀이면 PM:, 팀 규칙, ## 팀도 있다. CLAUDE.md는 AGENTS.md를 가리킨다.</td>
 </tr>
 <tr>
 <td>요구 원문</td>
-<td>docs/requirements/REQUEST.md에 원문을 보존한다.</td>
+<td>docs/requirements/REQUEST.md에 받은 원문을 그대로 보존한다.</td>
 </tr>
 <tr>
 <td>작업 폴더</td>
-<td>docs/와 README.md, 프로젝트 작업 규칙. 골격 작업에서 Makefile과 앱 실행 환경을 마련한다.</td>
+<td>docs/ 아래의 requirements, contracts, design, evidence, screens, reviews 폴더와 README.md, .gitignore. Makefile과 앱 실행 환경은 골격 작업이 마련한다.</td>
+</tr>
+<tr>
+<td>검사 스크립트</td>
+<td>scripts/nexi-isolated.sh, scripts/nexi-clean-copy.sh, 골격 작업이 채울 scripts/nexi-clean-copy.steps. 데이터베이스를 준비하는 검사와 깨끗한 사본 검사가 쓴다.</td>
+</tr>
+<tr>
+<td>보고</td>
+<td>저장소 주소, 모드, 만든 파일과 그대로 둔 파일. 팀이면 팀원 표와 보낸 초대.</td>
 </tr>
 </tbody></table></div>
 <h2 id="함께-읽기">함께 읽기</h2>
 <ul>
-<li><a href="../SKILLS.html#nexi-init">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
+<li><a href="../SKILLS.html#nexi-init">skill 색인</a> · <a href="../PROJECT_SETTINGS.html">프로젝트 설정</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
 <li>실행 원문: <code>nexi-init/SKILL.md</code>. 설치된 키트의 같은 파일을 기준으로 한다.</li>
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a aria-current="page" href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a aria-current="page" href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

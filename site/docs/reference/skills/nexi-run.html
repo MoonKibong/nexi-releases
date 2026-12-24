@@ -52,7 +52,8 @@ th { background: #eef4f7; }
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
 <li>입력: 승인된 작업 계약서와 nexi-implement의 입력, 새 읽기 전용 리뷰를 실행할 수 있는 CLI.</li>
-<li>실행하는 사람: 개발자가 사용할 CLI에서 실행한다.</li>
+<li>실행하는 사람: 개발자가 구현에 쓰는 CLI에서 실행한다. 어느 CLI에서나 쓸 수 있다.</li>
+<li>선택 기능이다. <code>nexi-implement</code>, 리뷰, <code>nexi-review record</code>를 차례로 직접 해도 결과는 같다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
@@ -68,22 +69,29 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-run &lt;N&gt;</code></td>
 <td>개발자</td>
-<td><code>nexi-implement</code> 규칙으로 구현하고, 리뷰 기준 commit을 확인한 뒤 새 읽기 전용 세션에서 리뷰한 판정을 기록한다. 기준 commit을 정할 수 없으면 리뷰를 시작하기 전에 멈춘다. 첫째와 둘째 REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
+<td><code>nexi-implement</code> 규칙으로 구현하고, 구성원이 고른 CLI와 모델이 새 읽기 전용 프로세스에서 리뷰한 판정을 그대로 기록한다. REVISE면 고치고 다시 리뷰받는다. 병합은 하지 않는다</td>
 </tr>
 </tbody></table></div>
+<p>프롬프트에 리뷰할 CLI나 모델을 적으면 키트가 그대로 쓴다. 적지 않으면 키트가 제안하는 기본 리뷰 CLI(구현에 쓰지 않은 CLI를 우선)와 그 CLI의 설정 모델을 쓴다. 리뷰어를 고른 이유를 함께 적으면 판정에 남는다. 리뷰는 키트가 띄운 새 프로세스가 하고, 요청 앞에는 리뷰 원칙 전문이 붙는다. 구현 세션 안에서 보조 agent를 띄워 리뷰하지 않는다.</p>
+<p>리뷰가 도는 동안 끝날 때까지 기다린다. 판정이 나오면 <code>nexi-review record</code>와 같은 검사를 거쳐 <code>docs/reviews/T&lt;N&gt;.md</code>에 기록한다. 리뷰 실행기가 낸 판정 끝에 <code>다음:</code> 줄이 있어도 판정은 그대로 기록한다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
-<li>APPROVE나 BLOCK이면 판정과 증거를 보여 주고 멈춘다. 연속 REVISE는 새 결정이 필요할 때 멈춘다. 계속 고치기로 한 결정이 유효하면 재개할 때도 그 결정에 따라 진행한다.</li>
-<li>리뷰 실행이 실패하거나 시간이 초과됐거나 판정이 아닌 답이 왔다.</li>
+<li>APPROVE면 판정, 수용 기준별 증거, 화면 작업의 스크린샷, 위험 승인이 필요한지를 보여 주고 멈춘다. 처음 시작할 때 현재 변경에 맞는 APPROVE가 이미 기록돼 있어도 구현을 되풀이하지 않고 같은 내용을 보여 준다.</li>
+<li>BLOCK이면 판정을 보여 주고 멈춘다. 사람(팀은 PM)이 원인을 정한다.</li>
+<li>세 번째 이후의 연속 REVISE인데 그 회차에 적용할 수정 결정이 없다. 연속 횟수와 그 회차들에 걸린 시간을 보여 주고 결정을 기다린다.</li>
+<li>리뷰가 실패했거나, 시간이 초과됐거나, 모델을 쓸 수 없다. 출력을 보여 주고, 다음에 쓸 CLI와 모델을 구성원에게 묻는다. 키트가 스스로 다른 CLI나 모델로 바꾸지 않는다.</li>
+<li>리뷰의 답이 이 작업의 판정이 아니다. 답을 고치지 않고 알린다. 다시 실행하면 새 리뷰를 받는다.</li>
+<li><code>nexi-implement</code>나 <code>prepare</code>가 멈추는 경우(계약서 미승인, 관계없는 변경 등)에는 그 이유로 멈춘다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: APPROVE면 판정과 증거를 읽은 뒤 <code>/nexi-merge &lt;N&gt;</code>(팀은 먼저 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>).</p>
+<p>다음: APPROVE면 판정과 증거를 읽은 뒤 <code>/nexi-merge &lt;N&gt;</code>(팀에서 PR 작성자가 기록했으면 먼저 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>). 위험 승인이 필요하다고 나왔으면 <code>nexi-merge</code>가 병합 전에 사람에게 한 번 묻는다.
+BLOCK이나 결정이 필요한 연속 REVISE면 사람(팀은 PM)이 원인과 다음 차례를 정한다. 리뷰 실패로 멈췄으면 구성원이 고른 CLI와 모델로 <code>/nexi-run &lt;N&gt;</code>을 다시 넣거나, <code>/nexi-review &lt;N&gt; prepare</code>로 일반 리뷰를 한다. 사용량 한도로 멈췄고 기다리기로 했으면 이 세션에서 기다리지 않는다. CLI가 알려 준 시간 뒤에 다시 넣는다.</p>
 <h2 id="중단과-재개">중단과 재개</h2>
-<p>같은 명령은 현재 파일에 여전히 맞는 마지막 판정을 먼저 읽는다. APPROVE면 구현을 되풀이하지 않고 증거를 보여 준다.
-낡은 판정은 더 이상 맞지 않는 이유를 보인다. 리뷰의 실패·시간 초과·판정 형식 오류는 결과를 보여 주고 멈춘다.
-리뷰가 실행되는 동안 끝날 때까지 기다린다. 리뷰 실행기가 낸 판정 끝에 <code>다음:</code> 줄이 있어도 키트는 판정을 그대로 기록한다.</p>
-<p>키트는 구성원이 지정한 리뷰 CLI와 모델을 쓴다. CLI를 지정하지 않으면 구현에 쓰지 않은 CLI를 우선 고르고, 그런 CLI가 없으면 같은 CLI로 리뷰한다. 병합할 때의 위험 승인은 <a href="../PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>을 따른다.
-같은 계약서에서 REVISE가 세 번 이어지면 연속 횟수와 걸린 시간을 보고 결정한다. 수정을 계속하기로 하면 그 결정은 다섯 번째 판정까지 적용된다. 여섯 번째에 다시 묻고, 이후에도 세 번마다 결정한다. <a href="COMMON.html#block-또는-세-번째-연속-revise">공통 규칙</a>에서 고를 수 있는 결정을 확인한다.</p>
+<p>같은 명령은 현재 파일에 여전히 맞는 마지막 판정을 먼저 읽는다. 맞지 않게 된 판정은 현재 판정처럼 보여 주지 않고 이유를 알린다(예: BLOCK 뒤 계약서를 고쳤다, APPROVE 뒤 기준 브랜치가 움직였다).
+현재 기준에 맞는 APPROVE라도 지금 키트의 판정 검사를 통과하지 못하거나, 예전 키트가 <code>원인 후보: 리뷰 독립성</code>으로 BLOCK을 남겼으면 구현은 그대로 두고 리뷰만 다시 한다.</p>
+<p>같은 계약서에서 REVISE가 세 번 이어지면 사람이 결정한다. 계약서 안에서 고치기(<code>계속</code> 또는 <code>구현</code>), 작업 나누기(<code>크기</code>), 후속 작업을 남기고 수용하기 가운데 하나를 고른다. 고치기로 한 결정은 같은 연속 REVISE의 다섯 번째 판정까지 적용된다. 여섯 번째에 다시 묻고, 이후에도 세 번마다 결정한다. 고를 수 있는 결정은 <a href="COMMON.html#block-또는-세-번째-연속-revise">공통 규칙</a>에 있다.</p>
+<p>고치기로 동의한 동안 기준 브랜치가 앞서 나가도 동의와 이전 판정은 그대로 남는다. 혼자면 <code>/nexi-implement &lt;N&gt;</code>으로 새 기준에서 다시 검증하고, 팀이면 <code>/nexi-implement &lt;N&gt; refresh</code>로 새 기준을 합친다. 새 독립 리뷰(<code>/nexi-review &lt;N&gt; prepare</code>, <code>record</code>)를 받은 뒤 <code>/nexi-run &lt;N&gt;</code>을 다시 넣으면 남은 동의 회차 안에서 이어 간다.</p>
+<p>병합할 때의 위험 승인은 <a href="../PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>을 따른다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -94,7 +102,7 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td>구현과 판정</td>
-<td>nexi-implement의 증거와 nexi-review의 판정 기록이 남는다.</td>
+<td>nexi-implement의 증거와 nexi-review의 판정 기록이 남는다. REVISE와 BLOCK을 포함해 모든 판정이 남는다.</td>
 </tr>
 <tr>
 <td>멈춘 상태</td>
@@ -108,6 +116,6 @@ th { background: #eef4f7; }
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a aria-current="page" href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a aria-current="page" href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

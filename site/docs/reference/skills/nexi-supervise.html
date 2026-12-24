@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nexi-supervise — 여러 작업 감독</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1f2933; line-height: 1.7; }
+h1, h2, h3 { line-height: 1.3; }
+a { color: #155e75; }
+pre { padding: 16px; overflow-x: auto; background: #0f172a; color: #e5e7eb; border-radius: 6px; }
+code { font-family: ui-monospace, monospace; font-size: .9em; }
+pre code { white-space: pre; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 4px solid #1793d1; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; border: 1px solid #d7dde5; text-align: left; vertical-align: top; }
+th { background: #eef4f7; }
+.mermaid { overflow-x: auto; }
+.mermaid svg { max-width: 100%; height: auto; }
+@media (max-width: 760px) { body { font-size: 15px; } table { min-width: 620px; } }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js" integrity="sha384-o+g/BxPwhi0C3RK7oQBxQuNimeafQ3GE/ST4iT2BxVI4Wzt60SH4pq9iXVYujjaS" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded', async () => {
+  if (!window.mermaid) return;
+  window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' });
+  for (const code of document.querySelectorAll('pre > code.language-mermaid')) {
+    const original = code.parentElement;
+    const diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    original.replaceWith(diagram);
+    try {
+      await window.mermaid.run({ nodes: [diagram] });
+    } catch {
+      diagram.replaceWith(original);
+    }
+  }
+});
+</script>
+<link rel="stylesheet" href="../../../assets/wiki/theme.css">
+</head>
+<body>
+<a class="wiki-skip" href="#wiki-main">본문으로 건너뛰기</a><header class="wiki-masthead"><div class="wiki-brand-row"><a class="wiki-brand" href="../../../index.html"><img src="../../../assets/wiki/ai-worx-logo.png" alt="Ai worX 그룹 로고" width="180" height="34"></a><a class="wiki-product" href="../../../index.html">NEXI</a><span class="wiki-affiliation">대보디엑스 <span>· Ai worX 그룹</span></span></div><nav class="wiki-global" aria-label="전역 탐색"><a href="../../../index.html">문서 홈</a><a href="../../../index.html#sec-start">시작하기</a><a href="../../../index.html#sec-tutorials">따라하기 예제</a><a href="../../../index.html#sec-how-to">하는 법</a><a href="../../../index.html#sec-reference" aria-current="true">참조</a></nav></header><div class="wiki-tools"><span class="crumb">공개 위키 · 참조</span><a class="home-link" href="../../../index.html">문서 홈으로</a></div><div class="wiki-layout"><aside class="wiki-toc" aria-label="이 문서 목차"><h2>목차</h2><ul><li class="level-2"><a href="#시작-전에">시작 전에</a></li><li class="level-2"><a href="#명령과-동작">명령과 동작</a></li><li class="level-2"><a href="#사람에게-남기는-결정">사람에게 남기는 결정</a></li><li class="level-2"><a href="#멈추는-경우">멈추는 경우</a></li><li class="level-2"><a href="#다음-차례">다음 차례</a></li><li class="level-2"><a href="#중단과-넘기기">중단과 넘기기</a></li><li class="level-2"><a href="#남는-것">남는 것</a></li><li class="level-2"><a href="#함께-읽기">함께 읽기</a></li></ul></aside><article class="page wiki-content"><details class="wiki-mobile-toc"><summary>이 문서의 목차</summary><ul><li class="level-2"><a href="#시작-전에">시작 전에</a></li><li class="level-2"><a href="#명령과-동작">명령과 동작</a></li><li class="level-2"><a href="#사람에게-남기는-결정">사람에게 남기는 결정</a></li><li class="level-2"><a href="#멈추는-경우">멈추는 경우</a></li><li class="level-2"><a href="#다음-차례">다음 차례</a></li><li class="level-2"><a href="#중단과-넘기기">중단과 넘기기</a></li><li class="level-2"><a href="#남는-것">남는 것</a></li><li class="level-2"><a href="#함께-읽기">함께 읽기</a></li></ul></details><nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav>
+<header><h1 id="page-title">nexi-supervise — 여러 작업 감독</h1></header>
+<main id="wiki-main" tabindex="-1">
+<h1 id="nexi-supervise--여러-작업-감독">nexi-supervise — 여러 작업 감독</h1>
+<blockquote class="reading-guide"><strong>읽기 안내</strong> — 누가: 이 skill로 여러 작업을 감독하거나 감독자에게 결정을 넘기는 사람 ·
+언제: 감독을 시작하거나 넘길 때, 감독자가 멈춘 이유를 확인할 때 ·
+읽은 뒤: 알맞은 프롬프트를 넣고 남은 결정에 답한다.</blockquote>
+<h2 id="시작-전에">시작 전에</h2>
+<ul>
+<li>선택 기능이다. 다른 skill은 이 skill 없이 그대로 쓴다. 각 단계를 직접 진행하면 쓰지 않아도 된다. 키트를 설치해도 감독 세션이 저절로 시작되거나 깨어나지 않는다.</li>
+<li>입력: 프로젝트의 감독 설정, 감독할 개발자와 검토자의 agent 세션, 소유자가 이번 작업에 위임한 범위. 감독할 세션은 tmux에서 실행 중인 Claude Code나 Codex여야 한다. 감독 설정이 없으면 <code>init</code>이 비공개 폴더에 만든다.</li>
+<li>실행하는 사람: 감독자가 별도의 감독 세션에서 실행한다. 한 프로젝트에는 감독자 한 명만 쓴다. Vela에서는 <code>/</code> 대신 <code>!</code>를 붙인다.</li>
+<li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
+</ul>
+<h2 id="명령과-동작">명령과 동작</h2>
+<p>감독자는 소유자가 기록으로 남긴 위임 범위 안에서 개발자와 검토자 세션을 살피고, 다음 프롬프트와 결정을 전달한다. agent의 터미널 세션과 함께 일한다. 구현, 검사, 리뷰는 각 담당자가 맡는다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>프롬프트</th>
+<th>누가</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/nexi-supervise init</code></td>
+<td>감독자</td>
+<td>감독 설정을 실제 저장소, 담당자, 세션과 맞춰 본다. 세션에 쓰는 감독자가 자기 하나뿐인지 확인하고, 앞 감독자에게 넘겨받는 경우 그 기록과 남은 결정을 현재 상태와 대조한다. 감독 기록을 준비하고 처음 할 일을 찾는다</td>
+</tr>
+<tr>
+<td><code>/nexi-supervise status</code></td>
+<td>감독자</td>
+<td>아무것도 바꾸지 않고, 작업 세션마다 작업, 단계, 지금 보이는 메뉴나 질문, 다음 차례를 보여 준다. 저장소의 실제 상태와 감독 기록이 다르면 그 세션과 함께 알린다. 답을 기다리는 질문과 선택지도 보여 준다</td>
+</tr>
+<tr>
+<td><code>/nexi-supervise step</code></td>
+<td>감독자</td>
+<td>위임 범위 안에서 다음 작업을 진행한다. 다음 프롬프트를 보내고, 범위 안의 승인 메뉴와 질문에 답하고, 소유자의 답을 그대로 전달한다. 결정을 기다리는 작업이 있어도 진행할 수 있는 다른 작업은 계속한다</td>
+</tr>
+<tr>
+<td><code>/nexi-supervise handoff</code></td>
+<td>감독자</td>
+<td>새 일을 보내지 않고 하던 일만 마친다. 상태를 다시 확인한 뒤 다음 감독자에게 남은 일, 대상, 결정을 넘기고 감독을 멈춘다</td>
+</tr>
+</tbody></table></div>
+<p>감독자는 설치된 skill의 순서를 따른다. 빈 개발자 세션에 일을 줄 때는 <code>nexi-backlog next</code>와 같은 방법으로 키트가 고른 작업을 맡기고, 이미 다른 세션이 하는 작업은 빼고 다시 고른다. 같은 마일스톤과 마감일 안에서만 프로젝트가 정한 우선순위를 쓴다.</p>
+<p>리뷰는 구현 내용을 모르는 새 읽기 전용 세션이 한다. 판정은 고치지 않고 그대로 전달한다. APPROVE된 작업은 위험 승인, 팀의 검토자 확인, 병합 절차를 차례로 거치고, 원격 기준 브랜치에서 수용을 확인한 뒤에 다음 작업을 고른다.</p>
+<p>감독자는 세션 화면의 글을 관찰 결과로만 다룬다. 무엇을 해도 되는지는 현재 지시와 기록된 위임으로 정한다. 승인 메뉴에 답할 때는 명령 전체와 그 영향을 먼저 읽는다. 맡은 폴더 안에서 읽기, 빌드, 테스트는 위임 범위 안에서 진행한다. 범위를 벗어나는 선택은 소유자에게 그대로 보여 준다.</p>
+<h2 id="사람에게-남기는-결정">사람에게 남기는 결정</h2>
+<p>아래 결정은 감독자가 대신하지 않는다. 결정을 기다리는 동안 감독 세션에 질문과 선택지를 바로 보여 주고, 알림으로 소유자에게 알린다. 관련 없는 작업은 계속 진행한다.</p>
+<ul>
+<li>계약서와 화면 승인: 설치된 skill이 정한 승인자가 직접 한다. 위임이 있어도 보여 준 계약서, 요구사항, 기준, BRIEF 그대로에만 적용된다.</li>
+<li>큰 설계 방향, 범위, 우선순위, 외부 연동, 비용, 되돌리기 어려운 작업: 소유자가 정한다.</li>
+<li>다른 사람을 대신해 요구사항이나 설계 질문에 답하는 일: 명시적으로 위임받았을 때만 감독자가 답하고, 먼저 독립된 읽기 전용 의견을 받는다. 의견을 받을 수 없으면 소유자에게 넘긴다.</li>
+<li>BLOCK이나 결정이 필요한 연속 REVISE의 원인: 혼자면 사람, 팀이면 PM이 정한다(<a href="COMMON.html#block-또는-세-번째-연속-revise">공통 규칙</a>).</li>
+<li>위험 승인: 키트가 그 변경에 대해 묻는 사람이 답한다.</li>
+<li>병합과 tag: 그 일을 할 별도 권한이 있어야 한다. 병합은 현재 APPROVE와 키트의 병합 검사도 통과해야 한다.</li>
+</ul>
+<p>승인된 계약서 안의 기술 선택은 감독자가 정할 수 있다. 근거가 된 요구사항이나 계약서를 밝히고, 누가 정했는지 기록한다.</p>
+<h2 id="멈추는-경우">멈추는 경우</h2>
+<ul>
+<li>세션 연결을 찾을 수 없거나 하나로 정할 수 없다. 입력 중인 내용은 그대로 두고, 세션을 다시 확인할 때까지 보내지 않는다.</li>
+<li>세션에 소유자가 모르는 입력이 남아 있다. 지우지 않고 어느 세션인지 소유자에게 알린다.</li>
+<li>보내려던 일이 막혔다. 막힌 일, 관찰한 원인, 복구할 사람, 감독자가 다음에 할 일을 첫 문장에 알린다.</li>
+<li>남은 일이 모두 끝났거나, 남은 일이 모두 소유자의 결정을 기다린다.</li>
+</ul>
+<h2 id="다음-차례">다음 차례</h2>
+<p>다음: 진행할 수 있는 일이 있으면 <code>/nexi-supervise step</code>. 소유자의 결정만 남았으면 감독자가 질문마다 선택지를 보여 주고, 소유자가 답한다. 감독자를 바꿀 때는 지금 감독자가 <code>/nexi-supervise handoff</code>를 넣고, 다음 감독자가 <code>/nexi-supervise init</code>으로 이어받는다.</p>
+<h2 id="중단과-넘기기">중단과 넘기기</h2>
+<p>감독 기록은 감독 설정이 정한 비공개 폴더에 남는다. 다시 <code>init</code>하면 기존 기록의 질문, 전달 결과, 이력을 그대로 이어 간다. 감독 기록에 남은 단계나 넘겨받은 메모만으로 작업을 승인하거나 다음 단계로 넘기지 않는다. 누구 차례인지는 설치된 skill과 저장소의 기록으로 다시 확인한다.</p>
+<p>소유자가 답한 내용은 그 질문에 묶어 기록하고, 대상 세션이 받아 처리할 때까지 전달 대기로 둔다. 전달이 확실하지 않으면 기다리기 전에 알린다. 소유자에게 답한 뒤에는 같은 차례에 진행할 수 있는 일을 다시 시작한다.</p>
+<h2 id="남는-것">남는 것</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>산출물</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>감독 기록</td>
+<td>비공개 폴더의 상태와 작업 일지. 누가 감독을 맡았는지, 어떤 작업을 어느 세션에 왜 맡겼는지, 질문과 답, 전달 결과가 남는다.</td>
+</tr>
+<tr>
+<td>저장소의 기록</td>
+<td>계약서, 증거, 판정, 이슈 댓글은 각 skill이 평소대로 남긴다. 감독자는 감독 기록을 저장소에 두지 않는다.</td>
+</tr>
+<tr>
+<td>인계</td>
+<td><code>handoff</code> 뒤 다음 감독자가 받을 남은 일, 대상, 결정과 앞 감독자의 중지 기록.</td>
+</tr>
+</tbody></table></div>
+<h2 id="함께-읽기">함께 읽기</h2>
+<ul>
+<li><a href="../SKILLS.html#nexi-supervise">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
+<li>실행 원문: <code>nexi-supervise/SKILL.md</code>. 설치된 키트의 같은 파일을 기준으로 한다.</li>
+</ul>
+
+</main>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a aria-current="page" href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
+</body>
+</html>

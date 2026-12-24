@@ -150,10 +150,9 @@ th { background: #eef4f7; }
 <h2 id="환경-프로필-적기">환경 프로필 적기</h2>
 <p>착수 합의에서 정한 값을 <code>/nexi-init</code>에 넣으면 <code>AGENTS.md</code>에 적힌다. <code>Mode:</code>와 팀이면 <code>PM:</code> 줄은 &quot;What this is&quot; 다음에, 나머지는
 <code>## 환경</code> 절에 한 줄씩 들어간다.</p>
-<pre><code class="language-text">/nexi-init &lt;프로젝트 이름&gt; [team] [forge=github] [agents=claude-code+codex] [data=cloud-ok]
+<pre><code class="language-text">/nexi-init &lt;프로젝트 이름&gt; [team] [forge=github | forge=gitlab host=&lt;호스트&gt;] [agents=claude-code+codex] [data=cloud-ok]
 </code></pre>
-<p>넣지 않은 값은 기본값이다. 이미 있는 저장소에서는 <code>/nexi-init</code>이 <code>AGENTS.md</code>를 고치지 않으므로, 아래 절을 직접 더하고 저장소의
-원래 절차로 <code>main</code>에 넣는다.</p>
+<p>넣지 않은 값은 기본값이다. 설치형 GitLab을 지정하면 <code>/nexi-init</code>이 기존 <code>AGENTS.md</code>에도 합의한 서비스와 호스트를 적는다. 환경 프로필은 다음과 같다.</p>
 <pre><code class="language-text">## 환경
 Forge: github | gitlab
 Forge-Host: &lt;GitLab 주소. GitHub면 적지 않는다&gt;
@@ -165,7 +164,7 @@ Data: cloud-ok | internal-only
 <li>모든 skill이 시작할 때 이 절을 확인한다. <code>Forge:</code>나 <code>Data:</code>의 줄이 중복되거나 값이 비었거나 목록에 없으면 아무것도 바꾸지 않고 멈춘다. 고친 뒤 같은 프롬프트를 다시 넣는다.</li>
 <li><code>Data: internal-only</code>이면 모든 skill이 멈춘다. 지금 키트가 다루는 agent 조합은 모두 클라우드 AI를 쓰기 때문이다.</li>
 <li><code>Agents:</code>는 구현과 리뷰의 기본 CLI를 제안한다. 구성원은 작업마다 다른 CLI나 모델을 고를 수 있다. 값이 목록에 없거나 비었거나 줄이 중복되면 키트가 <code>NOTE</code>를 표시하고 기본 조합 없이 진행한다.</li>
-<li><code>Forge: gitlab</code>이면 어댑터(P#251)가 나오기 전까지 모든 skill이 멈춘다.</li>
+<li><code>Forge: gitlab</code>이면 <a href="../how-to/GITLAB.html">착수 합의에서 정한 GitLab 호스트</a>를 <code>Forge-Host:</code>에 적는다.</li>
 </ul>
 <h2 id="착수-합의에서-판정하기">착수 합의에서 판정하기</h2>
 <p>항목마다 고객의 값을 정하고, 아래 표와 다음 절의 조합을 보고 넷 가운데 하나로 판정한다.</p>
@@ -242,9 +241,9 @@ Data: cloud-ok | internal-only
 <tr>
 <td>혼자, 팀</td>
 <td>설치형 GitLab</td>
-<td>아무것</td>
-<td>어댑터가 필요하다</td>
-<td>어댑터 계획이 있다(P#251)</td>
+<td>Codex 구현, Codex 리뷰</td>
+<td>검증됨(로컬 시험 환경)</td>
+<td>macOS에서 GitLab CE 19.7.0으로 혼자 방식과 두 계정의 팀 방식을 시험했다. 고객 환경에서는 <a href="../how-to/GITLAB.html#착수-조건g0">착수 조건</a>을 확인한다.</td>
 </tr>
 <tr>
 <td>혼자, 팀</td>

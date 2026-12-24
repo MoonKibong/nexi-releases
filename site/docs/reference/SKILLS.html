@@ -77,7 +77,7 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td><code>nexi-contract</code></td>
-<td>작업 하나의 계약서에 맞는 패턴을 제안하고 계약서와 함께 승인받는다</td>
+<td>작업 하나의 계약서를 쓰고 승인받는다. 맞는 구현 패턴이 있으면 함께 제안한다</td>
 <td>FDE, 승인은 PM</td>
 </tr>
 <tr>
@@ -97,7 +97,7 @@ th { background: #eef4f7; }
 </tr>
 <tr>
 <td><code>nexi-merge</code></td>
-<td>APPROVE된 작업을 <code>main</code>에 넣고 이슈를 닫는다</td>
+<td>APPROVE된 작업을 기준 브랜치에 넣고 이슈를 닫는다</td>
 <td>PM</td>
 </tr>
 <tr>
@@ -121,7 +121,7 @@ th { background: #eef4f7; }
 <h2 id="nexi-requirements">nexi-requirements</h2>
 <p>요구사항 결정을 맡는다. <a href="skills/nexi-requirements.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-backlog">nexi-backlog</h2>
-<p>작업 목록과 다음 작업을 맡는다. <a href="skills/nexi-backlog.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
+<p>작업 목록과 다음 작업을 맡는다. 누구나 <code>/nexi-backlog assess</code>로 <a href="../start/03_BACKLOG.html#막힌-작업-하나-진단하기">막힌 작업 하나</a>를 진단한다. 자료 수나 시간을 지정하면 그 범위에서 조사한다. 소유자가 고르거나 명시적으로 위임한 수정만 기존 작업 절차로 넘긴다. <a href="skills/nexi-backlog.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-contract">nexi-contract</h2>
 <p>작업 계약서를 맡는다. <a href="skills/nexi-contract.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-design">nexi-design</h2>
@@ -132,9 +132,9 @@ th { background: #eef4f7; }
 팀이면 <code>/nexi-review &lt;N&gt; prepare</code>. <a href="skills/nexi-implement.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-review">nexi-review</h2>
 <p>기준 commit(<code>BASE_PIN</code>)이 포함된 요청으로 사람이 고른 agent가 새 읽기 전용 세션에서 리뷰한다. 기본 리뷰 agent는 구현하지 않은 쪽이다. Vela 리뷰는 팀의 백그라운드 방식만 지원한다. <a href="skills/nexi-review.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
-<p>판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 리뷰할 폴더의 기존 쓰기 가능 세션을 쓴다.
+<p>판정을 기록할 프로젝트 구성원은 자신의 forge 계정(GitHub 또는 GitLab)으로 로그인한 상태에서 리뷰할 폴더의 기존 쓰기 가능 세션을 쓴다.
 팀이면 <code>prepare</code>가 지정한 폴더(옆 폴더 포함)를 쓴다. <code>/nexi-review &lt;N&gt; record</code>에 판정 전체를 그대로 붙여 넣는다.
-<code>prepare</code>에서 백그라운드 리뷰를 골랐으면 자동으로 기록된다. 검토자나 개발자가 기록할 수 있다. 키트는 판정 전체를 검사해 <a href="ARTIFACTS.html#저장소의-파일"><code>docs/reviews/T&lt;N&gt;.md</code></a>에 덧붙인다. 팀에서는 commit과 push를 하고 PR에 댓글을 단다. PR 작성자가 APPROVE를 기록했으면 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>으로 확인한 뒤 PM이 병합한다.</p>
+<code>prepare</code>에서 백그라운드 리뷰를 골랐으면 자동으로 기록된다. 검토자나 개발자가 기록할 수 있다. 키트는 판정 전체를 검사해 <a href="ARTIFACTS.html#저장소의-파일"><code>docs/reviews/T&lt;N&gt;.md</code></a>에 덧붙인다. 팀에서는 commit과 push를 하고 PR(GitLab은 MR)에 댓글을 단다. PR 작성자가 APPROVE를 기록했으면 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>으로 확인한 뒤 PM이 병합한다.</p>
 <h2 id="nexi-merge">nexi-merge</h2>
 <p>병합과 작업 수용을 맡는다. <a href="skills/nexi-merge.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 <h2 id="nexi-finish">nexi-finish</h2>
@@ -145,7 +145,8 @@ th { background: #eef4f7; }
 <h2 id="nexi-supervise">nexi-supervise (선택 기능)</h2>
 <p>여러 작업을 함께 진행할 때 감독자가 소유자에게 위임받은 범위에서 개발자와 검토자에게 질문과 결정을 전달한다. 구현, 검사, 리뷰는 각 담당자가 맡는다. 각 단계를 직접 진행할 때는 이 skill을 쓰지 않아도 된다. Vela에서는 아래 명령의 <code>/</code> 대신 <code>!</code>를 쓴다.</p>
 <ul><li><code>/nexi-supervise init</code>으로 담당자와 작업 세션을 확인한다.</li><li><code>/nexi-supervise status</code>로 작업별 진행 상황과 답을 기다리는 질문을 본다.</li><li><code>/nexi-supervise step</code>으로 결정을 전달하고 다음 작업을 진행한다.</li><li>감독을 넘길 때는 <code>/nexi-supervise handoff</code>로 남은 일과 결정을 인계한다.</li></ul>
+<p><a href="skills/nexi-supervise.html">명령, 입력과 산출물, 멈추는 조건</a>을 읽는다.</p>
 </main>
-</article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a aria-current="page" href="SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="skills/COMMON.html">skill 공통 규칙</a></li><li><a href="skills/nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="skills/nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="skills/nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="skills/nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="skills/nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="skills/nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="skills/nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="skills/nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="skills/nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="skills/nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+</article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a aria-current="page" href="SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="skills/COMMON.html">skill 공통 규칙</a></li><li><a href="skills/nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="skills/nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="skills/nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="skills/nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="skills/nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="skills/nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="skills/nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="skills/nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="skills/nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="skills/nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="skills/nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

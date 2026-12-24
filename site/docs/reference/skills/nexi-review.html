@@ -51,12 +51,12 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 작업 계약서, 증거, 변경 파일과 화면 PNG. 팀은 prepare가 정한 commit과 폴더에서 리뷰한다.</li>
-<li>실행하는 사람: 리뷰 agent가 새 읽기 전용 세션에서 판정하고 검토자가 판정을 기록한다.</li>
-<li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 아래 절차는 <a href="../../assets/README.html#nexi-키트-내려받기">현재 배포 중인 v2.3.1 키트</a>(<code>b4819d8e75e5</code>) 기준이다.</li>
+<li>입력: 작업 계약서, 증거, 변경 파일과 화면 PNG. 혼자는 구현이 끝날 때 보여 준 폴더에서, 팀은 <code>prepare</code>가 정한 commit과 폴더에서 리뷰한다.</li>
+<li>실행하는 사람: 리뷰 agent가 새 읽기 전용 세션에서 판정하고, 판정을 기록할 프로젝트 구성원이 자기 계정으로 로그인한 쓰기 가능 세션에서 기록한다.</li>
+<li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
-<p>리뷰 agent는 구현에 쓴 세션과 별개인 새 읽기 전용 세션에서 변경과 증거를 검토한다.</p>
+<p>리뷰 agent는 구현에 쓴 세션과 별개인 새 읽기 전용 세션에서 변경과 증거를 검토한다. 파일을 바꾸지 않고, 빌드나 테스트도 돌리지 않는다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -68,63 +68,65 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>nexi-review skill로 T#&lt;N&gt;을 리뷰해라. BASE_PIN은 &lt;JSON&gt;이다.</code></td>
 <td>리뷰 agent</td>
-<td>수용 기준마다 코드와 증거를 보고, 화면이면 스크린샷을 BRIEF와 대조한다. 코드 표준이 있으면 변경을 표준의 절마다 대조하고, 증거의 <code>## 넘겨받는 일</code>이 수용 기준과 구현에 있는지 본다. <code>APPROVE</code>, <code>REVISE</code>, <code>BLOCK</code> 중 하나를 낸다. 파일을 바꾸지 않고 검사도 돌리지 않는다</td>
+<td><code>nexi-implement</code>나 <code>prepare</code>가 보여 준 요청 전체를 그대로 넣는다. 요청 앞에는 리뷰 원칙 전문이 붙어 있다. 수용 기준마다 코드와 증거를 보고, 화면이면 스크린샷을 BRIEF와 대조한다. 코드 표준이 있으면 변경을 표준의 절마다 대조하고, 증거의 <code>## 넘겨받는 일</code>이 수용 기준과 구현에 있는지 본다. <code>APPROVE</code>, <code>REVISE</code>, <code>BLOCK</code> 중 하나를 낸다</td>
 </tr>
 <tr>
 <td><code>/nexi-review &lt;N&gt; prepare</code></td>
 <td>검토자</td>
-<td>혼자면 리뷰할 폴더와 <code>BASE_PIN</code>이 포함된 요청을 다시 보여 준다. 팀이면 리뷰할 commit을 받고 리뷰할 agent를 고르게 한다. 리뷰를 백그라운드로 돌려 판정을 자동으로 기록하거나, 리뷰 프롬프트를 클립보드에 복사한다</td>
+<td>혼자면 리뷰할 폴더를 확인하고 리뷰 요청을 다시 보여 준다. 팀이면 리뷰할 commit을 깨끗한 폴더에 꺼내고, 리뷰할 CLI를 고르게 한다. 리뷰를 백그라운드로 돌려 판정을 바로 기록하거나, 리뷰 프롬프트를 클립보드에 복사한다</td>
 </tr>
 <tr>
 <td><code>/nexi-review &lt;N&gt; record</code></td>
-<td>검토자</td>
-<td>붙여 넣은 판정의 형식을 검사하고 <code>docs/reviews/T&lt;N&gt;.md</code>에 덧붙인다. 팀은 commit과 push를 하고 PR에 댓글을 단다</td>
+<td>검토자 또는 개발자</td>
+<td>붙여 넣은 판정 전체의 형식을 검사하고 <code>docs/reviews/T&lt;N&gt;.md</code>에 덧붙인다. REVISE와 BLOCK도 모두 남긴다. 팀은 commit과 push를 하고 PR(GitLab은 MR)과 이슈에 댓글을 단다</td>
 </tr>
 <tr>
 <td><code>/nexi-review &lt;N&gt; confirm</code></td>
 <td>검토자(팀)</td>
-<td>개발자가 직접 기록한 APPROVE(<code>nexi-run</code> 등)를 검토자가 확인하고 이슈에 PM 병합 차례를 알린다</td>
+<td>PR 작성자가 직접 기록한 APPROVE(<code>nexi-run</code> 등)를 다른 검토자가 판정과 증거로 확인하고, 이슈에 PM 병합 차례를 알린다</td>
 </tr>
 </tbody></table></div>
-<p id="팀-확인-댓글">팀에서 개발자가 APPROVE를 기록하면 다른 검토자가 판정과 증거를 대조한다. 사람이 확인하면 검토자는 기준, 작업 브랜치의 head, PR과 로그인 계정이 그대로인지 다시 확인한다. 하나라도 바뀌었으면 처음부터 다시 확인한다.</p>
-<p>같은 head에 유효한 확인 댓글이 이미 있으면 확인됐다고 알리고 마친다. 없으면 검토자는 아래 두 줄을 작업 이슈의 댓글 하나에 함께 올린다. <code>&lt;R&gt;</code>, <code>&lt;B&gt;</code>, <code>&lt;H&gt;</code>에는 각각 리뷰한 commit, 그 기준 commit, 현재 PR head의 전체 해시를 넣는다. <code>&lt;login&gt;</code>에는 검토자 본인의 GitHub 로그인 이름을, <code>&lt;BASE_BINDING&gt;</code>에는 확인한 기준의 binding JSON을 넣는다.</p>
-<pre><code class="language-text">검토자 확인 — PM 병합 차례 &lt;R&gt; · base &lt;B&gt; · head &lt;H&gt; · 확인한 사람: &lt;login&gt;
-base binding: &lt;BASE_BINDING&gt;</code></pre>
-<p>리뷰를 맡긴 사람은 구현에 쓰지 않은 CLI를 우선 고른다. 보통 Claude Code로 구현하면 Codex, Codex로 구현하면 Claude Code를 쓴다. CuCu(Vela) 팀 작업 흐름은 미리보기다. 팀의 <code>prepare</code>에서 백그라운드 리뷰를 고르면 Vela(CuCu)도 쓸 수 있다.</p>
-<p>CLI를 지정하지 않으면 키트는 실행 가능한 다른 CLI를 우선 고른다. 다른 CLI가 없으면 구현에 쓴 CLI로 새 읽기 전용 리뷰를 시작한다. 팀의 검토자는 같은 CLI로 리뷰할 때 <code>prepare</code>에서 백그라운드 리뷰를 고른다. 키트가 보여 준 기본 선택을 쓰거나 설치된 다른 CLI를 고를 수 있다. 사람이 CLI나 모델을 지정하면 키트는 그 선택을 따른다. 지정한 CLI나 모델을 실행할 수 없거나 리뷰 실행에 실패하면 키트가 결과를 보여 주고, 리뷰를 맡긴 사람이 다음에 쓸 CLI와 모델을 정한다.</p>
-<p>리뷰 agent는 리뷰어를 고른 이유를 받았으면 <code>reviewer reason:</code> 줄에 적는다. 실행 환경에 표시된 CLI와 모델은 <code>reviewer:</code>에 적는다. CLI만 확인되면 CLI를 적고, 둘 다 확인할 수 없으면 <code>unknown</code>으로 적는다. 키트로 실행한 리뷰에는 실행기가 CLI, 모델, 세션 ID를 기록한다. 키트는 증거의 <code>implemented by:</code>와 리뷰의 CLI를 대조한다.</p>
-<p>리뷰에 쓴 CLI가 구현에 쓰인 CLI 중 하나이거나 구현 CLI를 확인할 수 없으면, 리뷰 agent는 다음 위험 범주도 확인한다.</p>
+<h3 id="리뷰-agent-고르기">리뷰 agent 고르기</h3>
+<p>리뷰할 CLI와 모델은 리뷰할 때마다 구성원이 고른다. 작업이나 회차마다 바꿔도 된다. 키트가 제안하는 기본값은 구현에 쓰지 않은 CLI다. 보통 Claude Code로 구현하면 Codex, Codex로 구현하면 Claude Code(<code>claude --permission-mode plan</code>)가 읽기 전용으로 리뷰한다. Vela(CuCu)는 팀의 <code>prepare</code>에서 백그라운드 리뷰를 고를 때만 리뷰할 수 있다.</p>
+<p>구현에 쓴 CLI로 리뷰해도 멈추지 않는다. 이때는 키트의 리뷰 명령(<code>/nexi-run &lt;N&gt;</code> 또는 팀의 백그라운드 리뷰)이 새 읽기 전용 프로세스를 띄운다. <code>record</code>는 다른 CLI의 리뷰를 권하는 <code>NOTE</code> 한 줄만 남긴다. 구현 CLI를 확인할 수 없는 작업도 같다.</p>
+<p>같은 CLI로 리뷰하면 리뷰 agent는 변경이 아래 위험 범주에 드는지 먼저 보고, 판정에 <code>위험 범주: 없음</code> 또는 범주와 <code>파일:줄</code>을 적는다. 위험 범주가 있어도 판정 기준은 같다.</p>
 <ul>
 <li>데이터를 지우거나 덮어쓰거나 초기화한다. seed·reset·깨끗한 사본 script도 포함한다.</li>
 <li>인증·권한·역할 또는 역할이 읽거나 고칠 수 있는 범위를 바꾼다.</li>
 <li>기존 데이터를 이전한다.</li>
 <li>프로젝트 밖 데이터나 서비스에 닿는 명령을 실행한다.</li>
 </ul>
-<p>리뷰 agent는 <code>reviewer:</code> 다음 줄에 <code>위험 범주: 없음</code> 또는 <code>위험 범주: &lt;범주&gt; — &lt;파일:줄&gt;</code>을 적는다. 위험 범주가 있어도 같은 기준으로 판정한다.</p>
-<p>판정은 그때의 코드와 증거, base에만 해당한다. 리뷰 중 파일이 바뀌면 새로 준비한다.
-기록할 때는 키트가 허용한 붙여 넣기 형식 보정만 하고 판정의 내용은 고치지 않는다. 백그라운드 리뷰가 돌려준 판정 끝에 <code>다음:</code> 줄이 있어도 키트는 그 판정을 그대로 기록한다.</p>
-<p>독립 리뷰를 맡은 agent는 이번 리뷰에서 확인한 지적을 한 판정에 모두 적는다.
-특정 유형에 속하는 결함을 지적할 때는 결함 유형과 확인한 사례를 함께 적는다.</p>
-<p>검토자는 새 검사의 실패 기록(RED 또는 REPRO)에서 대상 결함 때문에 실패했는지, 같은 검사의 GREEN이 최종 후보에 해당하는지 본다. 새 검사마다 대상 결함 때문에 실패한 기록을 한 번 남긴다. 계약서나 적용 표준이 특정 단언의 실패를 따로 요구하면 그 단언의 실패도 기록한다. 승인된 계약서가 구현 전 검사를 요구하면 실행 기록이 그 순서를 따랐는지도 확인한다. 팀에서 <a href="nexi-implement.html#팀의-main-반영-refresh"><code>refresh</code></a>한 경우에는 검사별 재사용 근거와 새로 찍은 필수 스크린샷을 새 후보에 맞춰 본다.</p>
-<p>두 번째 리뷰부터는 이전 지적을 하나씩 다시 확인하고 그 뒤에 바뀐 부분을 살핀다. 이미 검토했고 바뀌지 않은 곳에서 새로 발견한 문제는 후속 작업에 남긴다. 다만 일상적인 사용에서 데이터 손실, 권한 없는 접근, 잘못된 결과가 확인되면 이번 작업에서 고친다.</p>
-<p>판정 기준:</p>
+<p>같은 CLI의 APPROVE에 위험 범주가 있거나 그 줄이 빠졌으면 <code>record</code>는 <code>NEEDED</code>를 보여 주고 판정을 그대로 기록한다. 사람(팀은 PM)은 병합 단계에서 그 변경을 한 번 승인한다. 적용 조건은 <a href="../PROJECT_SETTINGS.html#작업별-cli와-모델">프로젝트 설정</a>에 있다.</p>
+<h3 id="판정-기준">판정 기준</h3>
+<p>리뷰는 리뷰 원칙(charter)을 따른다. REVISE나 BLOCK에는 적용되는 수용 기준, 표준, 리뷰 규칙이 실패했다는 근거가 있어야 한다. 실패를 보이지 못한 개선 제안은 참고로만 남고 판정을 바꾸지 않는다. 지적마다 위치, 실패한 사실, 적용한 규칙, 고칠 방법과 다음 단계를 적는다.</p>
 <ul>
-<li><code>APPROVE</code>는 모든 수용 기준을 충족하고, 필요한 PNG가 모두 디자인 기준과 일치하며, 해결할 지적이 남아 있지 않을 때 낸다.</li>
+<li><code>APPROVE</code>: 모든 수용 기준을 충족하고, 필요한 PNG가 모두 디자인 기준과 일치하며, 남은 지적이 없다. 참고할 점은 <code>사유</code>의 <code>없음. 참고: …</code> 줄에 적는다.</li>
+<li><code>REVISE</code>: 개발자가 계약서 안에서 고칠 지적이 있다. 수용 기준이나 적용 표준이 요구한 검증이 없거나, 필수 리뷰 검사를 통과하지 못했거나, 회귀로 일상적인 사용에 지장이 있다. 걸린 시간만으로는 REVISE가 되지 않는다.</li>
 <li><code>BLOCK</code>: 사람이 정해야 할 것이 있다. 예: 계약서가 승인되지 않았거나 계약서를 쓴 뒤 요구사항이 바뀌었다. 판정은 <code>사람이 정할 것</code>(항목마다 <code>원인 후보</code>)과 <code>결정 뒤 고칠 것</code>을 나눠 적는다. 정할 것이 없으면 REVISE다.</li>
-<li><code>REVISE</code>: 계약서의 수용 기준이나 적용 표준이 요구한 검증을 충족하지 못했거나, 필수 리뷰 검사를 통과하지 못했거나, 회귀로 일상적인 사용에 지장이 있다. 그 밖의 예외 상황은 <code>계약 밖:</code>에 적는다. 이전 결과가 유효한지 확인할 수 없으면 구현자가 해당 검사를 다시 실행한다.</li>
 </ul>
-<p>검토자는 구현이나 <code>prepare</code> 단계에서 받은 요청 전체를 그대로 넣는다. 기준 commit을 확인할 수 없으면 판정 없이 멈춘다. <code>docs/screens/T&lt;N&gt;/</code>에 PNG가 있으면 파일마다 대조 결과를 한 줄씩 적고, 없으면 <code>- 화면 작업 아님</code> 한 줄을 적는다.</p>
+<p>새 검사는 대상 결함 때문에 실패한 기록(RED 또는 REPRO)과 최종 후보의 GREEN이 있어야 한다. <code>regression</code>은 그 동작이 이미 있었다는 <code>파일:줄</code>과 기준 commit의 통과 결과를 본다. 다시 쓴 검사 결과나 스크린샷이 최종 후보와 같은지 증거에 없더라도, 리뷰 agent가 리뷰한 commit에서 직접 확인했으면 REVISE로 돌려보내지 않고 판정에 메모로 남긴다.</p>
+<p>데이터 모델을 바꾸는 작업이면 같은 엔터티를 두 번 만들었는지, 일치 제약 없이 같은 사실을 두 곳에 저장했는지, 공유 기능을 근거 없이 다시 만들었는지 본다. 근거가 되는 <code>파일:줄</code>이 있을 때만 REVISE다. 보장이 달라서 비슷한 테이블을 따로 둔 경우는 지적하지 않는다.</p>
+<p>리뷰 agent는 이번 리뷰에서 확인한 지적을 한 판정에 모두 적는다. 지적마다 같은 종류의 입력, 같은 입력을 다루는 다른 경로, 같은 실패 방식을 찾아 함께 적는다. 계약 밖의 경우는 <code>계약 밖:</code>에 적고 후속 작업으로 남긴다. 같은 이유의 지적이 다른 작업에서도 나왔으면 <code>반복 지적:</code>에 적을 수 있다. 이 줄은 판정을 바꾸지 않는다.</p>
+<p>두 번째 리뷰부터는 이전 지적을 하나씩 다시 확인하고, 마지막으로 끝까지 리뷰한 후보 뒤에 바뀐 부분과 그 영향을 받는 곳을 본다. 바뀌지 않은 곳에서 새로 본 문제는 <code>계약 밖:</code>에 남긴다. 다만 일상적인 사용에서 데이터 손실, 권한 없는 접근, 잘못된 결과가 확인되면 이번 작업에서 고친다.
+APPROVE 뒤 기준 브랜치만 움직였으면 바뀐 부분만 보는 집중 리뷰를 한다. 충돌을 풀었거나 영향 범위를 정할 수 없으면 전체를 다시 리뷰한다. 기준 이동, 반영, 실패한 검사 명령은 REVISE 횟수에 들어가지 않는다.</p>
+<p>판정은 그때의 코드와 증거, 기준에만 해당한다. 판정 끝에 리뷰 agent가 적은 <code>다음:</code> 줄이 있어도 판정은 그대로 기록된다. <code>없음.</code> 같은 사소한 표기 차이는 받아들인다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
-<li>리뷰하는 사이 파일이 바뀌었다.</li>
-<li>판정이 형식 검사를 통과하지 못했다(<code>record</code>).</li>
+<li>요청에 <code>BASE_PIN</code>이 없거나 리뷰할 commit이 아니다. 판정 없이 멈추고 <code>prepare</code>를 다시 하게 한다.</li>
+<li>리뷰하는 사이 파일이 바뀌었다. 판정을 내지 않는다.</li>
+<li>판정이 형식 검사를 통과하지 못했다(<code>record</code>). 형식 오류는 REVISE가 아니며, 새 리뷰를 받는다.</li>
+<li>팀에서 리뷰한 뒤 작업 브랜치에 판정 기록 말고 다른 commit이 생겼다(<code>record</code>).</li>
+<li>백그라운드 리뷰가 실패했거나, 시간이 초과됐거나, 모델을 쓸 수 없거나, 판정이 아닌 답을 냈다. 아무것도 기록하지 않고, 다음에 쓸 CLI와 모델은 구성원이 정한다. 사용량 한도로 멈췄고 기다리기로 했으면 CLI가 알려 준 시간 뒤에 <code>/nexi-review &lt;N&gt; prepare</code>를 다시 넣는다.</li>
+<li>Vela 리뷰가 리뷰용 사본을 바꿨거나 사본을 확인할 수 없다. 바뀐 내용과 사본 위치를 보여 주고, 사본을 어떻게 할지 사람이 정한다.</li>
+<li>macOS에서 리뷰가 임시 폴더를 만들지 못하면 원인과 다음 조치를 보여 준다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: 리뷰 agent의 판정을 붙여 <code>/nexi-review &lt;N&gt; record</code>로 기록한다(<code>prepare</code>에서 백그라운드 리뷰를 골랐으면 자동으로 기록된다).
-기록 뒤 APPROVE면 <code>/nexi-merge &lt;N&gt;</code>(팀에서 PR을 올린 개발자가 기록했으면 다른 검토자가 먼저 <code>confirm</code>). REVISE면 <code>/nexi-implement &lt;N&gt;</code>. BLOCK이나 새 결정이 필요한 연속 REVISE면 사람(팀은 PM)이 원인을 정한다. 원인별 다음 차례는 <a href="../../start/04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>에 있다.</p>
-<p>구현과 리뷰에 같은 CLI를 쓴 사실이 확인된 <code>APPROVE</code>에 고위험 범주가 적혀 있거나 <code>위험 범주:</code> 줄이 빠졌으면, 키트는 기록 단계에서 <code>NEEDED</code>를 표시하고 판정을 기록한다. 병합 단계에서 사람(팀은 PM)이 키트에 표시된 판정과 변경을 보고 위험 승인 여부를 한 번 답한다. 키트는 답이 바로 그 판정과 변경에 해당하는지 확인한 뒤 승인을 기록하고 병합을 계속한다. 승인하지 않으면 병합을 멈추고, 사람이 다른 CLI에 리뷰를 다시 맡길지 변경을 고칠지 정한다.</p>
-<p>같은 CLI의 <code>APPROVE</code>에 <code>위험 범주: 없음</code>이 있거나 구현·리뷰 CLI 중 하나를 확인할 수 없으면, 키트는 다른 CLI의 리뷰를 권하는 <code>NOTE</code>를 표시하고 일반 병합 절차를 계속한다. 서로 다른 CLI임이 확인되면 일반 병합 절차를 따른다.</p>
-<p>예전 키트에서 <code>원인 후보: 리뷰 독립성</code>으로 이미 <code>BLOCK</code>을 기록했다면, 구현을 그대로 두고 다른 CLI에 같은 변경의 리뷰를 다시 맡긴다. 예전 <code>reviewer:</code> 줄에 위험 범주를 함께 적은 판정은 키트가 그 값을 그대로 읽는다. 이미 키트가 병합 commit에 넣은 판정은 위험 승인을 다시 확인하지 않는다.</p>
+<p>다음: 리뷰 agent의 판정을 붙여 <code>/nexi-review &lt;N&gt; record</code>로 기록한다(<code>prepare</code>에서 백그라운드 리뷰를 골랐으면 바로 기록된다).
+기록 뒤 APPROVE면 <code>/nexi-merge &lt;N&gt;</code>(팀에서 PR 작성자가 기록했으면 다른 검토자가 먼저 <code>/nexi-review &lt;N&gt; confirm</code>). REVISE면 <code>/nexi-implement &lt;N&gt;</code>. BLOCK이나 결정이 필요한 연속 REVISE면 사람(팀은 PM)이 원인을 정한다. 원인별 다음 차례는 <a href="../../start/04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>과 <a href="COMMON.html#block-또는-세-번째-연속-revise">공통 규칙</a>에 있다.</p>
+<p id="팀-확인-댓글"><code>confirm</code>에서 키트는 판정, 수용 기준별 판단과 증거, 화면 대조를 보여 주고 빠지거나 틀린 것이 없는지 검토자에게 묻는다. 검토자가 확인하면 키트가 이슈에 확인 댓글을 남긴다. 그 뒤 PR이 바뀌면 다시 확인한다.
+빠지거나 틀린 것이 있으면 댓글을 남기지 않는다. 검토자가 <code>/nexi-review &lt;N&gt; prepare</code>에서 재리뷰를 요청하고, 무엇이 빠졌는지 적어 새 리뷰를 받는다.</p>
+<p>같은 수용 기준이 여러 판정에서 거듭 실패하면 사람(팀은 PM)은 고치기 전에 그 기준 전체를 다시 살피게 할 수 있다. 새 읽기 전용 세션이 그 기준을 깨는 경로와 예외를 없앨 가장 단순한 규칙을 찾는다. 이 결과는 판정이 아니고 REVISE 횟수에도 들어가지 않는다.</p>
+<p>예전 키트에서 <code>원인 후보: 리뷰 독립성</code>으로 기록한 BLOCK이 있으면, 구현은 그대로 두고 다른 CLI에 같은 변경의 리뷰를 다시 맡긴다. 이미 병합 commit에 들어간 판정은 다시 확인하지 않는다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -135,21 +137,21 @@ base binding: &lt;BASE_BINDING&gt;</code></pre>
 </thead>
 <tbody><tr>
 <td>판정</td>
-<td>docs/reviews/T&lt;N&gt;.md에 현재 변경과 base를 묶은 판정을 추가한다.</td>
+<td>docs/reviews/T&lt;N&gt;.md에 현재 변경과 기준을 묶은 판정을 차례로 덧붙인다. 리뷰한 CLI와 모델(<code>reviewer:</code>)도 남는다.</td>
 </tr>
 <tr>
 <td>팀 전달</td>
-<td>PR과 이슈에 다음 차례가 남는다. 개발자가 기록한 APPROVE는 다른 검토자의 confirm을 거친다.</td>
+<td>PR과 이슈에 판정과 다음 차례가 남는다. 개발자가 기록한 APPROVE는 다른 검토자의 확인 댓글을 거친다.</td>
 </tr>
 </tbody></table></div>
 <h2 id="함께-읽기">함께 읽기</h2>
 <ul>
 <li><a href="../SKILLS.html#nexi-review">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
 <li>실행 원문: <code>nexi-review/SKILL.md</code>. 설치된 키트의 같은 파일을 기준으로 한다.</li>
-<li>판정 원문: <code>nexi-review/references/verdict.md</code></li>
+<li>판정 원문: <code>nexi-review/references/verdict.md</code>. 리뷰 원칙: <code>nexi-review/references/charter.md</code></li>
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a aria-current="page" href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a aria-current="page" href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

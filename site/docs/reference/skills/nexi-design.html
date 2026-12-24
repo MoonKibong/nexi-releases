@@ -51,8 +51,8 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: 디자인 시스템 작업 또는 디자인 변경 작업의 이슈 번호. 승인된 요구사항과, 변경이면 기존 BRIEF가 필요하다. 원하는 분위기는 선택 입력이다.</li>
-<li>실행하는 사람: 담당 FDE가 쓰고, PM이 nexi-contract approve에서 작업 계약서와 함께 승인한다.</li>
+<li>입력: 디자인 시스템 작업이나 디자인 변경 작업(이슈에 <code>변경 대상:</code>이 있다)의 이슈 번호. 기준 브랜치에 승인된 요구사항이 있어야 하고, 변경이면 승인된 BRIEF도 있어야 한다. 원하는 분위기는 선택 입력이다.</li>
+<li>실행하는 사람: 담당 FDE가 쓰고, PM이 <code>nexi-contract approve</code>에서 작업 계약서와 함께 승인한다. 팀은 이슈에 담당 FDE가 한 명만 지정돼 있어야 한다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
@@ -68,18 +68,36 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-design &lt;N&gt; [원하는 분위기]</code></td>
 <td>FDE</td>
-<td>REQ-CONTEXT의 화면 결정과 사람이 말한 선호로 BRIEF 초안을 쓴다. 색, 글자, 간격, 구성 요소, 화면 폭별 배치, 화면별 상태를 담고, 근거 없는 값은 <code>(제안)</code>으로 적는다. 디자인 변경 작업이면 이슈가 요청한 값만 바꾼다</td>
+<td>REQ-CONTEXT의 화면과 품질 결정, 사람이 말한 선호로 <code>상태: 초안</code>인 BRIEF를 쓴다. 근거 없는 값은 <code>(제안)</code>으로 적는다. 디자인 변경 작업이면 이슈와 댓글이 요청한 값만 바꾸고 나머지는 그대로 두며, 바꾼 값을 답에 적는다</td>
 </tr>
 </tbody></table></div>
+<p>BRIEF에는 다음 일곱 절이 들어간다.</p>
+<ol>
+<li>방향: 분위기를 두세 단어로, 그리고 누가 쓰는지.</li>
+<li>토큰: 색 역할(배경, 표면, 글자, 흐린 글자, 주 색, 성공, 경고, 위험, 테두리)과 값, 글자 크기 단계, 간격 단계, 모서리, 그림자. 글자와 배경의 대비는 쌍마다 4.5:1 이상이다.</li>
+<li>구성 요소: 공용 구성 요소와 그 변형, 상태(기본, hover, focus, 비활성, 로딩, 오류).</li>
+<li>배치: 앱 틀(내비게이션, 머리글, 본문 폭)과 화면 폭 기준점(px).</li>
+<li>표시 형식: 날짜, 월, 숫자, 금액을 쓰고 맞추는 법과 끊김 없이 긴 값을 줄바꿈하거나 자르는 법.</li>
+<li>화면: REQ-CONTEXT의 화면마다 사용자가 할 일 하나, 정보 순서, 빈 상태·로딩·오류, 좁은 화면에서 바뀌는 점.</li>
+<li>Checks: 검토자가 스크린샷에서 하나씩 비교할 항목과 비교할 값. 화면과 상태마다 캡처 전에 보여야 할 제목이나 상태 제목.</li>
+</ol>
+<p>공유하기 전에 skill은 필요한 화면과 상태가 REQ-CONTEXT와 맞는지, 토큰과 형식 값의 근거가 있는지, 캡처 조건이 눈으로 볼 수 있는 상태를 가리키는지 본다. 범위 안에서 근거가 있는 빈 곳은 채운다.
+답에는 방향, <code>(제안)</code> 항목, 남은 빈 곳이 요약돼 나온다. 사람은 고칠 내용을 말하거나 그대로 두라고 답한다.</p>
+<p>작업 중인 화면을 미리 보여 주는 경우, 현재 역할에게 보이는 메뉴는 이용할 수 있는 화면을 열거나 <code>준비 중</code> 같은 미완성 상태를 분명히 보여 준다. 다른 메뉴는 그대로 쓸 수 있고, 메뉴 표시와 접근은 기존 역할 권한을 따른다.
+Checks에는 현재 역할로 메뉴를 확인하는 항목 하나를 적는다. 하위 화면이 구현돼 있으면 거기서 시작한다. 이용할 수 있는 항목이 보이면 눌러서 화면이 열리는지, 미완성 항목이 보이면 상태 안내가 나오는지 본다. 이 확인을 위해 미완성 항목을 새로 넣지는 않는다.</p>
+<p>팀이면 FDE가 PM에게 넘기겠다고 답할 때까지 고치고 다시 보여 준다. 넘기면 <code>docs(T#&lt;N&gt;): design brief draft</code>로 commit·push하고 이슈에 &quot;디자인 기준 초안 — PM 승인 차례&quot; 댓글을 단다. 혼자는 commit하지 않는다.</p>
+<p>이 작업에서 승인된 BRIEF가 그대로이고 새 요청도 없으면 파일을 바꾸지 않고 승인 상태를 보여 준다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
-<li>팀에서 커밋되지 않은 다른 변경이 있다(쓰다 만 BRIEF는 이어 쓴다).</li>
+<li>기준 브랜치의 요구사항이 승인되지 않았다. PM이 요구사항을 승인한 뒤 다시 넣는다.</li>
+<li>팀에서 커밋되지 않은 다른 변경이 있다. 쓰다 만 BRIEF는 멈추지 않고 이어 쓴다.</li>
 <li>팀에서 담당 FDE가 없거나 여러 명이거나, 다른 사람에게 지정된 작업이다. PM이 담당을 정한 뒤 다시 넣는다.</li>
-<li>팀의 작업 branch에 허용되지 않은 commit이 있거나 원격과 갈라졌다. 기록을 보존하고 사람이 확인한다.</li>
+<li>팀의 작업 branch에 키트가 만들지 않은 commit이 있거나 원격과 갈라졌다. 기록을 보존하고 사람이 확인한다.</li>
+<li>이슈가 이미 닫혔거나 병합됐다. <a href="COMMON.html#다음-차례와-이어-하기">공통 규칙</a>의 안내를 따른다.</li>
 </ul>
-<p>이 작업에서 승인된 BRIEF가 그대로이고 새 요청도 없으면 파일을 바꾸지 않고 승인 상태를 보여 준다.</p>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: <code>/nexi-contract &lt;N&gt; approve</code>. 이것이 BRIEF도 승인한다. 승인 뒤 BRIEF를 고치면 다시 초안이 된다.</p>
+<p>다음: 사람이 BRIEF를 검토한 뒤 <code>/nexi-contract &lt;N&gt; approve</code>(팀은 PM). 이 승인이 BRIEF도 함께 승인한다. BRIEF를 승인하지 않으면 화면 작업은 <code>nexi-implement</code>에서 멈춘다.
+승인 뒤 BRIEF를 고치면 다시 초안이 되고 다시 승인받는다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -90,16 +108,13 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td>디자인 기준</td>
-<td>docs/design/BRIEF.md 초안. 수정하면 다시 초안으로 돌아간다.</td>
+<td>docs/design/BRIEF.md 초안. 고치면 다시 초안으로 돌아간다.</td>
 </tr>
 <tr>
 <td>리뷰 기준</td>
 <td>화면마다 비교할 항목과 캡처 전에 보여야 할 제목·상태를 Checks에 적는다.</td>
 </tr>
 </tbody></table></div>
-<p>BRIEF에는 방향, 토큰, 구성 요소, 배치, 표시 형식, 화면별 상태와 Checks를 담는다.
-글자와 배경의 대비는 4.5:1 이상인지 확인한다. 요구사항이나 사람의 선호에 근거가 없는 값은 <code>(제안)</code>으로 보인다.</p>
-<p>현재 역할에 따른 메뉴 표시와 접근 권한을 유지한다. 현재 역할에 보이는 메뉴에서 이용 가능한 화면은 열리고, 아직 완성되지 않은 화면은 “준비 중”과 같은 상태를 명시한다. 다른 메뉴는 계속 정상적으로 작동한다. 검토자는 현재 역할로 메뉴를 눌러, 이용 가능한 항목이 보이면 화면이 열리는지 확인하고 미완성 항목이 보이면 안내가 표시되는지 확인한다. 하위 화면이 있으면 해당 화면에서도 메뉴 동작을 확인한다.</p>
 <h2 id="함께-읽기">함께 읽기</h2>
 <ul>
 <li><a href="../SKILLS.html#nexi-design">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
@@ -107,6 +122,6 @@ th { background: #eef4f7; }
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a aria-current="page" href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a aria-current="page" href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

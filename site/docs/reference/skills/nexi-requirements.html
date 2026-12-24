@@ -51,8 +51,9 @@ th { background: #eef4f7; }
 읽은 뒤: 알맞은 프롬프트를 넣고 다음 차례에 결과를 넘긴다.</blockquote>
 <h2 id="시작-전에">시작 전에</h2>
 <ul>
-<li>입력: analyze, answers, decide, approve 중 하나. 프로젝트의 REQUEST.md와 고객 답을 준비한다.</li>
-<li>실행하는 사람: 팀은 FDE가 분석·결정 초안을 쓰고 PM이 승인한다.</li>
+<li>입력: <code>analyze</code>, <code>answers</code>, <code>decide</code>, <code>approve</code> 중 하나. <code>analyze</code>는 <code>nexi-init</code>이 저장한 <code>REQUEST.md</code>를 읽는다. <code>answers</code> 뒤에는 고객 답을, <code>decide</code> 뒤에는 고칠 내용을, <code>approve</code> 다음 줄에는 받아들이지 않는 수행사 결정을 넣을 수 있다.</li>
+<li>실행하는 사람: 팀은 FDE가 <code>analyze</code>, <code>answers</code>, <code>decide</code>를 하고 PM이 <code>approve</code>한다. 혼자는 본인이 모두 한다.</li>
+<li>팀은 <code>req</code> branch에서 일한다. 단계마다 끝에 <code>docs(req): &lt;단계&gt;</code>로 commit·push하고 다음 사람을 알린다. 혼자는 <code>approve</code> 전까지 파일을 commit하지 않는다.</li>
 <li>공통 확인: <a href="COMMON.html">원문과 버전, 환경과 재개</a>. 키트는 <a href="../../assets/README.html#nexi-키트-내려받기">NEXI 키트 내려받기</a>에서 받는다.</li>
 </ul>
 <h2 id="명령과-동작">명령과 동작</h2>
@@ -68,38 +69,69 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><code>/nexi-requirements analyze</code></td>
 <td>FDE</td>
-<td>원문을 모듈, 데이터, 업무 규칙, 화면, 품질 요구, 스택으로 나눠 <code>REQ-ANALYSIS.md</code>에 적고, 모호한 점을 <code>QUESTIONS.md</code>의 질문으로 만든다</td>
+<td>원문을 모듈과 기능, 데이터와 관계, 업무 규칙, 화면, 품질 요구, 스택과 제약, 모호한 점으로 나눠 <code>REQ-ANALYSIS.md</code>에 적는다. 항목마다 근거가 된 원문 문장을 인용한다. 구현이나 검증을 막는 것만 <code>QUESTIONS.md</code>에 질문으로 남긴다</td>
 </tr>
 <tr>
 <td><code>/nexi-requirements answers</code></td>
 <td>FDE</td>
-<td>고객 답을 질문에 맞춰 <code>CLIENT_ANSWERS.md</code>에 정리한다. 답이 없으면 질문마다 답을 제안하고, 사람이 고친 뒤 저장한다</td>
+<td>붙여 넣은 고객 답을 질문에 맞춰 고객 표현 그대로 <code>CLIENT_ANSWERS.md</code>에 정리하고, 아직 답이 없는 질문을 알린다. 고객 답 없이 수행사가 답하면 질문마다 답을 제안해 표로 보여 주고, 사람이 고친 뒤 저장하라고 하면 쓴다</td>
 </tr>
 <tr>
 <td><code>/nexi-requirements decide</code></td>
 <td>FDE</td>
-<td>결정마다 번호(<code>D1</code>…)와 출처(<code>원문</code>, <code>고객</code>, <code>수행사</code>)를 단 <code>REQ-CONTEXT.md</code> 초안을 쓴다. 해당할 수 있는 구현 패턴의 적용 전 결정을 범위와 함께 결정이나 질문으로 올리고, 사람이 말한 패턴 예외를 조건 하나씩 적는다</td>
+<td><code>상태: 초안</code>인 <code>REQ-CONTEXT.md</code>를 쓴다. 결정마다 번호(<code>D1</code>…)와 출처(<code>원문</code>, <code>고객</code>, <code>수행사</code>)를 달고, 품질 요구마다 수준과 확인 방법을 정한다. 끝에 고객 없이 정한 수행사 결정과 답이 없는 질문을 목록으로 둔다</td>
 </tr>
 <tr>
 <td><code>/nexi-requirements approve</code></td>
 <td>PM</td>
-<td>승인할 내용과 고객 확인이 남은 결정을 보여 주고, 사람이 승인한다고 답하면 <code>REQ-CONTEXT.md</code>를 승인으로 바꿔 commit한다. 팀은 <code>req</code>의 PR을 병합한다</td>
+<td>구현을 막는 결정이 없는지 표로 보여 준 뒤, 승인할 내용과 <a href="../CONCEPTS.html#결정의-승인-상태">결정별 승인 상태</a>, 고객 확인이 남은 결정을 보여 준다. 사람이 그 내용을 승인하면 <code>REQ-CONTEXT.md</code>를 <code>상태: 승인</code>으로 바꿔 commit한다. 팀은 <code>req</code>의 PR을 병합한다</td>
 </tr>
 </tbody></table></div>
-<p><code>approve</code>는 다음 줄에 <code>받아들이지 않는 수행사 결정: &lt;번호 | 없음&gt;</code>을 함께 넣는다. 작업이 진행 중일 때 승인하면 다시 리뷰받을 작업을
-먼저 보여 주고, 병합 뒤 리뷰를 기다리는 작업과 승인된 작업에 새 <code>main</code>을 반영한다.
-결정 문서(<code>REQ-CONTEXT.md</code>)가 바뀐 병합이면 반영하지 않고, 그 작업들은 계약서부터 다시 쓰고 승인받는다.</p>
-<p>요구사항 승인 당시와 현재의 기준 브랜치가 다르면 이전 승인 결과와 브랜치를 보존한다. 현재 기준 브랜치에서 요구사항을 다시 승인한다.</p>
+<p>스택과 제약에는 구성 요소마다 이 프로젝트가 만들어 운영하는지, 이미 있는 외부 시스템인지, 이 프로젝트가 바꿀 수 있는지를 적는다.
+외부 시스템이면 환경별 주소, 담당자, 허용된 작업(예: 읽기만, 시험 데이터 쓰기), 설정과 인증 정보를 저장소 밖에서 준비하는 방법도 적는다. 인증 정보 자체는 적지 않는다.
+원문이 말하지 않는 것은 질문이 된다.</p>
+<p>고객 문서에 인터페이스 번호나 기능 번호 같은 고객 ID가 있으면 분석에 원문의 ID를 그대로 적는다. 그 항목을 다루는 결정과 계약서가 같은 번호를 인용한다.
+<code>AGENTS.md</code>에 <code>데이터 대장: 사용</code>이 있으면 원문에 나온 고객 용어집이나 데이터 표준의 위치, 기능 분해 ID도 분석에 적는다.</p>
+<p>원문 표의 구분 줄에 하이픈 대신 대시가 있으면 표로 읽고, 모호한 점에 그 줄을 적는다. 원문은 바꾸지 않고, 이 일로 고객에게 묻지도 않는다.</p>
+<p>해당할 수 있는 <a href="../../implementation-patterns/README.html">구현 패턴</a>이 있으면 적용 전에 정할 값을 패턴별 질문으로 묶어 질문 목록 뒤에 둔다. 고객은 일부를 "나중에 정한다"로 답할 수 있고, 그 부분은 <code>decide</code>에서 보류 결정이 된다.</p>
+<p><code>decide</code>는 해당할 수 있는 패턴마다 적용 전 결정을 <code>## 패턴 결정</code> 표로 정리한다. 값은 고객 답이나 사람이 한 말에서만 가져오고, 없으면 답 없는 질문으로 남긴다.
+사람이 값을 제안해 달라고 하면 수행사 결정으로 적어 확인 목록에 넣는다. 해당할 패턴이 없으면 이유를 한 줄로 적는다. 어느 작업에 패턴을 적용할지는 계약서에서 정한다.
+표가 가리키는 결정마다 <code>적용 범위:</code> 줄을 둔다. 데이터, 세션, 외부 시스템 호출에 관한 값은 요청, 프로젝트가 돌리는 스크립트(seed, reset, 마이그레이션), 배치나 예약 작업, 외부 시스템 호출 가운데 어디에 적용되는지 밝힌다.</p>
+<p>사람이 요청하면 다음 결정도 쓴다. 빠진 칸이 있으면 비워 두고 질문으로 남긴다.</p>
+<ul>
+<li>해당 없음: <code>&lt;패턴&gt;: 해당 없음</code>과 이유, <code>적용 범위:</code>, <code>다시 판단할 때:</code>(관찰할 수 있는 계기). 승인되면 계약서가 이 결정을 인용한다.</li>
+<li>보류: "나중에 정한다"로 답한 부분은 제목이 <code>보류:</code>로 시작하는 결정이 된다. <code>필요한 때:</code>, <code>정할 사람:</code>, <code>미룬 이유:</code>, <code>적용 범위:</code>를 채운다. 나중에 값을 받으면 그 결정을 값으로 다시 쓴다.</li>
+<li>패턴 예외: 고객 요구 때문에 패턴 조건 하나를 따르지 않을 때 조건 하나에 결정 하나를 쓴다. 패턴 판, 조건 문장, 고객 요구, 위험, 대신 하는 동작, 적용 범위, 고객 결정자의 이름과 날짜를 적는다. <code>[보안]</code> 조건이면 보안·데이터 담당자의 이름과 날짜도 적는다. 이름과 날짜는 사람에게서만 받는다. 예외는 그 조건만 바꾸고 패턴의 나머지 조건은 그대로 둔다.</li>
+</ul>
+<p>초안을 공유하기 전에 skill은 결정마다 분석, 질문, 고객 답까지 거슬러 맞춰 보고 결정 문서를 검사한다. 고객이 정해야 하는 부분은 값을 지어내지 않고 답 없는 질문으로 남긴다.
+남은 지적은 <code>approve</code>를 막으므로 함께 보고한다. 승인된 결정 문서를 고치면 다시 <code>상태: 초안</code>이 되고 새로 승인받아야 한다.</p>
+<p><code>approve</code>는 다음 줄에 <code>받아들이지 않는 수행사 결정: &lt;번호 | 없음&gt;</code>을 함께 넣는다. 이 줄이 없으면 skill이 묻고, 없다고 가정하지 않는다.
+승인 전에 skill은 받아들이지 않은 결정과 정해지지 않은 항목마다 그것이 구현이나 검사를 막는지(<code>막음</code>, <code>막지 않음</code>) 표로 보여 준다. <code>필요한 때</code>, <code>정할 사람</code>, <code>미룬 이유</code>가 모두 채워진 보류 결정은 막지 않는다.
+<code>막음</code>이 하나라도 있으면 아무것도 바꾸지 않는다. 결정을 바꾸기, 그 범위를 빼기, 다른 결정에 맞추기 가운데 하나를 사람이 고르고, 그 내용을 <code>decide</code>에 반영한 뒤 <code>approve</code>를 다시 넣는다.</p>
+<p>승인본에는 결정마다 승인 상태(<code>받아들임</code>, <code>받아들이지 않음</code>, <code>고객 확인 필요</code>, <code>보류</code>)를 <code>## 승인 상태</code> 표로 적는다. 받아들이지 않은 결정에서만 나온 규칙과 수준은 본문에서 지운다.
+계약서는 <code>받아들임</code> 상태의 결정만 쓴다.</p>
+<p>작업이 진행 중일 때 승인하면 두 목록을 함께 보여 준다. 두 목록은 승인을 막지 않는다.</p>
+<ul>
+<li>동작을 바꿀 수 있는 작업: 바뀐 결정을 인용한 수용 작업. 계약서, 증거, 판정은 그대로 두고, 변경 작업이 필요한지는 <code>/nexi-backlog change</code>에서 정한다.</li>
+<li>다시 쓸 계약서: 아직 수용되지 않은 모든 작업. 요구사항 판이 바뀌므로 새 판으로 계약서를 다시 쓰고 승인받는다. 바뀐 결정을 인용한 작업은 따로 표시한다.</li>
+</ul>
+<p>팀에서 요구사항 PR을 병합하면 skill은 리뷰를 기다리던 작업과 승인된 작업에 새 기준을 반영한다. 병합이 <code>REQ-CONTEXT.md</code>를 바꿨으면 반영하지 않고, 해당 작업 이슈에 계약서를 다시 쓰라는 댓글을 단다.
+기준 브랜치가 <code>main</code>이 아니면 이 반영은 아직 하지 않고 보고만 한다. 반영이 중간에 끊겼으면 <code>approve</code>를 다시 넣어 이어 간다.</p>
+<p>요구사항을 승인한 때와 지금의 기준 브랜치가 다르면 이전 승인 결과와 branch를 보존한다. 지금의 기준 브랜치에서 요구사항을 다시 승인한다.</p>
 <h2 id="멈추는-경우">멈추는 경우</h2>
 <ul>
-<li>받아들이지 않은 결정이나 미정 항목이 구현을 막는다(<code>approve</code>).</li>
-<li>패턴 예외에 조건 번호, 패턴 판, 조건 문장, 고객 요구, 위험, 대신 하는 동작, 적용 범위, 고객 결정자의 이름이나 날짜가 빠졌다. <code>[보안]</code> 조건인데 보안·데이터 담당자의 이름이나 날짜가 없다. 판이나 조건 문장이 키트와 다르다(<code>approve</code>).</li>
-<li>보여 준 뒤 승인 전에 파일이 바뀌었다.</li>
-<li><code>main</code>의 요구사항이 이미 바뀌었다.</li>
-<li>팀에서 커밋되지 않은 다른 변경이 있다(같은 단계의 쓰다 만 초안은 이어 쓴다).</li>
+<li>구현을 막는 결정이나 미정 항목이 있다(<code>approve</code>).</li>
+<li>결정 문서 검사가 지적을 남겼다(<code>approve</code>). 지적된 줄을 <code>decide</code>로 고친 뒤 다시 넣는다.</li>
+<li>패턴 예외 결정에 필요한 칸이 빠졌거나 비었다. <code>[보안]</code> 조건인데 보안·데이터 담당자가 없다. 패턴 판이나 조건 문장이 설치된 키트와 다르다(<code>approve</code>).</li>
+<li>승인할 내용을 보여 준 뒤 사람이 답하기 전에 파일이나 기준 브랜치가 바뀌었다. 바뀐 내용을 보여 주고 다시 묻는다.</li>
+<li>승인 질문에 사람이 고칠 내용으로 답했다. 아무것도 쓰지 않고 <code>decide</code>로 넘긴다.</li>
+<li>팀: <code>PM:</code> 줄의 계정이 아닌 사람이 <code>approve</code>를 넣었다.</li>
+<li>팀: <code>req</code>를 만든 뒤 기준 브랜치의 요구사항이 바뀌었다. PM이 어떻게 할지 정한다.</li>
+<li>팀: 커밋되지 않은 다른 변경이 있거나, <code>req</code>에 키트가 만들지 않은 commit이 있거나, 원격과 갈라졌다. 같은 단계의 쓰다 만 초안은 멈추지 않고 이어 쓴다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
-<p>다음: <code>analyze</code> → <code>answers</code> → <code>decide</code> → 사람이 검토 → <code>approve</code> → <code>/nexi-backlog</code>.</p>
+<p>다음: <code>analyze</code> → <code>answers</code> → <code>decide</code> → 사람이 REQ-CONTEXT를 검토 → <code>approve</code> → <code>/nexi-backlog</code>(팀은 PM). 고칠 것이 있으면 <code>approve</code> 대신 <code>/nexi-requirements decide</code>에 고칠 내용을 붙여 넣는다.</p>
+<p>동작을 바꿀 수 있는 작업이 있으면 <code>/nexi-backlog</code> 대신 <code>/nexi-backlog change</code>를 넣는다. 다음 줄에는 이전과 새 요구사항 판, 바뀐 결정의 이전 값과 새 값, 후보 작업을 적는다. skill이 <code>다음:</code> 줄에 이 내용을 채워 준다.</p>
 <h2 id="남는-것">남는 것</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -110,28 +142,28 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td>analyze</td>
-<td>REQ-ANALYSIS.md와 QUESTIONS.md</td>
+<td>REQ-ANALYSIS.md와 QUESTIONS.md. 질문 수와 품질 요구 행 수가 보고된다.</td>
 </tr>
 <tr>
 <td>answers</td>
-<td>CLIENT_ANSWERS.md</td>
+<td>CLIENT_ANSWERS.md. 근거 칸이 고객, 원문, 수행사 결정 가운데 하나다.</td>
 </tr>
 <tr>
 <td>decide</td>
-<td>REQ-CONTEXT.md 초안. 결정마다 출처와 승인 상태를 구별한다.</td>
+<td>REQ-CONTEXT.md 초안. 결정마다 출처가 있고, 패턴 결정 표와 확인 목록이 있다.</td>
 </tr>
 <tr>
 <td>approve</td>
-<td>사람이 승인한 REQ-CONTEXT.md와 함께 승인할 요구사항 파일의 commit. 원문 REQUEST.md는 그대로 둔다.</td>
+<td>승인 상태 표가 들어간 REQ-CONTEXT.md와 docs(req): requirements approved commit. 혼자는 분석, 질문, 답 파일도 함께 commit한다. 원문 REQUEST.md는 그대로 둔다.</td>
 </tr>
 </tbody></table></div>
 <h2 id="함께-읽기">함께 읽기</h2>
 <ul>
-<li><a href="../SKILLS.html#nexi-requirements">skill 색인</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
+<li><a href="../SKILLS.html#nexi-requirements">skill 색인</a> · <a href="../../start/02_REQUIREMENTS.html">시작하기의 요구사항</a> · <a href="../CONCEPTS.html">개념 참조</a></li>
 <li>실행 원문: <code>nexi-requirements/SKILL.md</code>. 설치된 키트의 같은 파일을 기준으로 한다.</li>
 </ul>
 
 </main>
-<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a aria-current="page" href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li></ul></nav></aside></div>
+<nav class="wiki-pager" aria-label="문서 이동"><p class="wiki-reader-context">skill 참조<a href="../SKILLS.html">skill 참조 목록으로</a></p></nav></article><aside class="wiki-side" aria-label="주제 문서"><nav class="wiki-reading-list" aria-label="skill 참조 문서"><h2>skill 참조</h2><ul><li><a href="../SKILLS.html">NEXI 키트 skill 참조</a></li><li><a href="COMMON.html">skill 공통 규칙</a></li><li><a href="nexi-init.html">nexi-init — 프로젝트 시작</a></li><li><a aria-current="page" href="nexi-requirements.html">nexi-requirements — 요구사항 결정</a></li><li><a href="nexi-backlog.html">nexi-backlog — 작업 목록과 다음 작업</a></li><li><a href="nexi-contract.html">nexi-contract — 작업 계약서</a></li><li><a href="nexi-design.html">nexi-design — 화면의 디자인 기준</a></li><li><a href="nexi-implement.html">nexi-implement — 계약서대로 구현</a></li><li><a href="nexi-review.html">nexi-review — 독립 리뷰와 판정 기록</a></li><li><a href="nexi-merge.html">nexi-merge — 병합과 작업 수용</a></li><li><a href="nexi-finish.html">nexi-finish — 전체 검증과 최종 확인</a></li><li><a href="nexi-run.html">nexi-run — 구현과 리뷰 반복</a></li><li><a href="nexi-supervise.html">nexi-supervise — 여러 작업 감독</a></li></ul></nav></aside></div>
 </body>
 </html>

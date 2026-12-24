@@ -51,20 +51,21 @@ th { background: #eef4f7; }
 읽은 뒤: 키트를 내려받아 자신이 사용할 agent에 설치한다.</blockquote>
 <p>NEXI 키트는 요구사항 분석부터 작업 계약서, 구현, 리뷰, 병합, 마무리까지 <a href="../start/README.html">시작하기</a>의 모든 단계를
 프롬프트로 진행하는 skill 열한 개다. <a href="../reference/PROJECT_SETTINGS.html#작업별-cli와-모델">구현과 리뷰에 쓸 agent와 모델</a>은 작업자가 고른다. 리뷰는 새 읽기 전용 세션에서 하며, 구현에 쓰지 않은 CLI를 우선 고른다.
-저장소, 이슈, PR은 GitHub를 쓴다. GitLab 같은 다른 서비스는 아직 지원하지 않는다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
+저장소와 이슈는 GitHub 또는 <a href="../how-to/GITLAB.html">설치형 GitLab</a>에 둔다. 키트에서 PR은 GitLab의 병합 요청(MR)도 가리킨다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
-<p>현재 릴리스는 <a href="../reference/RELEASE_NOTES.html#v251">v2.5.1</a>다. 키트 버전은 <code>3f288b22f202</code>, 엔진 커밋은 <code>2a333dd6</code>다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
+<p>현재 릴리스는 <a href="../reference/RELEASE_NOTES.html#v26">v2.6</a>다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
 설치 프로그램은 설치 대상과 수행할 작업을 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
 <p>터미널에서 <code>uname -sm</code>을 실행한다. 출력과 일치하는 행의 ZIP을 내려받는다.</p>
 <div class="table-scroll"><table>
+<caption>키트 <code>53bf8f2036a3</code> · 엔진 커밋 <code>83bff7fa</code></caption>
 <thead>
 <tr><th scope="col">컴퓨터</th><th scope="col"><code>uname -sm</code> 결과</th><th scope="col">내려받기</th><th scope="col">SHA-256</th></tr>
 </thead>
 <tbody>
-<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>acd1b07faef5fa25b00da359b785f6227ee9cd90d07a1b187f63a2f87764c6bf</code></td></tr>
-<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>7b566f1bf51907623cf4ed0831728e864f93e7197b140d2bbe38417f32e14c3b</code></td></tr>
-<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>5e53828ef65e4cb5e32ea098703a833d1c3a465f30b58e545a9bbc0a026b0f47</code></td></tr>
+<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>32c253f7957651e5c205482bf8ebae2b5f1c776e658163fc8c4a494dd1ffa67f</code></td></tr>
+<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>4cde14362d8aa698f9be5070607d6080237b59b97f444d06a3717e0cd6a404f0</code></td></tr>
+<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>1029887a35d5423db4476a6a62f361f0bb6f9600c3d0cd2dce13b484597b8035</code></td></tr>
 </tbody>
 </table></div>
 <p>내려받은 ZIP의 SHA-256 확인과 설치는 <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</p>
@@ -72,7 +73,7 @@ th { background: #eef4f7; }
 <p>키트에는 skill 열한 개와 설치 안내(<code>INSTALL.txt</code>)가 들어 있다. <code>nexi-contract</code> 폴더에는
 <a href="../implementation-patterns/README.html">구현 패턴</a>도 들어 있다. 설치 프로그램은 skill 열한 개를 같은 skill 폴더에 복사한다. <code>nexi-supervise</code>를 실행하지 않아도 모든 단계를 마칠 수 있다. 세 플랫폼의 키트 버전은 같다. 팀원은 각자 새 ZIP의 압축을 푼 뒤 <code>nexi-init/KIT_VERSION</code> 값이 서로 같은지 확인한다.</p>
 <p>담당자는 환경 확인을 통과한 CLI에서
-<a href="../reference/SKILLS.html#한눈에-보기">역할별 권한</a>에 맞게 skill을 실행한다. 파일을 쓰는 단계에서는 자신의 GitHub 계정으로
+<a href="../reference/SKILLS.html#한눈에-보기">역할별 권한</a>에 맞게 skill을 실행한다. 파일을 쓰는 단계에서는 자신의 협업 서비스 계정으로
 로그인한 쓰기 가능 세션을 사용한다. 조합별 검증 결과는
 <a href="../reference/ENVIRONMENT.html#검증된-조합">검증된 조합</a>에 있다.</p>
 <div class="table-scroll"><table>
@@ -86,7 +87,7 @@ th { background: #eef4f7; }
 <tbody><tr>
 <td><a href="../reference/skills/nexi-init.html">nexi-init</a></td>
 <td>Claude Code, Codex, Vela (팀 시작: PM, <code>clone</code>: 누구나)</td>
-<td>개발 도구를 확인하고 GitHub 저장소와 작업 규칙(<code>AGENTS.md</code>)을 만든다. 팀이면 팀원을 초대한다</td>
+<td>개발 도구를 확인하고 저장소와 작업 규칙(<code>AGENTS.md</code>)을 만든다. 팀이면 팀원을 초대한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-requirements.html">nexi-requirements</a></td>
