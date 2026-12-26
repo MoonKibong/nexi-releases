@@ -208,7 +208,7 @@ th { background: #eef4f7; }
 <td>시험한 main에 대한 최종 보고다. 운영 반영은 별도 절차로 한다.</td>
 </tr>
 </tbody></table></div>
-<p>계약서는 승인된 REQ-CONTEXT의 해시를 가리킨다. 요구사항이 바뀌면 계약서를 다시 쓰고 승인받는다.
+<p>계약서는 승인된 REQ-CONTEXT의 해시를 가리킨다. 요구사항이 바뀌어도 계약서가 인용한 결정이 그대로면 승인이 유지된다. 인용한 결정이 바뀐 계약서만 다시 쓰고 승인받는다.
 증거와 판정은 검사하고 리뷰한 변경을 가리킨다. 변경이나 base가 달라지면 그대로 통과한 것으로 쓰지 않고 다시 검증·리뷰한다.</p>
 <p>APPROVE는 <a href="skills/nexi-review.html">리뷰</a>, <code>NEXI 수용</code>은 <a href="skills/nexi-merge.html">병합</a>,
 FINAL의 승인은 <a href="skills/nexi-finish.html">끝내기</a>가 맡는다.
@@ -270,7 +270,7 @@ FINAL의 승인은 <a href="skills/nexi-finish.html">끝내기</a>가 맡는다.
 <tr>
 <td><code>요구사항: &lt;해시&gt;</code></td>
 <td>작업 계약서</td>
-<td>이 작업 계약서가 기준으로 삼은 REQ-CONTEXT. 지금 것과 다르면 요구사항이 바뀐 것이므로 작업 계약서를 다시 쓰고 승인한다</td>
+<td>이 작업 계약서가 기준으로 삼은 REQ-CONTEXT. 지금 것과 달라도 이 계약서가 인용한 결정이 그대로면 승인이 유지된다. 인용한 결정이 바뀌었으면 작업 계약서를 다시 쓰고 승인한다</td>
 </tr>
 </tbody></table></div>
 <h2 id="다음-프롬프트와-재개">다음 프롬프트와 재개</h2>

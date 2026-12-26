@@ -377,7 +377,7 @@ FDE가 4-1을 다시 하면 계약서나 디자인 기준은 초안으로 돌아
 <ul>
 <li>마지막 판정이 형식을 갖춘 APPROVE다.</li>
 <li>리뷰 뒤에 바뀐 것은 판정 기록(<code>docs/reviews/T&lt;N&gt;.md</code>)뿐이다. 코드, 계약서, 증거, 스크린샷이 바뀌었거나 리뷰 뒤에 merge commit이 생겼으면 다시 리뷰받는다.</li>
-<li>리뷰 뒤에 <code>main</code>이 앞서 나가지 않았다.</li>
+<li>리뷰 뒤에 <code>main</code>이 앞서 나가지 않았다. 또는 앞서 나간 변경이 이 작업의 파일에 닿지 않았다.</li>
 </ul>
 <p>병합한 뒤 AI는 squash commit이 리뷰할 때의 기준 commit(base) 바로 위에 들어갔는지, 파일 내용이 병합 직전 PR의 마지막 commit(리뷰한 commit에 판정 기록만 더한 것)과
 같은지 확인한다. 둘 다
