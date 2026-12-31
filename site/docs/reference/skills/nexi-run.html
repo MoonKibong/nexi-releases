@@ -81,13 +81,13 @@ th { background: #eef4f7; }
 <li>세 번째 이후의 연속 REVISE인데 그 회차에 적용할 수정 결정이 없다. 연속 횟수와 그 회차들에 걸린 시간을 보여 주고 결정을 기다린다.</li>
 <li>리뷰가 실패했거나, 시간이 초과됐거나, 모델을 쓸 수 없다. 출력을 보여 주고, 다음에 쓸 CLI와 모델을 구성원에게 묻는다. 키트가 스스로 다른 CLI나 모델로 바꾸지 않는다.</li>
 <li>리뷰의 답이 이 작업의 판정이 아니다. 답을 고치지 않고 알린다. 다시 실행하면 새 리뷰를 받는다.</li>
-<li><code>nexi-implement</code>나 <code>prepare</code>가 멈추는 경우(계약서 미승인, 관계없는 변경 등)에는 그 이유로 멈춘다.</li>
+<li><code>nexi-implement</code>나 <code>prepare</code>가 멈추는 경우(계약서 미승인, 관계없는 변경 등)에는 그 이유로 멈춘다. 팀에서 리뷰 시작 전에 멈추면 <a href="nexi-review.html#멈추는-경우"><code>prepare</code>의 다음 조치</a>를 따른다.</li>
 </ul>
 <h2 id="다음-차례">다음 차례</h2>
 <p>다음: APPROVE면 판정과 증거를 읽은 뒤 <code>/nexi-merge &lt;N&gt;</code>(팀에서 PR 작성자가 기록했으면 먼저 다른 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>). 위험 승인이 필요하다고 나왔으면 <code>nexi-merge</code>가 병합 전에 사람에게 한 번 묻는다.
 BLOCK이나 결정이 필요한 연속 REVISE면 사람(팀은 PM)이 원인과 다음 차례를 정한다. 리뷰 실패로 멈췄으면 구성원이 고른 CLI와 모델로 <code>/nexi-run &lt;N&gt;</code>을 다시 넣거나, <code>/nexi-review &lt;N&gt; prepare</code>로 일반 리뷰를 한다. 사용량 한도로 멈췄고 기다리기로 했으면 이 세션에서 기다리지 않는다. CLI가 알려 준 시간 뒤에 다시 넣는다.</p>
 <h2 id="중단과-재개">중단과 재개</h2>
-<p>같은 명령은 현재 파일에 여전히 맞는 마지막 판정을 먼저 읽는다. 맞지 않게 된 판정은 현재 판정처럼 보여 주지 않고 이유를 알린다(예: BLOCK 뒤 계약서를 고쳤다, APPROVE 뒤 기준 브랜치가 움직였다).
+<p>같은 명령은 현재 파일에 여전히 맞는 마지막 판정을 먼저 읽는다. 맞지 않게 된 판정은 현재 판정처럼 보여 주지 않고 이유를 알린다(예: BLOCK 뒤 계약서를 고쳤다, APPROVE 뒤 기준이 바뀌어 판정이 유지되지 않았다).
 현재 기준에 맞는 APPROVE라도 지금 키트의 판정 검사를 통과하지 못하거나, 예전 키트가 <code>원인 후보: 리뷰 독립성</code>으로 BLOCK을 남겼으면 구현은 그대로 두고 리뷰만 다시 한다.</p>
 <p>같은 계약서에서 REVISE가 세 번 이어지면 사람이 결정한다. 계약서 안에서 고치기(<code>계속</code> 또는 <code>구현</code>), 작업 나누기(<code>크기</code>), 후속 작업을 남기고 수용하기 가운데 하나를 고른다. 고치기로 한 결정은 같은 연속 REVISE의 다섯 번째 판정까지 적용된다. 여섯 번째에 다시 묻고, 이후에도 세 번마다 결정한다. 고를 수 있는 결정은 <a href="COMMON.html#block-또는-세-번째-연속-revise">공통 규칙</a>에 있다.</p>
 <p>고치기로 동의한 동안 기준 브랜치가 앞서 나가도 동의와 이전 판정은 그대로 남는다. 혼자면 <code>/nexi-implement &lt;N&gt;</code>으로 새 기준에서 다시 검증하고, 팀이면 <code>/nexi-implement &lt;N&gt; refresh</code>로 새 기준을 합친다. 새 독립 리뷰(<code>/nexi-review &lt;N&gt; prepare</code>, <code>record</code>)를 받은 뒤 <code>/nexi-run &lt;N&gt;</code>을 다시 넣으면 남은 동의 회차 안에서 이어 간다.</p>

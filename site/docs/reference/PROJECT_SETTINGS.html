@@ -131,9 +131,9 @@ Git이 기본 브랜치 이름을 알려 주지 않고 서비스의 기본 브�
 해당 작업 폴더(팀이면 <code>prepare</code>가 지정한 폴더)의 기존 쓰기 가능 세션에서 <code>/nexi-review 42 record</code>에 판정 전체를 붙여 넣는다.</p>
 <ul>
 <li><code>--model &lt;model&gt;</code>은 리뷰를 맡은 CLI의 모델을 지정한다. 생략하면 해당 CLI의 리뷰 환경 변수(<code>NEXI_REVIEW_MODEL</code>,
-  <code>NEXI_CLAUDE_REVIEW_MODEL</code>, <code>NEXI_VELA_MODEL</code>)를 쓰고, 그 변수도 비어 있으면 CLI의 기본 모델을 쓴다.</li>
+  <code>NEXI_CLAUDE_REVIEW_MODEL</code>, CuCu는 <code>NEXI_CUCU_MODEL</code>, 없으면 <code>NEXI_VELA_MODEL</code>)를 쓰고, 그 변수도 비어 있으면 CLI의 기본 모델을 쓴다.</li>
 <li><code>--effort</code>에는 <code>medium</code>이나 <code>high</code>를 넣는다. Codex에 적용되며, v2.0.1부터는 설치된 <code>claude --help</code>에 <code>--effort</code>가
-  표시되는 Claude Code에도 적용된다. 그 옵션이 없는 Claude Code와 Vela는 <code>NOTE</code>를 출력한 뒤 지정한 추론 수준 없이 리뷰한다.</li>
+  표시되는 Claude Code에도 적용된다. 그 옵션이 없는 Claude Code와 CuCu는 <code>NOTE</code>를 출력한 뒤 지정한 추론 수준 없이 리뷰한다.</li>
 </ul>
 <p>리뷰 단계에서는 리뷰하는 CLI가 증거 문서의 <code>implemented by:</code>에 적힌 CLI 가운데 하나이면 같은 CLI 리뷰로 다룬다.
 <code>확인 안 됨</code>으로 적힌 구현자는 어느 CLI와도 같다고 보지 않는다.
@@ -246,15 +246,17 @@ add missing gate tasks
 </tr>
 </tbody>
 </table></div>
-<p><code>/nexi-backlog split &lt;N&gt;</code>에서 <code>NEXI_SPLIT_DIR</code>을 지정하면 그 경로에 변경을 보관한다.
-이 변수가 없으면 macOS에서는 저장소 옆 <code>nexi-split</code>에, 그 밖의 운영체제에서는 작업 폴더 아래 <code>split</code>에 보관한다.</p>
+<p><code>/nexi-backlog split &lt;N&gt;</code>은 <code>NEXI_SPLIT_DIR</code>에 지정한 경로에 변경을 보관한다. 이 변수가 없거나 비어 있으면 <code>NEXI_WORK_ROOT</code>에 지정한 경로 아래 <code>split</code>에 보관한다.
+두 변수 모두 없거나 비어 있으면 macOS에서는 저장소 옆 <code>nexi-split</code>에, 그 밖의 운영체제에서는 <code>~/.nexi/work/split</code>에 보관한다.</p>
 <h2 id="혼자-방식의-작업-기록">혼자 방식의 작업 기록</h2>
 <p>혼자 작업한 변경은 병합 전까지 로컬 기준 브랜치에 미커밋 상태로 둔다. <a href="RELEASE_NOTES.html#v21">v2.1</a>부터는 키트가 복구할 수 있도록 작업 기록을 원격에도 복사한다.</p>
 <h3 id="원격-작업-기록과-정리"><span id="v21-예정">원격 작업 기록과 정리</span></h3>
 <p>키트는 작업 계약서 승인(명시적으로 승인한 디자인 기준 포함), 구현 인계, 리뷰 판정 기록 때 원격 <code>t&lt;N&gt;</code>에 작업 기록을 복사한다. 해당 작업의 것으로 확인된 변경과 기록만 담고, 원격 브랜치의 끝 커밋이 보낸 커밋과 같은지 다시 읽어 확인한다. 작업 폴더를 잃었을 때는 <a href="../start/04_TASK_CYCLE.html#작업-폴더를-잃었을-때">복구 절차</a>를 따른다.</p>
-<p>혼자 방식과 팀 방식 모두 <code>/nexi-merge &lt;N&gt;</code>이 원격 기준 브랜치의 병합 결과와 이슈 종료를 확인한 뒤 브랜치 정리를 실행한다. <code>/nexi-backlog split &lt;N&gt;</code>은 분할로 이슈가 닫힌 것을 확인한 뒤 해당 작업의 것으로 확인된 끝 커밋을 보관한다. <code>/nexi-backlog status</code>는 정리 목록을 읽어 별도로 보여 준다. <code>/nexi-backlog next</code>는 다음 작업을 고르기 전에 목록을 다시 읽고, 권한, 이슈 종료 상태, 끝 커밋의 근거를 다시 확인해 남은 보관 작업을 처리한다. 목록을 읽지 못하면 키트가 원인과 재시도 방법을 표시한다. 작업자는 원인을 해결한 뒤 같은 <code>/nexi-backlog next</code>를 다시 실행해 남은 항목을 확인한다. GitHub에서는 이슈 재개나 동시 체크아웃과의 경합을 막을 수 없어 로컬·원격 작업 브랜치를 유지한다.</p>
+<p>혼자 방식과 팀 방식 모두 <code>/nexi-merge &lt;N&gt;</code>이 원격 기준 브랜치의 병합 결과와 이슈 종료를 확인한 뒤 브랜치 정리를 실행한다. <code>/nexi-backlog split &lt;N&gt;</code>은 분할로 이슈가 닫힌 것을 확인한 뒤 해당 작업의 것으로 확인된 끝 커밋을 보관한다. <code>/nexi-backlog status</code>는 정리 목록을 읽어 별도로 보여 준다. <code>/nexi-backlog next</code>는 다음 작업을 고르기 전에 목록을 다시 읽고, 권한과 이슈 상태, 끝 커밋을 다시 확인해 남은 보관과 삭제를 처리한다.
+완료로 닫힌 이슈의 수용 커밋이 기준 브랜치에 있고 작업 브랜치에 추가 작업이 없으면 해당 브랜치를 삭제한다.
+그 밖의 브랜치와 체크아웃, 리베이스, 이분 탐색에 쓰는 로컬 브랜치는 남긴다. 목록을 읽지 못하면 키트가 원인과 재시도 방법을 표시한다. 작업자는 원인을 해결한 뒤 같은 <code>/nexi-backlog next</code>를 다시 실행해 남은 항목을 확인한다.</p>
 <h2 id="아직-지원하지-않는-것">아직 지원하지 않는 것</h2>
-<p><a href="RELEASE_NOTES.html#v22">v2.2</a>의 검증 대상은 Claude Code와 Codex 조합이다. CuCu(Vela) 팀 방식은 미리보기(preview)다.</p>
+<p><a href="RELEASE_NOTES.html#v22">v2.2</a>의 검증 대상은 Claude Code와 Codex 조합이다. CuCu 팀 방식은 미리보기(preview)다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -268,8 +270,8 @@ add missing gate tasks
 <td>혼자 방식의 작업은 병합 전까지 기준 브랜치의 미커밋 변경으로 둔다.</td>
 </tr>
 <tr>
-<td>팀 방식에서 Vela(CuCu) 구현·리뷰 검증</td>
-<td>Vela 설치 경로와 팀 리뷰 경로가 있다. 팀에서 구현과 리뷰를 끝까지 검증하는 일은 남아 있다.</td>
+<td>팀 방식에서 CuCu 구현·리뷰 검증</td>
+<td>CuCu 설치 경로와 팀 리뷰 경로가 있다. 팀에서 구현과 리뷰를 끝까지 검증하는 일은 남아 있다.</td>
 </tr>
 <tr>
 <td>구현 전담·리뷰 전담 구성원</td>

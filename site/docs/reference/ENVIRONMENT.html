@@ -163,7 +163,10 @@ Data: cloud-ok | internal-only
 <li>줄을 생략하면 <code>Forge:</code>는 <code>github</code>, <code>Data:</code>는 <code>cloud-ok</code>를 쓴다. <code>Agents:</code> 줄을 생략하면 기본 조합 없이 작업별로 CLI를 고른다.</li>
 <li>모든 skill이 시작할 때 이 절을 확인한다. <code>Forge:</code>나 <code>Data:</code>의 줄이 중복되거나 값이 비었거나 목록에 없으면 아무것도 바꾸지 않고 멈춘다. 고친 뒤 같은 프롬프트를 다시 넣는다.</li>
 <li><code>Data: internal-only</code>이면 모든 skill이 멈춘다. 지금 키트가 다루는 agent 조합은 모두 클라우드 AI를 쓰기 때문이다.</li>
-<li><code>Agents:</code>는 구현과 리뷰의 기본 CLI를 제안한다. 구성원은 작업마다 다른 CLI나 모델을 고를 수 있다. 값이 목록에 없거나 비었거나 줄이 중복되면 키트가 <code>NOTE</code>를 표시하고 기본 조합 없이 진행한다.</li>
+<li><code>Agents:</code>는 구현과 리뷰의 기본 CLI를 제안한다. 구성원은 작업마다 다른 CLI나 모델을 고를 수 있다. 다른 agent가 구현하거나 리뷰하면 <code>NOTE</code>를 표시하고 계속한다. 값이 목록에 없거나 비었거나 <code>Agents:</code> 줄이 둘이면 기본 조합 없이 진행한다.</li>
+<li>CuCu는 팀 방식에서 <a href="SKILLS.html#nexi-review"><code>nexi-review &lt;N&gt; prepare</code></a>로 시작한 백그라운드 리뷰만 맡는다. 준비한 commit의 새 clone을 리뷰하고,
+  리뷰가 그 clone을 바꾸면 판정을 기록하지 않는다. CuCu는 혼자 방식에서 리뷰하거나 리뷰 프롬프트를 복사해 다른 세션에서
+  리뷰할 수 없다. 혼자 방식에서 CuCu를 리뷰 agent로 고르면 <code>nexi-run</code>이 멈추고 다른 agent를 고르라고 알린다.</li>
 <li><code>Forge: gitlab</code>이면 <a href="../how-to/GITLAB.html">착수 합의에서 정한 GitLab 호스트</a>를 <code>Forge-Host:</code>에 적는다.</li>
 </ul>
 <h2 id="착수-합의에서-판정하기">착수 합의에서 판정하기</h2>
@@ -200,6 +203,7 @@ Data: cloud-ok | internal-only
 <p>데이터를 밖으로 보낼 수 없는 고객(<code>Data: internal-only</code>)에게는 지금 키트가 다루는 agent 조합이 모두 클라우드 AI를 쓴다. 그래서 agent
 조합 항목이 &quot;어댑터가 필요하다&quot;가 된다.</p>
 <h2 id="검증된-조합">검증된 조합</h2>
+<p><a href="RELEASE_NOTES.html#v21">v2.1</a>의 검증 대상은 Claude Code와 Codex 조합이다. CuCu 팀 방식은 미리보기(preview)다.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -235,8 +239,8 @@ Data: cloud-ok | internal-only
 <td>혼자, 팀</td>
 <td>GitHub</td>
 <td>CuCu 구현</td>
-<td>skill 설치 지원</td>
-<td><code>~/.cucu/skills</code> 폴더가 있으면 설치 프로그램이 CuCu용 skill도 설치한다. <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</td>
+<td>지원하지만 검증 안 됨</td>
+<td>환경 확인의 <code>--cli</code>는 <code>cucu</code>다(예전 이름 <code>vela</code>도 받는다). CuCu 리뷰는 위 &quot;환경 프로필&quot;의 조건을 따른다</td>
 </tr>
 <tr>
 <td>혼자, 팀</td>

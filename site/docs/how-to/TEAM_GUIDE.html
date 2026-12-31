@@ -149,16 +149,16 @@ PM은 작업마다 담당 FDE 한 명을 정한다. 역할·모듈별로 나눌 
 <tr>
 <td>PM</td>
 <td>APPROVE면 <code>/nexi-merge &lt;N&gt;</code></td>
-<td>리뷰한 base와 변경 그대로 squash 병합한다. 원격 수용을 확인하고 이슈를 닫는다.</td>
+<td>리뷰한 변경 그대로 squash 병합한다. 원격 수용을 확인하고 이슈를 닫는다.</td>
 </tr>
 </tbody></table></div>
 <p>개발자가 <a href="../reference/skills/nexi-run.html">nexi-run</a>으로 판정까지 기록했으면,
 개발자가 아닌 검토자가 <code>/nexi-review &lt;N&gt; confirm</code>으로 근거를 읽고 PM에게 넘긴다.
 리뷰 지적과 반복 중단은 <a href="../start/04_TASK_CYCLE.html#%EC%9D%B4%EB%9F%B4-%EB%95%8C%EB%8A%94">작업 순환</a>을 따른다.</p>
 <h2 id="5-main이-움직였을-때-차례를-다시-본다">5. main이 움직였을 때 차례를 다시 본다</h2>
-<p>PM이 병합하면 다른 리뷰 대기·승인 작업이 새 <code>main</code>을 반영하고 다시 리뷰를 받아야 할 수 있다.
+<p>PM이 병합하면 다른 리뷰 대기·승인 작업이 새 <code>main</code>을 반영하고 다시 리뷰를 받아야 할 수 있다. 영향 목록에서 <code>유지</code>로 표시된 작업은 기존 차례를 이어 간다.
 <code>nexi-merge</code>가 자동 반영한 작업은 이슈에 <code>main 반영 — 리뷰 차례</code>를 남긴다. 검토자가 새 head를 리뷰한다.
-<code>main 이동 — 개발자 구현 차례</code>가 남으면 개발자가 <code>/nexi-implement &lt;N&gt;</code>으로 이어 간다.</p>
+<code>main 이동 — 개발자 구현 차례</code>가 남으면 개발자가 댓글의 이유를 확인하고 <code>/nexi-implement &lt;N&gt;</code>으로 이어 간다. PM의 병합이 <code>MOVED</code>로 멈췄으면 개발자가 <code>/nexi-implement &lt;N&gt; refresh</code>를 넣는다. 패치가 충돌하거나 준비·검사가 실패했으면 충돌 경로나 실패한 명령을 지정해 <code>/nexi-implement &lt;N&gt;</code>으로 다시 작업한다.</p>
 <p>누가 다음인지 불분명하면 <code>/nexi-backlog status</code>를 넣는다. 이 명령은 저장소와 이슈를 읽어 차례를 보여 주고 바꾸지 않는다.
 자동 반영의 중단과 동시 실행은 <a href="../start/05_TEAM.html#%ED%8C%80%EC%9D%84-%EB%82%98%EB%88%8C-%EB%95%8C">팀의 충돌·반영 절차</a>를 따른다.
 요구사항이 바뀌어 계약서가 인용한 결정이 바뀌었으면 계약서를 다시 쓰고 승인받는다.</p>

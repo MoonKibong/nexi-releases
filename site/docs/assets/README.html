@@ -54,18 +54,18 @@ th { background: #eef4f7; }
 저장소와 이슈는 GitHub 또는 <a href="../how-to/GITLAB.html">설치형 GitLab</a>에 둔다. 키트에서 PR은 GitLab의 병합 요청(MR)도 가리킨다. 고객 저장소에 들여오기 전에는 고객의 보안, 데이터
 처리, 도구 정책을 확인한다.</p>
 <h2 id="nexi-키트-내려받기">NEXI 키트 내려받기</h2>
-<p>현재 릴리스는 <a href="../reference/RELEASE_NOTES.html#v271">v2.7.1</a>이다. CuCu(Vela) 팀 작업 흐름은 미리보기다.
+<p>현재 릴리스는 <a href="../reference/RELEASE_NOTES.html#v28">v2.8</a>이다. CuCu 팀 작업 흐름은 미리보기다.
 설치 프로그램은 설치 대상과 수행할 작업을 보여 주고 한 번 확인을 받은 뒤 설치한다. 설치가 끝나면 결과를 표로 보여 준다.</p>
 <p>터미널에서 <code>uname -sm</code>을 실행한다. 출력과 일치하는 행의 ZIP을 내려받는다.</p>
 <div class="table-scroll"><table>
-<caption>키트 <code>f06492119944</code> · 엔진 커밋 <code>47157445</code></caption>
+<caption><a href="../reference/RELEASE_NOTES.html#v28">v2.8</a> · 키트 <code>fb3e63c9fd6e</code> · 엔진 커밋 <code>df8bb32f</code></caption>
 <thead>
 <tr><th scope="col">컴퓨터</th><th scope="col"><code>uname -sm</code> 결과</th><th scope="col">내려받기</th><th scope="col">SHA-256</th></tr>
 </thead>
 <tbody>
-<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>87d5ce0d2b4f134d15940520e47b59288a1ebda031a0ecee2abb29bb2fe0b985</code></td></tr>
-<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>cc5b4438ff65ccc434ee48254ed7d9577944a92fa62e8f326b50eb2178917810</code></td></tr>
-<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>3887080691f6ea4d2a48581d9bd9b887c578fe9ca66cad963e8636c70e7082d1</code></td></tr>
+<tr><td>macOS (Apple Silicon)</td><td><code>Darwin arm64</code></td><td><a href="nexi-kit-macos-arm64.zip">nexi-kit-macos-arm64.zip</a></td><td><code>bc7968b07fe190dab71757737a66658ab8cf1c12cbd89b9805caa71e76692d4b</code></td></tr>
+<tr><td>Linux x86_64</td><td><code>Linux x86_64</code></td><td><a href="nexi-kit-linux-x86_64.zip">nexi-kit-linux-x86_64.zip</a></td><td><code>17f65a0c373a1bb7cc4d98aaac91bcaf523282e016c03b69777844035da0a8e0</code></td></tr>
+<tr><td>Linux arm64</td><td><code>Linux aarch64</code></td><td><a href="nexi-kit-linux-arm64.zip">nexi-kit-linux-arm64.zip</a></td><td><code>7d07219a49ac61c90091db630a764b1a9a60948c7ae747a1d58a04a6104cad74</code></td></tr>
 </tbody>
 </table></div>
 <p>내려받은 ZIP의 SHA-256 확인과 설치는 <a href="../start/00_PREPARE.html#키트-설치">준비의 키트 설치</a>를 따른다.</p>
@@ -86,57 +86,57 @@ th { background: #eef4f7; }
 </thead>
 <tbody><tr>
 <td><a href="../reference/skills/nexi-init.html">nexi-init</a></td>
-<td>Claude Code, Codex, Vela (팀 시작: PM, <code>clone</code>: 누구나)</td>
+<td>Claude Code, Codex, CuCu (팀 시작: PM, <code>clone</code>: 누구나)</td>
 <td>개발 도구를 확인하고 저장소와 작업 규칙(<code>AGENTS.md</code>)을 만든다. 팀이면 팀원을 초대한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-requirements.html">nexi-requirements</a></td>
-<td>Claude Code, Codex, Vela (팀: FDE, 승인: PM)</td>
+<td>Claude Code, Codex, CuCu (팀: FDE, 승인: PM)</td>
 <td>요구사항을 분석해 질문을 만들고, 답을 받아 결정 문서를 쓰고, 사람의 승인을 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-backlog.html">nexi-backlog</a></td>
-<td>Claude Code, Codex, Vela (팀: PM, <code>next</code>: FDE, <code>status</code>: 누구나)</td>
+<td>Claude Code, Codex, CuCu (팀: PM, <code>next</code>: FDE, <code>status</code>: 누구나)</td>
 <td>요구사항을 하루 안에 끝낼 작업으로 나누고 순서를 정한다. 다음 작업 고르기, 나누기, 변경, 담당 바꾸기도 한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-contract.html">nexi-contract</a></td>
-<td>Claude Code, Codex, Vela (팀: 담당 FDE, 승인: PM)</td>
+<td>Claude Code, Codex, CuCu (팀: 담당 FDE, 승인: PM)</td>
 <td>작업 하나의 작업 계약서를 쓰고 사람의 승인을 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-design.html">nexi-design</a></td>
-<td>Claude Code, Codex, Vela (팀: 담당 FDE)</td>
+<td>Claude Code, Codex, CuCu (팀: 담당 FDE)</td>
 <td>화면의 디자인 기준(색, 글꼴, 간격, 구성 요소, 화면별 상태)을 쓴다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-implement.html">nexi-implement</a></td>
-<td>Claude Code, Codex, Vela</td>
+<td>Claude Code, Codex, CuCu</td>
 <td>승인된 작업 계약서대로 구현한다. 새 검사가 대상 결함에서 실패하고 최종 후보에서 통과하는 근거를 남긴다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-review.html">nexi-review</a></td>
-<td>Claude Code, Codex, Vela</td>
-<td>사람이 고른 agent(기본은 구현하지 않은 agent)가 새 세션에서 읽기 전용으로 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. Vela 리뷰는 팀의 백그라운드 방식만 지원한다. 판정은 담당자가 해당 작업 폴더의 기존 쓰기 가능 세션에서 기록한다</td>
+<td>Claude Code, Codex, CuCu</td>
+<td>사람이 고른 agent(기본은 구현하지 않은 agent)가 새 세션에서 읽기 전용으로 리뷰하고 APPROVE, REVISE, BLOCK 중 하나로 판정한다. CuCu 리뷰는 팀의 백그라운드 방식만 지원한다. 판정은 담당자가 해당 작업 폴더의 기존 쓰기 가능 세션에서 기록한다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-merge.html">nexi-merge</a></td>
-<td>Claude Code, Codex, Vela (팀: PM)</td>
+<td>Claude Code, Codex, CuCu (팀: PM)</td>
 <td>리뷰받은 변경을 <code>main</code>에 넣고 이슈를 닫는다. 중간에 끊겼으면 같은 프롬프트를 다시 넣어 이어 간다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-finish.html">nexi-finish</a></td>
-<td>Claude Code, Codex, Vela (팀: PM)</td>
+<td>Claude Code, Codex, CuCu (팀: PM)</td>
 <td>저장소를 새로 받은 사본에서 설치부터 lint까지 돌려 최종 보고를 쓰고, 사람이 써 볼 앱을 띄운다</td>
 </tr>
 <tr>
 <td><a href="../reference/skills/nexi-run.html">nexi-run</a></td>
-<td>Claude Code, Codex, Vela</td>
-<td>선택 기능. 구현, 새 읽기 전용 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 새 결정이 필요한 연속 REVISE에서 멈춘다. 병합은 하지 않는다</td>
+<td>Claude Code, Codex, CuCu</td>
+<td>선택 기능. 구현, 고른 agent의 리뷰, 판정 기록을 되풀이한다. APPROVE, BLOCK, 연속 세 번째 REVISE에서 멈춘다. 병합은 하지 않는다</td>
 </tr>
-<tr><td><a href="../reference/SKILLS.html#nexi-supervise">nexi-supervise</a></td><td>Claude Code, Codex, Vela</td><td>선택 기능. 맡은 작업의 진행 상황을 살피고 질문과 결정을 전달한다</td></tr>
+<tr><td><a href="../reference/SKILLS.html#nexi-supervise">nexi-supervise</a></td><td>Claude Code, Codex, CuCu</td><td>선택 기능. 소유자가 위임한 범위에서 개발자와 검토자 세션을 살피고 결정을 전달한다</td></tr>
 </tbody></table></div>
-<p>팀에서 CuCu(Vela)로 요구사항 승인이나 작업 병합을
+<p>팀에서 CuCu로 요구사항 승인이나 작업 병합을
 한 뒤 다른 작업에 새 <code>main</code>을 자동 반영하지 않는다. 해당 작업의 개발자가 반영한다.</p>
 <p>skill마다 넣는 값, 하는 일, 멈추는 경우, 다음 프롬프트는 <a href="../reference/SKILLS.html">skill 참조</a>에 있다.</p>
 <p><strong>키트를 고칠 때(저장소 관리자).</strong> skill 원본을 고친 뒤 아래 순서로 플랫폼별 ZIP 세 개를 만든다.</p>

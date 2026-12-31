@@ -54,6 +54,7 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 <p>예제는
 <a href="../practice/CRM_TEAM_REPRODUCTION.html#step-4-%EC%9E%91%EC%97%85-%ED%95%98%EB%82%98%EB%A5%BC-%EB%81%9D%EB%82%B8%EB%8B%A4-%EC%9E%91%EC%97%85%EB%A7%88%EB%8B%A4-%EB%B0%98%EB%B3%B5">5인 Step 4</a>와
 <a href="../practice/CRM_TEAM_REPRODUCTION.html#%EB%A9%88%EC%B7%84%EC%9D%84-%EB%95%8C">멈췄을 때</a>다.</p>
+<p><a href="../reference/RELEASE_NOTES.html#v21">v2.1</a>의 검증 대상은 Claude Code와 Codex 조합이다. CuCu 팀 방식은 미리보기(preview)다.</p>
 <h2 id="역할과-차례">역할과 차례</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -146,8 +147,8 @@ AI가 commit과 push를 하고, 이슈에 다음 차례를 댓글로 남긴다.<
 </li>
 <li><p>검토자는 기존 쓰기 가능 세션에서 <code>prepare</code>를 실행한다. 준비된 폴더에서 지정된 commit을 리뷰한다. <code>prepare</code>는 <a href="../reference/PROJECT_SETTINGS.html#작업별-cli와-모델">리뷰할 수 있는 agent</a>를 보여 주고 두 가지 중에 고르게 한다.</p>
 <ol>
-<li>지금 백그라운드로 리뷰 agent를 돌리고 판정을 자동으로 기록한다. 판정을 복사해 붙여 넣지 않는다. 구현에 쓰지 않은 CLI를 우선 고른다. CuCu(Vela) 팀 작업 흐름은 미리보기이며, CuCu에 키트를 설치했으면 리뷰 CLI로 CuCu도 고를 수 있다. 리뷰는 작업의 commit을 받은 임시 사본에서 진행한다. 리뷰가 그 사본을 바꾸면 판정을 쓰지 않는다.</li>
-<li>리뷰 프롬프트를 클립보드에 복사한다. 검토자는 <code>prepare</code>가 보여 준 <code>eligible</code> 목록에서 CuCu 외의 리뷰 agent를 고른다. 고른 agent와 모델로 새 읽기 전용 세션을 열고 요청을 그대로 넣는다. 해당 목록에 CuCu 외의 agent가 없거나 구현에 쓴 CLI로 리뷰하려면 1을 고른다. 판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 <code>prepare</code>가 지정한 폴더(옆 폴더 포함)의 기존 쓰기 가능 세션에 <code>/nexi-review &lt;N&gt; record</code>와 판정 전체를 그대로 붙여 넣는다.</li>
+<li>지금 백그라운드로 리뷰 agent를 돌리고 판정을 자동으로 기록한다. 판정을 복사해 붙여 넣지 않는다. 구현에 쓰지 않은 CLI를 우선 고른다. CuCu 팀 작업 흐름은 미리보기이며, CuCu에 키트를 설치했으면 리뷰 CLI로 CuCu도 고를 수 있다. 리뷰는 작업의 commit을 받은 임시 사본에서 진행한다. 리뷰가 그 사본을 바꾸면 판정을 쓰지 않는다.</li>
+<li>리뷰 프롬프트를 클립보드에 복사한다. 검토자는 <code>prepare</code>가 보여 준 <code>eligible</code> 목록에서 CuCu 외의 리뷰 agent를 고른다. 고른 agent와 모델로 새 읽기 전용 세션을 열고 요청을 그대로 넣는다. 해당 목록에 CuCu 외의 agent가 없거나 구현에 쓴 CLI로 리뷰하려면 1을 고른다. 판정을 기록할 프로젝트 구성원은 자신의 GitHub 계정으로 로그인한 상태에서 <code>prepare</code>가 지정한 폴더의 기존 쓰기 가능 세션에 <code>/nexi-review &lt;N&gt; record</code>와 판정 전체를 그대로 붙여 넣는다.</li>
 </ol>
 <p>1은 리뷰가 끝날 때까지 최대 30분 걸린다. CuCu는 1로만 리뷰한다. CuCu에서 1을 실행할 때는 세션이 리뷰가 끝날 때까지 기다릴 수 있어야 한다.</p>
 </li>
